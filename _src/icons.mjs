@@ -1,0 +1,27 @@
+// Stroke icons share a 24-unit grid. The GitHub mark uses a solid silhouette.
+const icons = {
+  search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+  close: '<path d="m5 5 14 14M5 19 19 5"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  external: '<path d="M6 18 18 6M6 6h12v12"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/>',
+  folder: '<path d="M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20"/>',
+  terminal: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/>',
+  sigma: '<path d="M19 7V4H5l8 8-8 8h14v-3"/>',
+  bulb: '<path d="M9 18c0-4-4-4.5-4-9a7 7 0 0 1 14 0c0 4.5-4 5-4 9zM10 22h4M12 18v-6l2-2m-2 2-2-2"/>',
+  browser: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/>',
+  server: '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.1M6 17.5h.1"/>',
+  database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+  film: '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18m10-18v18M2 9h5m10 0h5M2 15h5m10 0h5M7 12h10"/>',
+  game: '<path d="M8 6h8q4 0 5 5l1 6q0 4-3 2l-4-4H9l-4 4q-3 2-3-2l1-6q1-5 5-5zM6 11h4m-2-2v4m7-1h.1m2.9-2h.1"/>',
+  music: '<path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/>',
+  link: '<path d="m9 15 6-6m-5-3 2-2a5.7 5.7 0 0 1 8 8l-2 2m-4 4-2 2a5.7 5.7 0 0 1-8-8l2-2"/>',
+  github: '<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.08a4.5 4.5 0 0 1 1.19 3.12c0 4.46-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>',
+};
+
+export function icon(name) {
+  if (!Object.hasOwn(icons, name)) throw new Error('Unknown icon ' + name);
+  return `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+}

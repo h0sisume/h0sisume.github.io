@@ -1,0 +1,217 @@
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("fonts/host-grotesk.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #faf9ff;
+  --muted: #cdc6da;
+  --lavender: #c7a2ff;
+  --violet: #b589ff;
+  --surface: #100d1b;
+  --line: #393149;
+  --mono: "IBM Plex Mono", monospace;
+  --edge: clamp(20px, 2.25vw, 40px);
+  --top: clamp(20px, 1.8vw, 32px);
+  --bar: 74px;
+  background: #090613;
+  color: var(--ink);
+  font: 1rem/1.5 "Host Grotesk", sans-serif;
+  scrollbar-color: #786097 #110c19;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+::selection { background: #d5bbff; color: #10061f; }
+[hidden] { display: none !important; }
+body, h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+}
+button, select { cursor: pointer; }
+input { min-width: 0; caret-color: var(--lavender); }
+input::placeholder { color: #a8a0b9; }
+a, button { transition: color .16s, background-color .16s; }
+a:hover, button:hover { color: var(--lavender); }
+:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+.icon { display: block; width: 22px; height: 22px; flex: none; }
+
+body {
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--top);
+}
+.sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: center bottom / 100% 100% no-repeat url("night.webp");
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 4/5) {
+  .sky { background-image: url("night-portrait.webp"); }
+}
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: var(--edge);
+  z-index: 2;
+  padding: 12px 20px;
+  background: var(--surface);
+  transform: translateY(-110%);
+}
+.skip:focus { transform: translateY(0); }
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: min(1500px, 100% - 2 * var(--edge));
+  min-height: var(--bar);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 2.25vw, 42px);
+  border: 1px solid #30293e;
+  background-color: #0f0c18;
+}
+
+.brand, .actions, .actions > *, #navigation {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  justify-self: start;
+  gap: 11px;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.brand img { width: 44px; height: auto; }
+#navigation {
+  align-self: stretch;
+  gap: clamp(22px, 2.8vw, 48px);
+  font-weight: 500;
+  color: #dfdce8;
+}
+#navigation a { display: grid; place-items: center; height: 100%; position: relative; }
+#navigation [aria-current] { color: var(--lavender); }
+#navigation [aria-current]::after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  inset: auto 0 -1px;
+  background: var(--violet);
+  box-shadow: 0 -3px 14px #ae74ff5c;
+}
+
+.actions { justify-self: end; margin-right: -9px; gap: 18px; }
+.actions > *, #search button { justify-content: center; width: 44px; height: 44px; }
+.github { position: relative; }
+.github .icon { width: 23px; height: 23px; }
+#search-open:not([hidden]) + .github::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  width: 1px;
+  height: 21px;
+  background: var(--line);
+}
+#menu, #menu[aria-expanded="false"] svg:last-child,
+#menu[aria-expanded="true"] svg:first-child { display: none; }
+
+@media (max-width: 1000px) {
+  .brand span { display: none; }
+  #navigation { gap: 22px; }
+}
+
+@media (max-width: 800px) {
+  :root { --bar: 62px; --top: 16px; --edge: 16px; }
+  .topbar { grid-template-columns: 1fr auto; padding: 0 16px; }
+  .brand span { display: inline; font-size: 1.15rem; }
+  .brand { min-height: calc(var(--bar) - 2px); gap: 8px; }
+  .brand img { width: 36px; }
+  .actions { gap: 2px; }
+  #menu { display: flex; }
+  #search-open + .github::before { display: none; }
+  #navigation {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    gap: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #0f0c18;
+  }
+  .interactive #navigation {
+    grid-area: auto;
+    display: none;
+    position: absolute;
+    inset: 100% -1px auto;
+    border: 1px solid var(--line);
+    padding: 8px;
+    box-shadow: 0 20px 40px #05021199;
+    max-height: calc(100dvh - var(--bar) - var(--top) - 10px);
+    overflow: auto;
+  }
+  .interactive .expanded #navigation { display: flex; }
+  #navigation a { display: block; height: auto; padding: 12px 18px; }
+  #navigation [aria-current], #navigation a:hover { background-color: #21192e; }
+  #navigation [aria-current]::after { inset: 0 auto 0 0; width: 2px; height: auto; }
+}
+@media (max-width: 355px) {
+  .brand span { display: none; }
+}
+
+/* A native dialog keeps keyboard focus inside the page search. */
+body:has(dialog[open]) { overflow: hidden; }
+#search {
+  width: min(560px, 92vw);
+  padding: 0;
+  color: var(--ink);
+  border: 1px solid #55486e;
+  background: var(--surface);
+  box-shadow: 0 24px 100px #060311ba;
+  margin: 14svh auto auto;
+  max-height: 75dvh;
+}
+#search::backdrop { background: #04010dc4; backdrop-filter: blur(6px); }
+#search form, #search li a, #search button {
+  display: flex;
+  align-items: center;
+}
+#search form {
+  gap: 14px;
+  color: var(--lavender);
+  padding: 10px 12px 10px 22px;
+  border-bottom: 1px solid var(--line);
+}
+#search input { flex: 1; color: var(--ink); font-size: 1.15rem; outline: none; }
+#search form:focus-within { border-color: var(--violet); }
+#search ul { padding: 8px; max-height: min(392px, 75dvh - 74px); overflow-y: auto; }
+#search li a { gap: 16px; justify-content: space-between; padding: 12px 16px; }
+#search li a:is(:hover, :focus) { background-color: #241a35; color: var(--lavender); }
+#search small { font: .78rem/1.5 var(--mono); color: var(--muted); text-align: right; }
+#search p { padding: 6px 22px 22px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

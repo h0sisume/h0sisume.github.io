@@ -1,0 +1,98 @@
+/* Center the introduction between the navigation and the distant horizon. */
+.intro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px var(--edge) calc(var(--bar) + var(--top) + 12svh);
+  text-align: center;
+}
+.portrait {
+  --size: clamp(140px, min(14vw, 21svh), 210px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  isolation: isolate;
+}
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #100c1b;
+  border: 2px solid #b788fa;
+  padding: 3px;
+  box-shadow: 0 0 0 5px #b284ff14, 0 0 38px #904ff64d, 0 0 100px #8343ec29;
+}
+.orbit {
+  position: absolute;
+  z-index: -1;
+  width: 210%;
+  color: #c29bff;
+  overflow: visible;
+}
+.orbit use { filter: drop-shadow(0 0 6px #ab6fff9c); }
+.intro h1 {
+  margin-top: clamp(24px, 3.3svh, 38px);
+  font-size: clamp(3.2rem, min(6.2vw, 10.2svh), 6.4rem);
+  line-height: 1.08;
+  letter-spacing: .04em;
+  text-indent: .04em;
+  font-weight: 630;
+}
+.intro p {
+  color: #e0d8ef;
+  margin-top: clamp(12px, 1.8svh, 24px);
+  font: clamp(1rem, 1.28vw, 1.28rem)/1.55 var(--mono);
+  text-wrap: balance;
+}
+.cursor {
+  display: inline-block;
+  height: 1.1em;
+  width: .54em;
+  margin-left: .35em;
+  vertical-align: -.17em;
+  background: #be91ff;
+  animation: blink 1.45s steps(1) infinite;
+}
+@keyframes blink { 72% { opacity: 0; } }
+
+/* A few foreground stars give the distant sky depth. */
+.sky::before, .sky::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  inset: 0 auto auto 0;
+  border-radius: 100%;
+  color: #d7c0ff;
+  animation: twinkle 5s ease-in-out infinite alternate;
+  box-shadow: 8vw 29vh 0 currentColor, 17vw 43vh 2px 1px #c290ff,
+    24vw 32vh 1px currentColor, 14vw 52vh 0 currentColor, 28vw 61vh 1px #e0bcff,
+    31vw 23vh 1px 1px #9578cf, 39vw 19vh 1px currentColor, 62vw 15vh 0 currentColor,
+    75vw 42vh 2px 1px #d19fff, 85vw 21vh 1px #d89fff, 95vw 41vh 1px currentColor,
+    70vw 55vh 0 currentColor, 81vw 59vh 1px currentColor, 91vw 52vh 2px 1px #af75ff;
+}
+.sky::after { transform: translate(-4vw, -6vh); animation-delay: -5s; color: #915acd; }
+@keyframes twinkle { from { opacity: .28; } to { opacity: .95; } }
+
+@media (max-width: 800px) {
+  .portrait { --size: clamp(115px, min(38vw, 19svh), 168px); }
+  .intro h1 { font-size: clamp(2.1rem, 12vw, 4rem); }
+  .intro p { font-size: clamp(.8125rem, 3.9vw, 1.05rem); }
+}
+@media (max-height: 580px) {
+  .intro { padding-block: 24px max(18svh, 45px); }
+  .portrait { --size: clamp(76px, 22svh, 122px); }
+  .intro h1 { font-size: clamp(2rem, 9.5svh, 3.5rem); margin-top: 14px; }
+  .intro p { margin-top: 8px; font-size: .875rem; }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  :root { --bar: 50px; --top: 10px; }
+  .brand { min-height: 48px; }
+  .brand img { width: 34px; }
+  .intro { padding-block: 16px 25svh; }
+  .sky { background-image: linear-gradient(transparent 45%, #0a041f59 72%, transparent 94%), url("night.webp"); }
+}

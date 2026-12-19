@@ -1,0 +1,59 @@
+// Add content here, then run "node _src/build.mjs". Entries may specify a stable slug.
+export const profile = {
+  name: 'HOSISUME',
+  handle: 'h0sisume',
+  avatar: 'assets/avatar.jpg',
+  greeting: 'Welcome to my little universe!',
+  github: 'https://github.com/h0sisume',
+};
+
+const subject = (title, icon, children = []) => ({ title, icon, children, empty: 'No courses yet.' });
+const skill = (title, icon, children = []) => ({ title, icon, children, empty: 'No topics yet.' });
+const collection = (title, icon, works = []) => ({ title, icon, works });
+
+export const home = {
+  title: 'Home',
+  children: [
+    {
+      title: 'Academy',
+      children: [
+        subject('COMP', 'terminal'),
+        subject('MATH', 'sigma'),
+        subject('Others', 'folder'),
+      ],
+    },
+    {
+      title: 'Idea',
+      children: [
+        { title: 'Idea 1', icon: 'bulb', html: '' },
+        { title: 'Idea 2', icon: 'bulb', html: '' },
+      ],
+    },
+    {
+      title: 'Utilities',
+      children: [
+        skill('Front End', 'browser'),
+        skill('Back End', 'server'),
+        skill('Database', 'database'),
+        skill('Others', 'folder'),
+      ],
+    },
+    {
+      title: 'Extension',
+      groups: [
+        { title: 'Contact', links: [] },
+        { title: 'External links', links: [{ title: 'GitHub', href: profile.github, icon: 'github' }] },
+      ],
+    },
+    {
+      title: 'Otaku',
+      children: [
+        collection('Anime', 'film'),
+        collection('Manga', 'book'),
+        collection('Game', 'game'),
+        collection('Music', 'music'),
+        collection('Others', 'folder'),
+      ],
+    },
+  ],
+};
