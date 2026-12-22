@@ -14,9 +14,9 @@ Use `_src/layout.mjs` for the shared header and Home, `_src/sections.mjs` for se
 
 ## Edit Markdown courses
 
-COMP2011 is one continuous page. Edit its numbered Markdown files in `_src/comp2011/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `cpp` or `bash`. Only build trusted Markdown, as it can contain HTML.
+COMP2011 and COMP2012 each have one continuous page. Edit the numbered Markdown files in `_src/comp2011/` or `_src/comp2012/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `cpp`, `bash` or `makefile`. Keep literal tabs at the start of Makefile recipes. Only build trusted Markdown, as it can contain HTML.
 
-The order in `_src/comp2011/index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos in `assets/demos.js` attach by topic heading through the `demos` mapping.
+The order in each course’s `index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos attach by topic heading through the `demos` mapping. The `script` entry selects the file in `assets/`. COMP2011 uses `demos.js` and COMP2012 uses `comp2012.js`. Both use `mountCourseDemo` from `assets/course.js`.
 
 To add a similar course, make a new folder with its own manifest and notes, then import the entry into the relevant subject in `_src/content.mjs`. The builder creates the HTML, the combined Markdown download and the global search entries. For COMP2011 both files live in `academy/comp/comp2011/`. The root `.nojekyll` keeps GitHub Pages from processing the download as a page.
 

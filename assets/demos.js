@@ -1,28 +1,7 @@
 // These small simulations mirror the examples without running untrusted code.
 (() => {
-  function mount(id, title, body) {
-    const section = document.querySelector('[data-demo="' + id + '"]');
-    if (!section) return null;
-    const lab = document.createElement('div');
-    lab.className = 'lab ' + id;
-    lab.setAttribute('role', 'group');
-    lab.setAttribute('aria-label', title);
-    lab.innerHTML = `<div class="lab-caption">Try it</div>
-      <h4>${title}</h4>${body}
-      <div class="cells"></div>
-      <output aria-live="polite"></output>
-      <div class="controls"></div>`;
-    section.append(lab);
-    return {
-      lab,
-      cells: lab.querySelector('.cells'),
-      output: lab.querySelector('output'),
-      controls: lab.querySelector('.controls'),
-    };
-  }
-
   function byteLab() {
-    const ui = mount('byte', 'Build an unsigned byte',
+    const ui = mountCourseDemo('byte', 'Build an unsigned byte',
       '<p>Toggle a bit to add or remove its weight. Which bit changes A to a?</p>');
     if (!ui) return;
     const { cells, output, controls } = ui;
@@ -54,7 +33,7 @@
   }
 
   function searchLab() {
-    const ui = mount('binary', 'Step through binary search',
+    const ui = mountCourseDemo('binary', 'Step through binary search',
       '<p>Choose 20 to see what happens when a value is missing. The highlighted cell is the midpoint.</p>');
     if (!ui) return;
     const { cells, output, controls } = ui;
@@ -102,7 +81,7 @@
   }
 
   function pointerLab() {
-    const ui = mount('pointers', 'Follow the pointers',
+    const ui = mountCourseDemo('pointers', 'Follow the pointers',
       '<p>Step through the four statements above. Each step highlights the object that changed.</p>');
     if (!ui) return;
     const { cells, output, controls } = ui;
@@ -145,7 +124,7 @@
   }
 
   function queueLab() {
-    const ui = mount('queue', 'Run a circular queue',
+    const ui = mountCourseDemo('queue', 'Run a circular queue',
       '<p>Enqueue 34, then dequeue once. Watch the front move without shifting any stored values.</p>');
     if (!ui) return;
     const { cells, output, controls } = ui;

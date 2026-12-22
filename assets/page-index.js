@@ -21,6 +21,11 @@ const pageIndex = [
     "path": "academy/comp/comp2011/index.html"
   },
   {
+    "title": "COMP2012",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp2012/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -205,6 +210,120 @@ const pageIndex = [
     "title": "Building and debugging",
     "section": "COMP2011",
     "path": "academy/comp/comp2011/index.html#debugging",
+    "chapter": true
+  },
+  {
+    "title": "Classes, references and const",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#const",
+    "chapter": true
+  },
+  {
+    "title": "Construction and destruction",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#lifetime",
+    "chapter": true
+  },
+  {
+    "title": "Copy control and return values",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#copying",
+    "chapter": true
+  },
+  {
+    "title": "Static storage and class members",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#static",
+    "chapter": true
+  },
+  {
+    "title": "Inheritance and substitution",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#inheritance",
+    "chapter": true
+  },
+  {
+    "title": "Polymorphism and virtual functions",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#dispatch",
+    "chapter": true
+  },
+  {
+    "title": "Move semantics and temporary lifetimes",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#move",
+    "chapter": true
+  },
+  {
+    "title": "Smart pointers and ownership",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#ownership",
+    "chapter": true
+  },
+  {
+    "title": "Modern C++ types and library tools",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#modern",
+    "chapter": true
+  },
+  {
+    "title": "Function pointers and lambdas",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#callables",
+    "chapter": true
+  },
+  {
+    "title": "Function and class templates",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#templates",
+    "chapter": true
+  },
+  {
+    "title": "Operator overloading and friendship",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#operators",
+    "chapter": true
+  },
+  {
+    "title": "Containers and adaptors",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#containers",
+    "chapter": true
+  },
+  {
+    "title": "Iterators and algorithms",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#iterators",
+    "chapter": true
+  },
+  {
+    "title": "Binary search trees",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#trees",
+    "chapter": true
+  },
+  {
+    "title": "Hash tables and collision resolution",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#hashing",
+    "chapter": true
+  },
+  {
+    "title": "Namespaces and name lookup",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#namespaces",
+    "chapter": true
+  },
+  {
+    "title": "Separate compilation and Makefiles",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#make",
+    "chapter": true
+  },
+  {
+    "title": "Linux and debugging",
+    "section": "COMP2012",
+    "path": "academy/comp/comp2012/index.html#debugging",
     "chapter": true
   }
 ];

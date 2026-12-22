@@ -6,7 +6,7 @@ import { icon } from './icons.mjs';
 // Compile Markdown at build time. Nothing on the page needs a server or a CDN.
 function renderChapter(markdown, id, demos) {
   const html = execFileSync('pandoc', [
-    '-f', 'gfm', '-t', 'html5', '--wrap=none', '--section-divs', '--id-prefix=' + id + '-',
+    '-f', 'gfm', '-t', 'html5', '--wrap=none', '--section-divs', '--preserve-tabs', '--id-prefix=' + id + '-',
   ], { input: markdown, encoding: 'utf8' });
 
   // The outer article uses the stable ID from the course manifest.

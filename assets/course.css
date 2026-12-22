@@ -9,7 +9,7 @@
 }
 .course-intro { position: relative; padding: 14px 0 34px; }
 .course-intro h1 { margin: 12px 0 3px; font-weight: 640; font-size: clamp(3.1rem, 5.1vw, 4.65rem); }
-.course-intro > p { font: 1.28rem/1.6 var(--mono); color: #ded2f2; }
+.course-intro > p { max-width: 60%; text-wrap: balance; font: 1.28rem/1.6 var(--mono); color: #ded2f2; }
 .course-info, .course-info > *, .chapter-line, .chapter footer, .chapter footer span, .note-filter, .contents summary {
   display: flex;
   align-items: center;
@@ -43,6 +43,7 @@
   z-index: 1;
 }
 .contents summary {
+  white-space: nowrap;
   cursor: pointer;
   list-style: none;
   font-weight: 550;
@@ -267,6 +268,18 @@ div.sourceCode { background: #090711; border: 1px solid var(--line); margin: 20p
 .controls button:not(:first-of-type), .byte .controls button { border: 1px solid #695784; background: #140e21; color: var(--ink); }
 .controls button:hover { border-color: white; color: #1f102a; background: #ede4ff; }
 .controls button:disabled { opacity: .5; cursor: default; }
+.studio .out b { text-decoration: none; }
+.bst .cells { justify-content: center; }
+.bst .cells svg { width: min(100%, 440px); height: auto; }
+.bst line { stroke: #9174bf; stroke-width: 1.5; }
+.bst circle { fill: #150f25; stroke: #aa8adf; }
+.bst text { text-anchor: middle; fill: var(--ink); font-size: 15px; }
+.bst .hit circle { fill: var(--lavender); }
+.bst .hit text { fill: #18072d; font-weight: 600; }
+.bst .visited circle { fill: #4a307a; }
+.probing .collision b { color: #ffcc98; background: #452b26; border-color: #ffbf94; }
+:is(.probing, .rebuild, .bst) .controls select { width: auto; }
+:is(.probing, .studio, .bst, .binding, .rebuild) output { min-height: 3.3em; }
 @media(max-width: 580px) {
   .lab .cells { gap: 3px; font-size: .85rem; }
   .cells small { font-size: .65rem; }
@@ -275,6 +288,10 @@ div.sourceCode { background: #090711; border: 1px solid var(--line); margin: 20p
   .lab .controls { gap: 5px; }
   .lab output { font-size: .82rem; }
   .pointers output { min-height: 4.95em; }
+  .binding .cells { flex-direction: column; }
+  .probing .cells { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .rebuild .cells { display: grid; grid-template-columns: repeat(2, 1fr); }
+  :is(.studio, .bst, .probing, .binding, .rebuild) output { min-height: 4.95em; }
 }
 @media(max-width: 920px) {
   body:not(.interactive) .contents { position: static; }

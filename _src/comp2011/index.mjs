@@ -7,6 +7,7 @@ export const comp2011 = {
   course: {
     directory: new URL('./', import.meta.url),
     illustration: 'cpp.svg',
+    script: 'demos.js',
     attribution: 'Study notes based on HKUST COMP2011, Spring 2025. Lecture material by Cecia Chan, Cindy Li, Brian Mak and Linping Yuan, with the course tutorials and language comparison sheets.',
     groups: [
       ['Foundations', [

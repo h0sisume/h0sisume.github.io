@@ -110,7 +110,8 @@
     const code = block.querySelector('code');
     const bar = document.createElement('div');
     bar.className = 'sample-bar';
-    bar.textContent = code.classList.contains('cpp') ? 'C++' : 'Terminal';
+    bar.textContent = code.classList.contains('cpp') ? 'C++'
+      : code.classList.contains('makefile') ? 'Makefile' : 'Terminal';
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="11" rx="1"/><path d="M4 13H2V2h10v2"/></svg><span aria-live="polite">Copy</span>';
@@ -134,3 +135,25 @@
     block.prepend(bar);
   }
 })();
+
+// Shared structure for the optional interactive examples on each course page.
+function mountCourseDemo(id, title, body) {
+  const section = document.querySelector('[data-demo="' + id + '"]');
+  if (!section) return null;
+  const lab = document.createElement('div');
+  lab.className = 'lab ' + id;
+  lab.setAttribute('role', 'group');
+  lab.setAttribute('aria-label', title);
+  lab.innerHTML = `<div class="lab-caption">Try it</div>
+    <h4>${title}</h4>${body}
+    <div class="cells"></div>
+    <output aria-live="polite"></output>
+    <div class="controls"></div>`;
+  section.append(lab);
+  return {
+    lab,
+    cells: lab.querySelector('.cells'),
+    output: lab.querySelector('output'),
+    controls: lab.querySelector('.controls'),
+  };
+}
