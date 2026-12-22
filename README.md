@@ -5,14 +5,22 @@ Open `index.html` or serve this directory with any static web server. The pages,
 ## Edit the site
 
 1. Edit the profile and page tree in `_src/content.mjs`.
-2. Run `node _src/build.mjs` from the repository root with Node.js 18 or later. No packages are required.
-3. Review the generated HTML and `assets/page-index.js` along with your source changes. The site is ready to serve from the repository root.
+2. Run `node _src/build.mjs` from the repository root with Node.js 18 or later and [Pandoc](https://pandoc.org/installing.html) 3 on your PATH. The Markdown renderer was tested with Pandoc 3.1.11.1. No npm install is needed.
+3. Review the generated HTML, Markdown downloads and `assets/page-index.js` along with your source changes. Serve the repository root directly. Visitors need neither build tool.
 
 Every child gets a directory and its own `index.html`. Titles generate lowercase paths automatically. Set `slug` to keep a URL stable across renames or to use a non-Latin title. If a URL changes or you remove a page, remove its old generated directory too. The build never deletes files.
 
 Use `_src/layout.mjs` for the shared header and Home, `_src/sections.mjs` for section layouts, and `_src/icons.mjs` for the icons. The CSS in `assets/` can be edited without a rebuild. The site uses Host Grotesk and IBM Plex Mono under the licenses in `assets/fonts/`.
 
-## Add courses and topics
+## Edit Markdown courses
+
+COMP2011 is one continuous page. Edit its numbered Markdown files in `_src/comp2011/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `cpp` or `bash`. Only build trusted Markdown, as it can contain HTML.
+
+The order in `_src/comp2011/index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos in `assets/demos.js` attach by topic heading through the `demos` mapping.
+
+To add a similar course, make a new folder with its own manifest and notes, then import the entry into the relevant subject in `_src/content.mjs`. The builder creates the HTML, the combined Markdown download and the global search entries. For COMP2011 both files live in `academy/comp/comp2011/`. The root `.nojekyll` keeps GitHub Pages from processing the download as a page.
+
+## Add courses and topics with HTML
 
 Pass a list of courses to a subject or a list of topics to a skill. A page with children gets a directory. Reading pages get previous and next links in the order you specify.
 

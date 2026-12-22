@@ -69,7 +69,8 @@ export function render(page) {
   const { root } = page;
   const home = page.ancestors[0] ?? page;
   const isHome = page === home;
-  const title = isHome ? profile.name : page.title + ' · ' + profile.name;
+  const label = page.subtitle ? page.title + ' · ' + page.subtitle : page.title;
+  const title = isHome ? profile.name : label + ' · ' + profile.name;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -82,7 +83,10 @@ export function render(page) {
   <link rel="preload" href="${root}assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/site.css">
   <link rel="stylesheet" href="${root}assets/${isHome ? 'home' : 'sections'}.css">
-  <script defer src="${root}assets/page-index.js"></script>
+  ${page.course ? `<link rel="stylesheet" href="${root}assets/course.css">
+  <script defer src="${root}assets/course.js"></script>
+  <script defer src="${root}assets/demos.js"></script>
+  ` : ''}<script defer src="${root}assets/page-index.js"></script>
   <script defer src="${root}assets/site.js"></script>${page.works ? `\n  <script defer src="${root}assets/collection.js"></script>` : ''}
 </head>
 <body class="${isHome ? 'home' : 'inside'}">

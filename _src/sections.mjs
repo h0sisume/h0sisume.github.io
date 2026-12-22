@@ -1,14 +1,15 @@
+import { courseView } from './course.mjs';
 import { icon } from './icons.mjs';
 import { escapeHTML as esc } from './blocks.mjs';
 
-function row(title, href, symbol, external = false) {
+function row(title, href, symbol, external = false, subtitle = '') {
   return `<li><a class="row" href="${esc(href)}">
-        ${icon(symbol)}<span>${esc(title)}</span>${icon(external ? 'external' : 'arrow')}
+        ${icon(symbol)}<span>${esc(title)}${subtitle ? `<small>${esc(subtitle)}</small>` : ''}</span>${icon(external ? 'external' : 'arrow')}
       </a></li>`;
 }
 
 function directory(page) {
-  const links = page.children.map(item => row(item.title, page.root + item.path, item.icon ?? 'book'));
+  const links = page.children.map(item => row(item.title, page.root + item.path, item.icon ?? 'book', false, item.subtitle));
   if (!links.length) return `<p class="empty">${esc(page.empty ?? 'No chapters yet.')}</p>`;
   const label = page.heading ? `<h2>${esc(page.heading)}</h2>` : '';
   return `${label}<ul class="directory">${links.join('\n      ')}</ul>`;
@@ -83,12 +84,14 @@ function reading(page) {
 export function section(page) {
   const path = page.ancestors.map((item, index) =>
     `<a href="${page.root + item.path}">${index === 0 ? icon('arrow') : ''}${esc(item.title)}</a>`);
+  const breadcrumbs = `<nav aria-label="Breadcrumb" class="crumbs">${path.join(' <span>/</span> ')}</nav>`;
+  if (page.course) return courseView(page, breadcrumbs);
   const content = page.groups ? extension(page.groups)
     : page.works ? collection(page)
     : reading(page);
 
   return `<main id="main" class="section">
-    <nav aria-label="Breadcrumb" class="crumbs">${path.join(' <span>/</span> ')}</nav>
+    ${breadcrumbs}
     <h1>${esc(page.title)}</h1>
     ${content}
   </main>`;

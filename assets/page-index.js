@@ -16,6 +16,11 @@ const pageIndex = [
     "path": "academy/comp/index.html"
   },
   {
+    "title": "COMP2011",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp2011/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -99,5 +104,107 @@ const pageIndex = [
     "title": "Others",
     "section": "Otaku",
     "path": "otaku/others/index.html"
+  },
+  {
+    "title": "Programs, types and values",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#programs",
+    "chapter": true
+  },
+  {
+    "title": "Expressions and conversions",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#expressions",
+    "chapter": true
+  },
+  {
+    "title": "Decisions and loops",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#control",
+    "chapter": true
+  },
+  {
+    "title": "Streams and file I/O",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#streams",
+    "chapter": true
+  },
+  {
+    "title": "Functions and references",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#functions",
+    "chapter": true
+  },
+  {
+    "title": "Scope and separate compilation",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#scope",
+    "chapter": true
+  },
+  {
+    "title": "Recursion and binary search",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#recursion",
+    "chapter": true
+  },
+  {
+    "title": "Arrays and C strings",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#arrays",
+    "chapter": true
+  },
+  {
+    "title": "Records and struct arrays",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#records",
+    "chapter": true
+  },
+  {
+    "title": "Pointers and indirection",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#pointers",
+    "chapter": true
+  },
+  {
+    "title": "Dynamic storage and arrays",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#storage",
+    "chapter": true
+  },
+  {
+    "title": "Linked lists and binary trees",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#lists",
+    "chapter": true
+  },
+  {
+    "title": "Classes and object lifetime",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#classes",
+    "chapter": true
+  },
+  {
+    "title": "Stacks and circular queues",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#queues",
+    "chapter": true
+  },
+  {
+    "title": "The string class",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#strings",
+    "chapter": true
+  },
+  {
+    "title": "C++11 in practice",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#cpp11",
+    "chapter": true
+  },
+  {
+    "title": "Building and debugging",
+    "section": "COMP2011",
+    "path": "academy/comp/comp2011/index.html#debugging",
+    "chapter": true
   }
 ];

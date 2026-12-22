@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#7e39f1" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#7e39f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".1" y1="0" x2=".86" y2="1">
+      <stop stop-color="#c596ff"/><stop offset=".45" stop-color="#8641e4"/><stop offset="1" stop-color="#38167c"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1=".3" x2="1" y2=".6">
+      <stop stop-color="#e4d4ff"/><stop offset=".48" stop-color="#ad77fa"/><stop offset=".57" stop-color="#683ad6"/><stop offset="1" stop-color="#d29dff"/>
+    </linearGradient>
+    <linearGradient id="ring">
+      <stop stop-color="#8252e7"/><stop offset=".45" stop-color="#ecdaff"/><stop offset="1" stop-color="#9168ee"/>
+    </linearGradient>
+    <path id="star" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13Z" fill="#ddbeff"/>
+    <path id="hex" d="M0-85 74-42.5 74 42.5 0 85-74 42.5-74-42.5Z"/>
+    <g id="cube" stroke="#cca1ff" stroke-width=".9" stroke-linejoin="round">
+      <path d="m0-11 10 5.5-10 6-10-6z" fill="#ac7bf3"/>
+      <path d="M0 .5 10-5.5v11L0 11Z" fill="#48229c"/>
+      <path d="M-10-5.5 0 .5V11L-10 5.5Z" fill="#6632c4"/>
+    </g>
+  </defs>
+  <g transform="translate(195 118)">
+    <ellipse rx="178" ry="118" fill="url(#halo)"/>
+    <g stroke-width=".9" transform="rotate(-17)">
+      <ellipse rx="182" ry="44" stroke="#ba8bff" opacity=".7"/>
+      <ellipse rx="158" ry="64" stroke="#9864f5" opacity=".55" stroke-dasharray="3 6"/>
+      <circle cx="-156" cy="-22.6" r="3" fill="#e3cbff"/>
+      <circle cx="147" cy="26" r="3" fill="#e3cbff"/>
+    </g>
+    <g transform="rotate(5)">
+      <use href="#hex" stroke="#ab7cfb" opacity=".4" transform="scale(1.16)"/>
+      <use href="#hex" transform="translate(0 6)" fill="#371173" stroke="#a974ff" stroke-width="2"/>
+      <use href="#hex" fill="url(#face)" stroke="url(#edge)" stroke-width="2.5"/>
+      <path d="M-73-42 0 0 73-42 0-84Z" fill="white" opacity=".09"/>
+      <path d="M-73 42 0 0 73 42 0 84Z" fill="#260962" opacity=".64"/>
+      <path d="M0 0 73-42V42Z" fill="#341269" opacity=".68"/>
+      <use href="#hex" transform="scale(.92)" stroke="#ebd6ff" opacity=".5"/>
+      <path d="M15-21a33 33 0 1 0 0 42" stroke="#faf7ff" stroke-width="16"/>
+      <path d="M14 0h19m-9.5-9.5v19M39 0h19m-9.5-9.5v19" stroke="#fff" stroke-width="6"/>
+    </g>
+    <path d="M-182 0a182 44 0 0 0 364 0" transform="rotate(-17)" stroke="url(#ring)" stroke-width="1.6"/>
+    <use href="#star" transform="translate(-103 -44) scale(1.2)"/>
+    <use href="#star" transform="translate(-120 -30) scale(.5)"/>
+    <use href="#star" transform="translate(94 51) scale(.6)"/>
+    <use href="#star" transform="translate(145 28)"/>
+    <use href="#star" transform="translate(73 -67) scale(.72)"/>
+    <use href="#star" transform="translate(-49 88) scale(.45)"/>
+    <use href="#cube" transform="translate(-126 21) rotate(-15) scale(1.24)"/>
+    <use href="#cube" transform="translate(113 -44) rotate(16)"/>
+    <use href="#cube" transform="translate(65 74) rotate(-10) scale(.78)"/>
+    <g fill="#dec7ff">
+      <circle cx="-156" cy="-4" r="1.6"/><circle cx="-74" cy="-71" r="2"/>
+      <circle cx="112" cy="66" r="1.5"/><circle cx="164" cy="-20" r="2"/>
+      <circle cx="-98" cy="83" r="1.5"/><circle cx="39" cy="-90" r="1.5"/>
+    </g>
+  </g>
+</svg>

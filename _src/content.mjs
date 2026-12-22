@@ -1,4 +1,6 @@
 // Add content here, then run "node _src/build.mjs". Entries may specify a stable slug.
+import { comp2011 } from './comp2011/index.mjs';
+
 export const profile = {
   name: 'HOSISUME',
   handle: 'h0sisume',
@@ -17,7 +19,7 @@ export const home = {
     {
       title: 'Academy',
       children: [
-        subject('COMP', 'terminal'),
+        subject('COMP', 'terminal', [comp2011]),
         subject('MATH', 'sigma'),
         subject('Others', 'folder'),
       ],

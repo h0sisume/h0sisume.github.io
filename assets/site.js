@@ -38,8 +38,9 @@
   }
 
   function buildResults() {
-    for (const { title, section, path } of pageIndex) {
+    for (const { title, section, path, chapter } of pageIndex) {
       const item = document.createElement('li');
+      if (chapter) item.dataset.chapter = 'true';
       const link = document.createElement('a');
       link.href = dialog.dataset.root + path;
       link.textContent = title;
@@ -59,7 +60,8 @@
     const words = input.value.trim().toLowerCase().split(/\s+/);
     for (const item of results) {
       const text = item.textContent.toLowerCase();
-      item.hidden = !words.every(word => text.includes(word));
+      item.hidden = (!words[0] && !!item.dataset.chapter) ||
+        !words.every(word => text.includes(word));
     }
     empty.hidden = results.some(item => !item.hidden);
     list.scrollTop = 0;
@@ -76,6 +78,7 @@
   open.addEventListener('click', showSearch);
   input.addEventListener('input', filter);
   dialog.addEventListener('click', event => {
+    if (event.target.closest('a')) dialog.close();
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||

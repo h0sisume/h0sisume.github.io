@@ -1,5 +1,6 @@
 // Stroke icons share a 24-unit grid. The GitHub mark uses a solid silhouette.
 const icons = {
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   search: '<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   close: '<path d="m5 5 14 14M5 19 19 5"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
