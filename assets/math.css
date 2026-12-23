@@ -32,6 +32,7 @@
 .plot .cells svg { width: 100%; max-width: 520px; margin-inline: auto; }
 .plot .cells { background: #100b1b; border: 1px solid var(--paper-line); }
 .plot .controls label { display: flex; gap: 10px; align-items: center; flex: 1 1 180px; }
+.plot .controls select { width: auto; }
 .plot input[type="range"] { flex: 1; padding: 0; margin: 0; accent-color: var(--lavender); cursor: pointer; }
 .plot text { font: 14px var(--mono); fill: var(--muted); }
 .plot output { min-height: 3.3em; }

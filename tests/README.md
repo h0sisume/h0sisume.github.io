@@ -58,6 +58,9 @@ The browser tests check local links, fragments, unique IDs, navigation, both sea
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
 interactive demo. For courses with math enabled, the tests compare the TeX in each
 rendered MathML annotation with the original Markdown and check for rendering errors.
+The MATH1014 tests check that both calculus courses can be found by name, that
+Fourier coefficients and the Dirichlet integral are searchable, and that the
+quadrature, polar, Taylor and Fourier controls produce the expected values.
 Layout checks cover 1440, 390 and 320 pixel widths.
 
 ## Extending the tests

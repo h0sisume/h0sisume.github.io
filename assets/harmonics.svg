@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#9452ff" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#7725ef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit" x2=".9" y2="1">
+      <stop stop-color="#be8cff" stop-opacity=".66"/>
+      <stop offset=".52" stop-color="#431588" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#844aec" stop-opacity=".76"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x2="0" y2="1">
+      <stop stop-color="#eeceff"/><stop offset=".35" stop-color="#aa66ff"/>
+      <stop offset=".72" stop-color="#6220ce"/><stop offset="1" stop-color="#c177ff"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#f6e0ff"/>
+    <path id="wave" d="M0 0C12 -85 36 -85 48 0S84 85 96 0S132 -85 144 0S180 85 192 0"/>
+    <path id="ripples" d="M0 0q8-40 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+    <path id="sum" d="M0 0C6 -63 13 -60 24 -48S42 -63 48 0S61 60 72 48S90 63 96 0S109 -60 120 -48S138 -63 144 0S157 60 168 48S186 63 192 0"/>
+  </defs>
+  <ellipse cx="198" cy="114" rx="192" ry="115" fill="url(#aura)"/>
+  <ellipse cx="194" cy="118" rx="180" ry="76" transform="rotate(14 194 118)" stroke="#cfaaff" stroke-dasharray="2 6" opacity=".6"/>
+  <g transform="translate(96 139) rotate(-16)">
+    <path d="M-37 16 171 16 226 74 18 74Z" fill="#2b0f66" stroke="#d4a6ff"/>
+    <path d="M-37 16v7l55 58h208v-7H18Z" fill="url(#orbit)" stroke="#c697ff"/>
+    <path d="M-24 30H184M-10 45H198M4 60H212M-13 16l55 58M11 16l55 58M35 16l55 58M59 16l55 58M83 16l55 58M107 16l55 58M131 16l55 58M155 16l55 58" stroke="#9d6bf3" opacity=".65"/>
+    <g transform="translate(-22 -25)">
+      <path d="M0 -68H192V74H0Z" fill="url(#orbit)" stroke="#a877ef"/>
+      <path d="M0 0H192M48-68V74M96-68V74M144-68V74" stroke="#ba8af8" opacity=".6"/>
+      <use href="#wave" stroke="#ebc8ff" stroke-width="3"/>
+    </g>
+    <path d="M0-68H192V74H0Z" fill="url(#orbit)" stroke="#cda4fc"/>
+    <path d="M0 0H192" stroke="#d9bbff"/>
+    <use href="#ripples" stroke="#86f3ec" stroke-width="2.8"/>
+    <g transform="translate(23 26)">
+      <path d="M-8 0H204l-7-4m7 4-7 4M0 -65V61M48 -55V56M96 -56V56M144 -56V56M192 -56V56" stroke="#efd4ff" opacity=".85"/>
+      <use href="#sum" stroke="#421598" stroke-width="11"/>
+      <use href="#sum" stroke="url(#ribbon)" stroke-width="8"/>
+      <use href="#sum" stroke="#fff0ff" stroke-width="3"/>
+      <g fill="#eaffff" stroke="#733be3" stroke-width="2">
+        <circle cx="0" r="5"/><circle cx="96" r="5"/><circle cx="192" r="5"/>
+      </g>
+    </g>
+  </g>
+  <use href="#star" x="58" y="91"/><use href="#star" x="132" y="33"/>
+  <use href="#star" transform="translate(313 54) scale(.78)"/>
+  <use href="#star" transform="translate(350 126) scale(.6)"/>
+  <use href="#star" transform="translate(265 195) scale(.65)"/>
+  <g fill="#e0bfff"><circle cx="72" cy="177" r="2.5"/><circle cx="172" cy="16" r="2"/><circle cx="91" cy="46" r="2"/><circle cx="312" cy="156" r="2.5"/><circle cx="203" cy="212" r="2"/></g>
+</svg>

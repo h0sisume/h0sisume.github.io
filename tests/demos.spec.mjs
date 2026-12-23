@@ -9,6 +9,48 @@ async function advance(lab, steps, name = 'Next') {
 
 // Check the effect of each interaction, including cases where the demo must reset.
 const scenarios = {
+  async quadrature(lab) {
+    const rule = lab.getByRole('combobox', { name: 'Integration rule' });
+    const strips = lab.getByRole('slider', { name: 'Strips' });
+    await strips.fill('2');
+    await expect(lab.locator('output')).toContainText('Area ≈ 0.312500');
+    await expect(lab.locator('svg circle')).toHaveCount(2);
+    await rule.selectOption({ label: 'Trapezoid' });
+    await expect(lab.locator('output')).toContainText('Area ≈ 0.375000');
+    await expect(lab.locator('svg circle')).toHaveCount(3);
+    await rule.selectOption({ label: 'Simpson' });
+    await expect(lab.locator('output')).toHaveText('n = 2 · Area ≈ 0.333333 · Absolute error = 0');
+    await strips.press('ArrowRight');
+    await expect(strips).toHaveValue('4');
+    await advance(lab, 1, 'Reset');
+    await expect(rule).toHaveValue('0');
+  },
+  async limacon(lab) {
+    const shape = lab.getByRole('slider', { name: 'Shape a' });
+    await shape.fill('1');
+    await expect(lab.locator('output')).toContainText('cardioid · θ = 180° · r = 0');
+    await shape.fill('2');
+    await expect(lab.locator('output')).toContainText('inner loop · θ = 180° · r = -1 · (x, y) = (1, 0)');
+    await lab.getByRole('slider', { name: 'Angle θ' }).fill('90');
+    await expect(lab.locator('output')).toContainText('(x, y) = (0, 1)');
+  },
+  async sine(lab) {
+    await lab.getByRole('slider', { name: 'Input x' }).fill('1');
+    const degree = lab.getByRole('slider', { name: 'Degree' });
+    await degree.fill('1');
+    await expect(lab.locator('output')).toContainText('P(x) ≈ 1 · Absolute error = 1.59e-1');
+    await degree.fill('5');
+    await expect(lab.locator('output')).toContainText('P(x) ≈ 0.841667 · Absolute error = 1.96e-4');
+  },
+  async harmonics(lab) {
+    const terms = lab.getByRole('slider');
+    await terms.fill('1');
+    await expect(lab.locator('output')).toContainText('At 0 → 0.5 · At π/2 ≈ 1.13662');
+    await terms.fill('2');
+    await expect(lab.locator('output')).toContainText('Highest frequency = 3 · At 0 → 0.5 · At π/2 ≈ 0.924413');
+    await advance(lab, 1, 'Reset');
+    await expect(terms).toHaveValue('3');
+  },
   async tolerance(lab) {
     const slider = lab.getByRole('slider');
     await slider.fill('1');

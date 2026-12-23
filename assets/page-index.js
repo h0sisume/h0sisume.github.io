@@ -39,6 +39,12 @@ const pageIndex = [
     "path": "academy/math/math1013/index.html"
   },
   {
+    "title": "MATH1014",
+    "subtitle": "Calculus II",
+    "section": "Academy / MATH",
+    "path": "academy/math/math1014/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -464,6 +470,198 @@ const pageIndex = [
     "title": "Antiderivatives and initial value problems",
     "section": "MATH1013",
     "path": "academy/math/math1013/index.html#primitives",
+    "chapter": true
+  },
+  {
+    "title": "Signed area and rectangle sums",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#area",
+    "chapter": true
+  },
+  {
+    "title": "Riemann integrability and limits of sums",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#riemann",
+    "chapter": true
+  },
+  {
+    "title": "Integral laws, inequalities and averages",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#estimates",
+    "chapter": true
+  },
+  {
+    "title": "The fundamental theorem of calculus",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#ftc",
+    "chapter": true
+  },
+  {
+    "title": "Numerical integration and error bounds",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#quadrature",
+    "chapter": true
+  },
+  {
+    "title": "Substitution, symmetry and trigonometric products",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#substitution",
+    "chapter": true
+  },
+  {
+    "title": "Integration by parts and reduction formulas",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#parts",
+    "chapter": true
+  },
+  {
+    "title": "Implicit and trigonometric substitutions",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#radicals",
+    "chapter": true
+  },
+  {
+    "title": "Rational functions and partial fractions",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#fractions",
+    "chapter": true
+  },
+  {
+    "title": "Rational functions of sine and cosine",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#weierstrass",
+    "chapter": true
+  },
+  {
+    "title": "Improper integrals and convergence tests",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#improper",
+    "chapter": true
+  },
+  {
+    "title": "Feynman’s trick and differentiation under the integral sign",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#feynman",
+    "chapter": true
+  },
+  {
+    "title": "Conic sections and their foci",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#conics",
+    "chapter": true
+  },
+  {
+    "title": "Polar coordinates and curves",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#polar",
+    "chapter": true
+  },
+  {
+    "title": "Euclidean vectors and displacement",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#vectors",
+    "chapter": true
+  },
+  {
+    "title": "The dot product, angles and projection",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#dot",
+    "chapter": true
+  },
+  {
+    "title": "The cross product, area and volume",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#cross",
+    "chapter": true
+  },
+  {
+    "title": "Parametrized curves and tangent vectors",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#parametric",
+    "chapter": true
+  },
+  {
+    "title": "Arc length and speed",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#length",
+    "chapter": true
+  },
+  {
+    "title": "Areas, volumes and surfaces of revolution",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#solids",
+    "chapter": true
+  },
+  {
+    "title": "Sequences, partial sums and exact sums",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#sums",
+    "chapter": true
+  },
+  {
+    "title": "Integral and comparison tests",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#comparison",
+    "chapter": true
+  },
+  {
+    "title": "Absolute convergence, roots and ratios",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#ratio",
+    "chapter": true
+  },
+  {
+    "title": "Alternating series and rearrangements",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#alternating",
+    "chapter": true
+  },
+  {
+    "title": "Infinite products and logarithms",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#products",
+    "chapter": true
+  },
+  {
+    "title": "Power series and their intervals of convergence",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#power",
+    "chapter": true
+  },
+  {
+    "title": "Defining real exponents",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#exponents",
+    "chapter": true
+  },
+  {
+    "title": "Local approximation and Taylor polynomials",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#taylor",
+    "chapter": true
+  },
+  {
+    "title": "Taylor series, remainders and analyticity",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#remainder",
+    "chapter": true
+  },
+  {
+    "title": "Maclaurin expansions and the binomial series",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#maclaurin",
+    "chapter": true
+  },
+  {
+    "title": "Fourier coefficients and orthogonality",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#fourier",
+    "chapter": true
+  },
+  {
+    "title": "Fourier convergence, jumps and the Basel problem",
+    "section": "MATH1014",
+    "path": "academy/math/math1014/index.html#jumps",
     "chapter": true
   }
 ];
