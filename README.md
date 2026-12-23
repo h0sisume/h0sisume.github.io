@@ -8,7 +8,7 @@ Open `index.html` or serve this directory with any static web server. The pages,
 2. Run `node _src/build.mjs` from the repository root with Node.js 18 or later and [Pandoc](https://pandoc.org/installing.html) 3 on your PATH. The Markdown renderer was tested with Pandoc 3.1.11.1. No npm install is needed.
 3. Review the generated HTML, Markdown downloads and `assets/page-index.js` along with your source changes. Serve the repository root directly. Visitors need neither build tool.
 
-Every child gets a directory and its own `index.html`. Titles generate lowercase paths automatically. Set `slug` to keep a URL stable across renames or to use a non-Latin title. If a URL changes or you remove a page, remove its old generated directory too. The build never deletes files.
+By default, each child gets a directory and its own `index.html`. Titles generate lowercase paths automatically. Set `slug` to keep a URL stable across renames or to use a non-Latin title. If a URL changes or you remove a page, remove its old generated directory too. The build never deletes files.
 
 Use `_src/layout.mjs` for the shared header and Home, `_src/sections.mjs` for section layouts, and `_src/icons.mjs` for the icons. The CSS in `assets/` can be edited without a rebuild. The site uses Host Grotesk and IBM Plex Mono under the licenses in `assets/fonts/`.
 
@@ -23,6 +23,12 @@ Run the [regression tests](tests/README.md) after rebuilding. GitHub Actions als
 The order in each course’s `index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos attach by topic heading through the `demos` mapping. The `script` entry selects the file in `assets/`. COMP1021 uses `comp1021.js`, COMP2011 uses `demos.js` and COMP2012 uses `comp2012.js`. All three use `mountCourseDemo` from `assets/course.js`.
 
 To add a similar course, make a new folder with its own manifest and notes, then import the entry into the relevant subject in `_src/content.mjs`. The builder creates the HTML, the combined Markdown download and the global search entries. For COMP2011 both files live in `academy/comp/comp2011/`. The root `.nojekyll` keeps GitHub Pages from processing the download as a page.
+
+## Utilities indexes
+
+Use `topic('React', 'react')` in a category’s list in `_src/content.mjs` to add an index entry with a title and an icon. These entries have `indexOnly: true`. Each renders as a label with a fragment ID on the category page. Search can link directly to that row without generating a separate page. For example, the two Next.js entries share the fragment `#next-js` under different categories.
+
+To publish a topic as a page later, replace the entry in the same position with a page object such as `{ title: 'React', icon: 'react', html: '…' }` and rebuild. The directory and search links will point to the new page.
 
 ## Add courses and topics with HTML
 

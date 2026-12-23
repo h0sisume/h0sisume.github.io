@@ -44,9 +44,9 @@ function searchKey(value) {
   }
 
   function buildResults() {
-    for (const { title, subtitle, section, path, chapter } of pageIndex) {
+    for (const { title, subtitle, section, path } of pageIndex) {
       const item = document.createElement('li');
-      if (chapter) item.dataset.chapter = 'true';
+      if (path.includes('#')) item.dataset.fragment = 'true';
       const link = document.createElement('a');
       link.href = dialog.dataset.root + path;
       link.textContent = subtitle ? title + ' · ' + subtitle : title;
@@ -66,7 +66,7 @@ function searchKey(value) {
     const words = searchKey(input.value.trim()).split(/\s+/);
     for (const item of results) {
       const text = searchKey(item.textContent);
-      item.hidden = (!words[0] && !!item.dataset.chapter) ||
+      item.hidden = (!words[0] && !!item.dataset.fragment) ||
         !words.every(word => text.includes(word));
     }
     empty.hidden = results.some(item => !item.hidden);

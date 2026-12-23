@@ -22,8 +22,8 @@ With Node.js and Pandoc on your PATH, run
 node --test tests/build.test.mjs
 ```
 
-This needs no npm packages. It checks script syntax, local CSS assets, the page and
-chapter search index, numbered Markdown files, demo headings and `.nojekyll`. A clean
+This needs no npm packages. It checks script syntax, local CSS assets, the search index
+for pages, topic rows and chapters, numbered Markdown files, demo headings and `.nojekyll`. A clean
 build must match the published files byte for byte. The reference build uses Node.js
 24 and Pandoc **3.1.11.1**. Other Pandoc versions can produce different HTML.
 
@@ -58,6 +58,10 @@ The browser tests check local links, fragments, unique IDs, navigation, both sea
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
 interactive demo. For courses with math enabled, the tests compare the TeX in each
 rendered MathML annotation with the original Markdown and check for rendering errors.
+
+The Utilities tests check the four category indexes without JavaScript, including
+the order of the rows and the existing Other URL. With JavaScript enabled, search
+must distinguish the two Next.js entries and target the right row on each page.
 
 The COMP1021 tests check the COMP directory, both searches and all five demos.
 Examples include a negative dividend in Python’s modulo operation, clamped RGB

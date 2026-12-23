@@ -89,6 +89,45 @@ test.describe('reading without JavaScript', () => {
   }
 });
 
+test.describe('Utilities indexes', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 700 } });
+
+  test('each category lists its technologies in order without separate pages', async ({ page }) => {
+    const groups = {
+      'Front End': ['HTML&CSS', 'JavaScript', 'React', 'Next.js', 'Vue.js'],
+      'Back End': ['Next.js', 'Spring', 'Node.js'],
+      Database: ['PostgreSQL', 'Redis', 'Prisma'],
+      Other: ['TypeScript', 'Vercel', 'Git', 'Docker', 'Android'],
+    };
+    expect(pages.filter(p => p.path.startsWith('utilities/'))).toHaveLength(5);
+    await page.goto('/utilities/');
+    await expect(page.locator('.directory a')).toHaveText(Object.keys(groups));
+    for (const [name, titles] of Object.entries(groups)) {
+      await page.locator('.directory').getByRole('link', { name, exact: true }).click();
+      await expect(page.locator('h1')).toHaveText(name);
+      if (name === 'Other') await expect(page).toHaveURL(/\/utilities\/others\/index\.html$/);
+      await expect(page.locator('.directory li[id]')).toHaveText(titles);
+      await expect(page.locator('.directory a, main article, main .empty')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      await page.locator('.crumbs').getByRole('link', { name: 'Utilities' }).click();
+    }
+  });
+});
+
+test('search distinguishes both Next.js entries and targets their index rows', async ({ page }) => {
+  await page.goto('/');
+  for (const category of ['Front End', 'Back End']) {
+    await page.getByRole('button', { name: 'Search pages' }).click();
+    const query = page.getByRole('textbox', { name: 'Search pages' });
+    await query.fill('Next.js');
+    await expect(page.locator('#search li:visible')).toHaveCount(2);
+    await query.fill('Next.js ' + category);
+    await query.press('Enter');
+    await expect(page.locator('h1')).toHaveText(category);
+    await expect(page.locator('.directory li:target')).toHaveText('Next.js');
+  }
+});
+
 test('COMP1021 opens from COMP and both searches reach its Python notes', async ({ page }) => {
   await page.goto('/academy/comp/');
   await page.locator('.directory').getByRole('link', { name: /COMP1021/ }).click();
@@ -96,7 +135,7 @@ test('COMP1021 opens from COMP and both searches reach its Python notes', async 
   await page.getByRole('button', { name: 'Search pages' }).click();
   const query = page.getByRole('textbox', { name: 'Search pages' });
   await query.fill('python');
-  await expect(page.locator('#search li:not([data-chapter]):visible')).toContainText('COMP1021');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP1021');
   await query.fill('comp1021 state diagrams');
   await query.press('Enter');
   await expect(page.locator('article:target')).toHaveId('states');
@@ -128,7 +167,7 @@ test('MATH1013 is discoverable by subject, course name and theorem', async ({ pa
   const query = page.locator('#search input');
   await query.fill('calculus');
   for (const title of ['MATH1013', 'MATH1014', 'MATH2023']) {
-    await expect(page.locator('#search li:not([data-chapter]):visible').filter({ hasText: title })).toHaveCount(1);
+    await expect(page.locator('#search li:not([data-fragment]):visible').filter({ hasText: title })).toHaveCount(1);
   }
   await query.fill("math1013 l'hopital");
   await query.press('Enter');

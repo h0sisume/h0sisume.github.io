@@ -87,9 +87,49 @@ const pageIndex = [
     "path": "utilities/front-end/index.html"
   },
   {
+    "title": "HTML&CSS",
+    "section": "Utilities / Front End",
+    "path": "utilities/front-end/index.html#html-css"
+  },
+  {
+    "title": "JavaScript",
+    "section": "Utilities / Front End",
+    "path": "utilities/front-end/index.html#javascript"
+  },
+  {
+    "title": "React",
+    "section": "Utilities / Front End",
+    "path": "utilities/front-end/index.html#react"
+  },
+  {
+    "title": "Next.js",
+    "section": "Utilities / Front End",
+    "path": "utilities/front-end/index.html#next-js"
+  },
+  {
+    "title": "Vue.js",
+    "section": "Utilities / Front End",
+    "path": "utilities/front-end/index.html#vue-js"
+  },
+  {
     "title": "Back End",
     "section": "Utilities",
     "path": "utilities/back-end/index.html"
+  },
+  {
+    "title": "Next.js",
+    "section": "Utilities / Back End",
+    "path": "utilities/back-end/index.html#next-js"
+  },
+  {
+    "title": "Spring",
+    "section": "Utilities / Back End",
+    "path": "utilities/back-end/index.html#spring"
+  },
+  {
+    "title": "Node.js",
+    "section": "Utilities / Back End",
+    "path": "utilities/back-end/index.html#node-js"
   },
   {
     "title": "Database",
@@ -97,9 +137,49 @@ const pageIndex = [
     "path": "utilities/database/index.html"
   },
   {
-    "title": "Others",
+    "title": "PostgreSQL",
+    "section": "Utilities / Database",
+    "path": "utilities/database/index.html#postgresql"
+  },
+  {
+    "title": "Redis",
+    "section": "Utilities / Database",
+    "path": "utilities/database/index.html#redis"
+  },
+  {
+    "title": "Prisma",
+    "section": "Utilities / Database",
+    "path": "utilities/database/index.html#prisma"
+  },
+  {
+    "title": "Other",
     "section": "Utilities",
     "path": "utilities/others/index.html"
+  },
+  {
+    "title": "TypeScript",
+    "section": "Utilities / Other",
+    "path": "utilities/others/index.html#typescript"
+  },
+  {
+    "title": "Vercel",
+    "section": "Utilities / Other",
+    "path": "utilities/others/index.html#vercel"
+  },
+  {
+    "title": "Git",
+    "section": "Utilities / Other",
+    "path": "utilities/others/index.html#git"
+  },
+  {
+    "title": "Docker",
+    "section": "Utilities / Other",
+    "path": "utilities/others/index.html#docker"
+  },
+  {
+    "title": "Android",
+    "section": "Utilities / Other",
+    "path": "utilities/others/index.html#android"
   },
   {
     "title": "Extension",

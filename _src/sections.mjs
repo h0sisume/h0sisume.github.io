@@ -9,7 +9,9 @@ function row(title, href, symbol, external = false, subtitle = '') {
 }
 
 function directory(page) {
-  const links = page.children.map(item => row(item.title, page.root + item.path, item.icon ?? 'book', false, item.subtitle));
+  const links = page.children.map(item => item.indexOnly
+    ? `<li class="row" id="${item.fragment}" tabindex="-1">${icon(item.icon ?? 'book')}<span>${esc(item.title)}</span></li>`
+    : row(item.title, page.root + item.path, item.icon ?? 'book', false, item.subtitle));
   if (!links.length) return `<p class="empty">${esc(page.empty ?? 'No chapters yet.')}</p>`;
   const label = page.heading ? `<h2>${esc(page.heading)}</h2>` : '';
   return `${label}<ul class="directory">${links.join('\n      ')}</ul>`;
@@ -70,7 +72,7 @@ function collection(page) {
 function reading(page) {
   const article = page.html ? `<article>${page.html}</article>` : '';
   if (page.children) return article + directory(page);
-  const siblings = page.ancestors.at(-1).children;
+  const siblings = page.ancestors.at(-1).children.filter(item => !item.indexOnly);
   const index = siblings.indexOf(page);
   const link = (item, direction) => item
     ? `<a rel="${direction}" href="${page.root + item.path}">${icon('arrow')}${esc(item.title)}</a>`

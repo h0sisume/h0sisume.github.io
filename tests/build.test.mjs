@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { courses, files, filesIn, pages, root } from './site.mjs';
+import { courses, destinations, files, filesIn, pages, root } from './site.mjs';
 
 test('all site scripts parse', () => {
   for (const path of files.filter(path => /\.m?js$/.test(path))) {
@@ -43,7 +43,7 @@ test('stylesheets reference local fonts and images that exist', () => {
   }
 });
 
-test('the search index covers each page and manifest chapter exactly once', t => {
+test('the search index covers every page, index-only topic and course chapter once', t => {
   const script = readFileSync(join(root, 'assets/page-index.js'), 'utf8');
   const data = script.match(/const pageIndex = (\[[\s\S]*\]);/);
   assert.ok(data, 'Expected a pageIndex array in assets/page-index.js');
@@ -51,9 +51,9 @@ test('the search index covers each page and manifest chapter exactly once', t =>
   const chapters = courses.flatMap(course => course.chapters.map(({ title, id }) => ({
     title, section: course.title, path: course.path + '#' + id, chapter: true,
   })));
-  assert.deepEqual(entries, [...pages, ...chapters]);
+  assert.deepEqual(entries, [...destinations, ...chapters]);
   assert.equal(new Set(entries.map(entry => entry.path)).size, entries.length);
-  t.diagnostic(`${entries.length} search results, including ${chapters.length} chapters`);
+  t.diagnostic(`${pages.length} pages, ${destinations.length - pages.length} topics and ${chapters.length} chapters`);
 });
 
 for (const { title, source, chapters, demos } of courses) {

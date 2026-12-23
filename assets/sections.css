@@ -58,7 +58,8 @@
   width: 20px;
   transition: transform .2s;
 }
-.row:is(:hover, :focus-visible) { background: #241932; }
+a.row:is(:hover, :focus-visible), li.row:target { background: #241932; }
+li.row:target { box-shadow: inset 3px 0 var(--lavender); }
 .row:is(:hover, :focus-visible) .icon:last-child { transform: translateX(4px); color: var(--lavender); }
 .empty {
   padding: 36px 24px;

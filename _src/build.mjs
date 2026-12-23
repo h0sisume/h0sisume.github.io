@@ -8,15 +8,19 @@ const root = new URL('../', import.meta.url);
 const index = new Map();
 
 function pages(node, ancestors = [], directory = '') {
+  let fragment = '';
   if (ancestors.length) {
     const slug = node.slug ?? node.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) throw new Error('Supply a URL slug for ' + node.title);
-    directory += slug + '/';
+    if (node.indexOnly) fragment = slug;
+    else directory += slug + '/';
   }
-  const path = directory + 'index.html';
-  if (index.has(path)) throw new Error('Duplicate page ' + path);
+  const path = directory + 'index.html' + (fragment ? '#' + fragment : '');
+  if (index.has(path)) throw new Error('Duplicate destination ' + path);
   const section = ancestors.slice(1).map(parent => parent.title).join(' / ');
   index.set(path, { title: node.title, subtitle: node.subtitle, section, path });
+  // An index-only row lives on its parent page, even when found via search.
+  if (fragment) return { ...node, fragment, path };
 
   const page = { ...node, ancestors, path, root: '../'.repeat(ancestors.length) };
   page.children = node.children?.map(child => pages(child, [...ancestors, page], directory));
@@ -38,11 +42,13 @@ async function build(page) {
     }
   }
   await writeFile(output, render(page));
-  for (const child of page.children ?? []) await build(child);
+  for (const child of page.children ?? []) {
+    if (!child.indexOnly) await build(child);
+  }
 }
 
 const tree = pages(home);
-const pathsCount = index.size;
+const pathsCount = [...index.keys()].filter(path => !path.includes('#')).length;
 await build(tree);
 // One index for the whole site keeps chapter lists out of unrelated HTML.
 const data = JSON.stringify([...index.values()], null, 2);

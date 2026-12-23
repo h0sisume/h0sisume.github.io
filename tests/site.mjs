@@ -16,7 +16,7 @@ export function filesIn(directory, prefix = '') {
 }
 
 export const files = filesIn(root);
-export const pages = [];
+export const destinations = [];
 export const courses = [];
 
 // Derive expectations from the authoring files, independently of generated HTML and search.
@@ -25,7 +25,7 @@ function visit(node, directory, ancestors) {
   const section = ancestors.slice(1).join(' / ');
   const page = { path, title: node.title, section };
   if (node.subtitle) page.subtitle = node.subtitle;
-  pages.push(page);
+  destinations.push(page);
 
   if (node.course) {
     const { groups, directory: source, demos = {}, attribution } = node.course;
@@ -40,8 +40,16 @@ function visit(node, directory, ancestors) {
 
   for (const child of node.children ?? []) {
     const slug = child.slug ?? child.title.toLowerCase().match(/[a-z0-9]+/g).join('-');
+    if (child.indexOnly) {
+      destinations.push({
+        title: child.title, path: path + '#' + slug,
+        section: [...ancestors, node.title].slice(1).join(' / '),
+      });
+      continue;
+    }
     visit(child, directory + slug + '/', [...ancestors, node.title]);
   }
 }
 
 visit(home, '', []);
+export const pages = destinations.filter(entry => !entry.path.includes('#'));

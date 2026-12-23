@@ -15,7 +15,8 @@ export const profile = {
 };
 
 const subject = (title, icon, children = []) => ({ title, icon, children, empty: 'No courses yet.' });
-const skill = (title, icon, children = []) => ({ title, icon, children, empty: 'No topics yet.' });
+const skill = (title, icon, children = [], slug) => ({ title, icon, children, slug, empty: 'No topics yet.' });
+const topic = (title, icon) => ({ title, icon, indexOnly: true });
 const collection = (title, icon, works = []) => ({ title, icon, works });
 
 export const home = {
@@ -39,10 +40,30 @@ export const home = {
     {
       title: 'Utilities',
       children: [
-        skill('Front End', 'browser'),
-        skill('Back End', 'server'),
-        skill('Database', 'database'),
-        skill('Others', 'folder'),
+        skill('Front End', 'browser', [
+          topic('HTML&CSS', 'markup'),
+          topic('JavaScript', 'javascript'),
+          topic('React', 'react'),
+          topic('Next.js', 'next'),
+          topic('Vue.js', 'vue'),
+        ]),
+        skill('Back End', 'server', [
+          topic('Next.js', 'next'),
+          topic('Spring', 'spring'),
+          topic('Node.js', 'node'),
+        ]),
+        skill('Database', 'database', [
+          topic('PostgreSQL', 'database'),
+          topic('Redis', 'layers'),
+          topic('Prisma', 'prism'),
+        ]),
+        skill('Other', 'folder', [
+          topic('TypeScript', 'typescript'),
+          topic('Vercel', 'vercel'),
+          topic('Git', 'git'),
+          topic('Docker', 'docker'),
+          topic('Android', 'android'),
+        ], 'others'),
       ],
     },
     {
