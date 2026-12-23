@@ -9,6 +9,66 @@ async function advance(lab, steps, name = 'Next') {
 
 // Check the effect of each interaction, including cases where the demo must reset.
 const scenarios = {
+  async cycle(lab) {
+    const time = lab.getByRole('slider', { name: 'Time' });
+    await time.fill('0');
+    await expect(lab.locator('output')).toHaveText('(0 - 1) % 3 = 2 → plum');
+    await time.fill('3');
+    await expect(lab.locator('.hit b')).toHaveText('plum');
+    await time.press('ArrowRight');
+    await expect(lab.locator('.hit b')).toHaveText('gold');
+  },
+  async rgb(lab) {
+    await lab.getByRole('slider', { name: 'Red' }).fill('290');
+    await lab.getByRole('slider', { name: 'Green' }).fill('165');
+    await lab.getByRole('slider', { name: 'Blue' }).fill('-10');
+    await expect(lab.locator('output')).toHaveText('Heights (290, 165, -10) → RGB (255, 165, 0) · #FFA500');
+    await expect(lab.locator('.cells div')).toHaveCSS('background-color', 'rgb(255, 165, 0)');
+    await advance(lab, 1, 'Reset');
+    await expect(lab.locator('output')).toContainText('#808080');
+  },
+  async record(lab) {
+    const row = lab.getByRole('combobox', { name: 'Saved row' });
+    const result = lab.locator('output');
+    await advance(lab, 2);
+    await expect(result).toHaveText('["-12.5","8"]');
+    await advance(lab, 2);
+    await expect(result).toHaveText('(-12.5, 8.0)');
+    await expect(lab.getByRole('button', { name: 'Next' })).toBeDisabled();
+    await row.selectOption({ label: 'Extra tab' });
+    await advance(lab, 3);
+    await expect(result).toContainText('Expected 2 fields, got 3');
+    await row.selectOption({ label: 'Missing y' });
+    await advance(lab, 4);
+    await expect(result).toContainText('Empty y coordinate');
+    await advance(lab, 1, 'Reset');
+    await expect(result).toHaveText('"-12.5\\t\\n"');
+  },
+  async machine(lab) {
+    const action = name => lab.getByRole('button', { name, exact: true });
+    await expect(action('Pass')).toBeDisabled();
+    for (const result of ['Fail', 'Pass']) {
+      await action('Attend').click();
+      await action('Sit').click();
+      await expect(lab.locator('.hit text')).toHaveText('Exam');
+      await action(result).click();
+      await expect(lab.locator('.hit text')).toHaveText(result === 'Fail' ? 'Enrolled' : 'Finished');
+    }
+    await expect(lab.getByRole('button', { disabled: false })).toHaveText('Reset');
+    await action('Reset').click();
+    await expect(action('Attend')).toBeEnabled();
+  },
+  async chess(lab) {
+    const index = lab.getByRole('slider', { name: 'Index i' });
+    const result = lab.locator('output');
+    await expect(result).toContainText('row 0, column 7 · Tile(150, -200, 50, "black")');
+    await index.press('ArrowRight');
+    await expect(result).toContainText('row 1, column 0 · Tile(-200, -150, 50, "black")');
+    await index.fill('63');
+    await expect(result).toContainText('row 7, column 7 · Tile(150, 150, 50, "white")');
+    await expect(lab.locator('rect[fill="white"]')).toHaveCount(32);
+    await expect(lab.locator('rect[fill="black"]')).toHaveCount(32);
+  },
   async saddle(lab) {
     const height = lab.getByRole('slider', { name: 'Height h' });
     const result = lab.locator('output');

@@ -114,6 +114,7 @@
     const bar = document.createElement('div');
     bar.className = 'sample-bar';
     bar.textContent = code.classList.contains('cpp') ? 'C++'
+      : code.classList.contains('python') ? 'Python'
       : code.classList.contains('makefile') ? 'Makefile' : 'Terminal';
     const copy = document.createElement('button');
     copy.type = 'button';

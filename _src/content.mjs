@@ -1,4 +1,5 @@
 // Add content here, then run "node _src/build.mjs". Entries may specify a stable slug.
+import { comp1021 } from './comp1021/index.mjs';
 import { comp2011 } from './comp2011/index.mjs';
 import { comp2012 } from './comp2012/index.mjs';
 import { math1013 } from './math1013/index.mjs';
@@ -23,7 +24,7 @@ export const home = {
     {
       title: 'Academy',
       children: [
-        subject('COMP', 'terminal', [comp2011, comp2012]),
+        subject('COMP', 'terminal', [comp1021, comp2011, comp2012]),
         subject('MATH', 'sigma', [math1013, math1014, math2023]),
         subject('Others', 'folder'),
       ],

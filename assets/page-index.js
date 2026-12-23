@@ -16,6 +16,12 @@ const pageIndex = [
     "path": "academy/comp/index.html"
   },
   {
+    "title": "COMP1021",
+    "subtitle": "Introduction to Computer Science with Python",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp1021/index.html"
+  },
+  {
     "title": "COMP2011",
     "subtitle": "Programming with C++",
     "section": "Academy / COMP",
@@ -129,6 +135,78 @@ const pageIndex = [
     "title": "Others",
     "section": "Otaku",
     "path": "otaku/others/index.html"
+  },
+  {
+    "title": "From the Python shell to a saved program",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#python",
+    "chapter": true
+  },
+  {
+    "title": "Arithmetic, sequences and updates",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#operators",
+    "chapter": true
+  },
+  {
+    "title": "Conditions, membership and operator precedence",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#conditions",
+    "chapter": true
+  },
+  {
+    "title": "Repeating patterns with the modulus operator",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#patterns",
+    "chapter": true
+  },
+  {
+    "title": "Dictionaries and lookup by key",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#dictionaries",
+    "chapter": true
+  },
+  {
+    "title": "RGB colours and bounded values",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#colours",
+    "chapter": true
+  },
+  {
+    "title": "Turtle graphics and drag events",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#events",
+    "chapter": true
+  },
+  {
+    "title": "Text, whitespace and structured records",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#records",
+    "chapter": true
+  },
+  {
+    "title": "Saving and restoring a puzzle with text files",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#files",
+    "chapter": true
+  },
+  {
+    "title": "State diagrams and transitions",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#states",
+    "chapter": true
+  },
+  {
+    "title": "Classes, objects and the meaning of self",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#classes",
+    "chapter": true
+  },
+  {
+    "title": "Drawing a chessboard with objects and nested loops",
+    "section": "COMP1021",
+    "path": "academy/comp/comp1021/index.html#board",
+    "chapter": true
   },
   {
     "title": "Programs, types and values",

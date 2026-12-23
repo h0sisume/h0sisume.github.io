@@ -58,6 +58,14 @@ The browser tests check local links, fragments, unique IDs, navigation, both sea
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
 interactive demo. For courses with math enabled, the tests compare the TeX in each
 rendered MathML annotation with the original Markdown and check for rendering errors.
+
+The COMP1021 tests check the COMP directory, both searches and all five demos.
+Examples include a negative dividend in Python’s modulo operation, clamped RGB
+values, malformed text records, an exam retry and the change of row on a
+chessboard. With JavaScript disabled, every rendered Python block must match
+its Markdown source exactly. A clipboard test also checks that indentation and
+literal backslash escapes survive copying. The suite does not run Python code.
+
 A search for `calculus` must return all three math courses. MATH1014 tests cover
 Fourier coefficients, the Dirichlet integral and the quadrature, polar, Taylor
 and Fourier controls. MATH2023 tests follow the MATH directory link, find Green’s

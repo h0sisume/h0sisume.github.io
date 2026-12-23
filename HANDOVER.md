@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains two C++ courses and three calculus courses. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses and three calculus courses. Other branches intentionally include empty states.
 
-**Current baseline through MATH2023.** The site has 25 pages and five Markdown downloads. The global search index contains those 25 pages and 114 chapters. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current baseline through COMP1021.** The site has 26 pages and six Markdown downloads. The global search index contains those 26 pages and 126 chapters. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -41,11 +41,28 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | `utilities/` contains Front End, Back End, Database and Others. All four are empty. Nested topics and runnable HTML examples are supported. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
 | Otaku | `otaku/` contains Anime, Manga, Game, Music and Others. All lists are empty. Title search, minimum rating, sorting and reset are implemented. Pass an array of `{title, year, rating, href}` objects as the third argument of `collection()`. Only title is required. Ratings are out of 10. |
+
+### COMP1021 · Introduction to Computer Science with Python
+
+[Source manifest](_src/comp1021/index.mjs) and `_src/comp1021/01.md` through `12.md` produce [the course](academy/comp/comp1021/index.html) and [COMP1021.md](academy/comp/comp1021/COMP1021.md). **12 chapters, 43 topics, 11 tables and 27 Python blocks.**
+
+The source is a selection of eight Fall 2024 HKUST COMP1021 decks by David Rossiter, Gibson Lam and Leo Tsui. The files contain 156 slides on 55 PDF pages. Deck 04 has one slide per page and the others have up to four. Chapter credits use the printed slide numbers. The original PDFs stay outside Git. Additional lectures from the semester may exist beyond the supplied set.
+
+| Chapters | Material | Lecture decks |
+| --- | --- | --- |
+| 01–04 | IDLE, input and output, types, operators, truth values, precedence and periodic patterns | 04, 62, 15 |
+| 05 | Keys, values, dictionary updates and iteration | 64 |
+| 06–07 | RGB, coordinate bounds, turtle graphics and drag handlers | 54 |
+| 08–09 | Tabs, newlines, text records, saving and restoring puzzle positions | 60 |
+| 10 | States, transitions, guards and a transition table | 70 |
+| 11–12 | Classes, instance methods, aliasing and a chessboard made with nested loops | 74, 15 |
+
+`assets/turtle.svg` illustrates the course. The five demonstrations in `assets/comp1021.js` cover a colour cycle, RGB clamping, row parsing, exam transitions and chessboard construction. They simulate the concepts in JavaScript. The Python mixer in chapter 07 and the two consecutive board blocks in chapter 12 use desktop Python with Tk. Chapter 04 distinguishes the lecture’s four-year shortcut from the full Gregorian rule. Chapter 09 validates rows and the piece count before repositioning any turtles.
 
 ### COMP2011 · Programming with C++
 
@@ -101,13 +118,13 @@ The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.j
 ## 4. Verification
 
 - The build checks parse scripts, reproduce committed files byte for byte in a temporary directory and validate the search index, manifests, demo targets and local CSS assets.
-- The Chromium tests use a temporary local HTTP server. They check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 21 demos and reading each course without JavaScript. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
+- The Chromium tests use a temporary local HTTP server. They check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
 - The workflow runs on branch pushes, pull requests and manual dispatch. A push with several commits tests the tip. After pushing, check the run for the actual commit. The test suite does not require the original PDFs.
 - Browser coverage is Chromium only. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
 
 ## 5. Technical decisions
 
-- **Static output and relative links** keep hosting simple. The full text, primary navigation and chapter anchors work without JavaScript. JavaScript adds interactive examples and graphs. There is no in-browser C++ compiler.
+- **Static output and relative links** keep hosting simple. The full text, primary navigation and chapter anchors work without JavaScript. JavaScript adds interactive examples and graphs. The site does not execute Python or C++ examples.
 - **Static mathematics.** With `math: true`, Pandoc renders inline `$...$` and display `$$...$$` expressions as native MathML. The downloadable Markdown preserves TeX. Use plain text headings, `\vert` inside tables and short expressions on narrow screens. The math pages use `assets/math.css` and locally licensed STIX Two Math.
 - **One continuous page per course** supports reading, browser find and deep links. Numbered Markdown files keep edits manageable. A small global index avoids embedding all course text in unrelated pages. Course search reads the rendered page.
 - **Separate authoring and publishing files.** Edit `_src/` or hand-authored assets. Rebuild after source changes and review the generated HTML, Markdown downloads and search index together. Include them with the source in any requested commit. CSS and hand-authored browser scripts are served directly.
@@ -136,5 +153,5 @@ For each course, synthesize the supplied material in original language. Cover co
 ## 8. Recommended next steps
 
 1. **Resume from the current checkout.** Inspect `git status -sb`, `git remote -v`, `git rev-parse --show-object-format` and `git ls-remote origin refs/heads/main`. Preserve local edits and limit new work to the next user request.
-2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP2012 virtual` → `#dispatch`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
+2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP1021 state diagrams` → `#states`, `COMP2012 virtual` → `#dispatch`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
 3. **If a push is requested**, work from up-to-date, compatible history. If formats still differ, use a clean compatible clone based on current `main` and transfer only the intended changes. Review the staged diff and run `git diff --cached --check`. Push without force and verify the remote commit. Check Pages separately before reporting a live deployment.

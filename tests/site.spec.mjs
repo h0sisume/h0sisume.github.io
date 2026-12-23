@@ -4,6 +4,10 @@ import { dirname, join } from 'node:path';
 import { localPath, test } from './browser.mjs';
 import { courses, files, pages, root } from './site.mjs';
 
+function pythonBlocks(markdown) {
+  return Array.from(markdown.matchAll(/^```python\n([\s\S]*?)\n```$/gm), match => match[1]);
+}
+
 test('every page has unique IDs and valid local links, assets and fragments', async ({ page, baseURL }) => {
   const ids = new Map();
   const links = [];
@@ -46,6 +50,13 @@ test.describe('reading without JavaScript', () => {
       await page.goto('/' + path);
       await expect(page.locator('#navigation')).toBeVisible();
       await expect(page.locator('.credit')).toHaveText(attribution);
+      if (title === 'COMP1021') {
+        const examples = chapters.flatMap(chapter => pythonBlocks(chapter.markdown));
+        expect(examples.length).toBeGreaterThan(0);
+        // Whitespace is significant in Python, including the nested callbacks.
+        const code = await page.locator('pre > code.python').allTextContents();
+        expect(code).toEqual(examples);
+      }
       if (math) {
         // Each rendered formula must preserve its original TeX, in source order.
         const formulas = chapters.flatMap(c =>
@@ -76,6 +87,36 @@ test.describe('reading without JavaScript', () => {
       await expect(page.locator('article:target h2')).toBeInViewport();
     });
   }
+});
+
+test('COMP1021 opens from COMP and both searches reach its Python notes', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  await page.locator('.directory').getByRole('link', { name: /COMP1021/ }).click();
+  await expect(page.locator('h1')).toHaveText('COMP1021');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('python');
+  await expect(page.locator('#search li:not([data-chapter]):visible')).toContainText('COMP1021');
+  await query.fill('comp1021 state diagrams');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('states');
+  await page.getByRole('searchbox').fill('handle.ondrag(None)');
+  await page.locator('.matches a[href^="#events-"]').last().click();
+  await expect(page.locator('#events .topic:target h3')).toHaveText('A complete three-handle mixer');
+});
+
+test('copying a Python function keeps indentation and literal escape sequences', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const course = courses.find(c => c.title === 'COMP1021');
+  const files = course.chapters.find(c => c.id === 'files');
+  const source = pythonBlocks(files.markdown).find(code => code.startsWith('def save_positions'));
+  expect(source).toContain('            out.write(x + "\\t" + y + "\\n")');
+  await page.goto('/' + course.path);
+  const bar = page.locator('#files .sample-bar').first();
+  await expect(bar).toContainText('Python');
+  await bar.getByRole('button', { name: 'Copy' }).click();
+  await expect(bar.getByRole('button')).toHaveText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(source);
 });
 
 test('MATH1013 is discoverable by subject, course name and theorem', async ({ page }) => {

@@ -280,6 +280,33 @@ div.sourceCode { background: #090711; border: 1px solid var(--line); margin: 20p
 .probing .collision b { color: #ffcc98; background: #452b26; border-color: #ffbf94; }
 :is(.probing, .rebuild, .bst) .controls select { width: auto; }
 :is(.probing, .studio, .bst, .binding, .rebuild) output { min-height: 3.3em; }
+
+/* COMP1021 examples share the course controls and keep the results in text. */
+:is(.cycle, .rgb, .chess) .controls label {
+  display: flex; flex: 1 1 180px; align-items: center; gap: 12px;
+}
+:is(.cycle, .rgb, .chess) .controls input {
+  flex: 1; padding: 0; accent-color: var(--lavender); cursor: pointer;
+}
+.cycle .hit:nth-child(1) b { background: #ffd281; }
+.cycle .hit:nth-child(2) b { background: #85ecd6; }
+.cycle .hit:nth-child(3) b { background: #e0a5e9; }
+.rgb .cells div { height: 110px; border: 1px solid #ab96c9; }
+.rgb .controls label { flex-basis: 100%; }
+.rgb .controls input { flex: none; width: calc(100% - 4.5em); margin-left: auto; }
+.rgb .controls label:nth-child(1) input { accent-color: #ff939e; }
+.rgb .controls label:nth-child(2) input { accent-color: #77efb1; }
+.rgb .controls label:nth-child(3) input { accent-color: #92b5ff; }
+.record .controls select { width: auto; }
+.record output { white-space: pre-wrap; }
+:is(.machine, .chess) .cells { justify-content: center; }
+:is(.machine, .chess) .cells svg { flex: none; width: min(100%, 410px); }
+.machine text { fill: var(--ink); text-anchor: middle; font-size: 18px; }
+.machine rect { fill: #140e22; stroke: #8e6bce; }
+.machine .hit rect { fill: var(--lavender); }
+.machine .hit text { fill: #18072d; }
+.chess .cells svg { max-width: 248px; }
+.chess rect:not(.cursor) { stroke: #765999; stroke-width: 1; }
 @media(max-width: 580px) {
   .lab .cells { gap: 3px; font-size: .85rem; }
   .cells small { font-size: .65rem; }
