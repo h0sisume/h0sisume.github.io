@@ -34,14 +34,17 @@ jobs:
         with:
           version: '3.1.11.1'
 
-      - name: Install test dependencies
+      - name: Check static build, search index and handover links
+        run: npm run test:build
+
+      - name: Install browser test dependencies
         run: npm ci
 
       - name: Install Chromium and system dependencies
         run: npx playwright install --with-deps chromium
 
-      - name: Run the full suite
-        run: npm test
+      - name: Test navigation, Utilities and courses in Chromium
+        run: npm run test:browser
 
       - name: Save browser failure details
         if: failure()
