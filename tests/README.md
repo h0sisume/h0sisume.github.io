@@ -1,0 +1,67 @@
+# Testing HOSISUME
+
+Run these commands from the repository root. The tests read the working tree, including
+uncommitted changes. They build in a temporary directory and leave the site untouched.
+
+## GitHub Actions
+
+The [Site tests workflow](../.github/workflows/site-tests.yml) runs the full suite on
+every branch push and when a pull request opens, reopens or receives new commits.
+One push containing several commits tests the final commit. Pull request runs also
+test the proposed merge. Local commits wait until you push.
+
+Open **Actions → Site tests** for logs or to start a manual run. Browser failures
+can include a `browser-failures` artifact, retained for seven days. This workflow
+has read-only repository access and does not deploy the site.
+
+## Build checks
+
+With Node.js and Pandoc on your PATH, run
+
+```sh
+node --test tests/build.test.mjs
+```
+
+This needs no npm packages. It checks script syntax, local CSS assets, the page and
+chapter search index, numbered Markdown files, demo headings and `.nojekyll`. A clean
+build must match the published files byte for byte. The reference build uses Node.js
+24 and Pandoc **3.1.11.1**. Other Pandoc versions can produce different HTML.
+
+If output differs, check `pandoc --version` and review the named files. After an
+intentional source change, run `node _src/build.mjs` and inspect `git status --short`.
+The generator leaves old files behind when pages move.
+
+## Full suite
+
+Use Node.js 20 or newer, Pandoc and Chromium. The Playwright dependency is confined to
+this directory. Install once on a fresh checkout with
+
+```sh
+npm --prefix tests ci
+(cd tests && npx playwright install chromium)
+```
+
+The browser installation is optional if `chromium` is already on your PATH.
+Set `CHROMIUM_PATH` to choose a specific executable.
+
+Run both the build checks and the browser tests with
+
+```sh
+npm --prefix tests test
+```
+
+To run only the browser tests, use `npm --prefix tests run test:browser`.
+Playwright starts and stops a local HTTP server on a free loopback port. It blocks
+off-site requests. No Pages deployment, PDF files or running server are needed.
+
+The browser tests check local links, fragments, unique IDs, navigation, both searches,
+chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
+interactive demo. Layout checks cover 1440, 390 and 320 pixel widths.
+
+## Extending the tests
+
+Page and chapter expectations come from `_src/content.mjs`, the course manifests
+and the numbered Markdown. Keep the search examples and Makefile check in
+`site.spec.mjs` aligned with intentional content changes. For a new demo, add an
+interaction and expected result under its manifest key in `demos.spec.mjs`.
+Playwright writes failure details to the ignored `tests/test-results/` directory.

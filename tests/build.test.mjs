@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { courses, files, filesIn, pages, root } from './site.mjs';
+
+test('all site scripts parse', () => {
+  for (const path of files.filter(path => /\.m?js$/.test(path))) {
+    execFileSync(process.execPath, ['--check', path], { cwd: root });
+  }
+});
+
+test('a clean build reproduces every published page, download and search index', t => {
+  const temp = mkdtempSync(join(tmpdir(), 'hosisume-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true }));
+  cpSync(join(root, '_src'), join(temp, '_src'), { recursive: true });
+  mkdirSync(join(temp, 'assets'));
+  execFileSync(process.execPath, ['_src/build.mjs'], { cwd: temp, timeout: 120_000 });
+
+  const generated = filesIn(temp).filter(path => !path.startsWith('_src/'));
+  const published = files.filter(path => path === 'assets/page-index.js' ||
+    /(^|\/)index\.html$/.test(path) || (!path.startsWith('_src/') && /\/[^/]+\.md$/.test(path)));
+  assert.deepEqual(generated.filter(path => path.endsWith('.html')).sort(), pages.map(p => p.path).sort());
+  assert.deepEqual(published.sort(), generated.sort(), 'Missing or stale generated files');
+  const changed = generated.filter(path =>
+    !readFileSync(join(temp, path)).equals(readFileSync(join(root, path))));
+  assert.deepEqual(changed, [], 'Files differ from a clean build. Check Pandoc and run node _src/build.mjs.');
+  assert.ok(existsSync(join(root, '.nojekyll')), 'Missing .nojekyll for Markdown downloads');
+  t.diagnostic(`${pages.length} pages, ${courses.length} course downloads and assets/page-index.js`);
+});
+
+test('stylesheets reference local fonts and images that exist', () => {
+  for (const path of files.filter(path => path.endsWith('.css'))) {
+    const css = readFileSync(join(root, path), 'utf8');
+    for (const [, ref] of css.matchAll(/url\(\s*["']?([^"')\s]+)/g)) {
+      const url = new URL(ref, 'https://site.invalid/' + path);
+      if (url.origin === 'https://site.invalid') {
+        assert.ok(files.includes(decodeURIComponent(url.pathname.slice(1))), path + ' → ' + ref);
+      }
+    }
+  }
+});
+
+test('the search index covers each page and manifest chapter exactly once', t => {
+  const script = readFileSync(join(root, 'assets/page-index.js'), 'utf8');
+  const data = script.match(/const pageIndex = (\[[\s\S]*\]);/);
+  assert.ok(data, 'Expected a pageIndex array in assets/page-index.js');
+  const entries = JSON.parse(data[1]);
+  const chapters = courses.flatMap(course => course.chapters.map(({ title, id }) => ({
+    title, section: course.title, path: course.path + '#' + id, chapter: true,
+  })));
+  assert.deepEqual(entries, [...pages, ...chapters]);
+  assert.equal(new Set(entries.map(entry => entry.path)).size, entries.length);
+  t.diagnostic(`${entries.length} search results, including ${chapters.length} chapters`);
+});
+
+for (const { title, source, chapters, demos } of courses) {
+  test(title + ' has one numbered file per chapter and unambiguous demo targets', () => {
+    const numbered = readdirSync(source).filter(name => /^\d+\.md$/.test(name));
+    assert.deepEqual(numbered.sort(), chapters.map(c => c.number + '.md').sort());
+    assert.equal(new Set(Object.values(demos)).size, Object.keys(demos).length, 'Repeated demo key');
+    const topics = chapters.flatMap(c => c.markdown.match(/^### .+$/gm) ?? []);
+    for (const heading of Object.keys(demos)) {
+      assert.equal(topics.filter(line => line === '### ' + heading).length, 1, heading);
+    }
+  });
+}

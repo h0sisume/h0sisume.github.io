@@ -1,0 +1,159 @@
+import { expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { localPath, test } from './browser.mjs';
+import { courses, files, pages, root } from './site.mjs';
+
+test('every page has unique IDs and valid local links, assets and fragments', async ({ page, baseURL }) => {
+  const ids = new Map();
+  const links = [];
+  for (const { path } of pages) {
+    await page.goto('/' + path);
+    const result = await page.evaluate(() => ({
+      ids: Array.from(document.querySelectorAll('[id]'), el => el.id),
+      refs: Array.from(document.querySelectorAll('[href], [src]'), el =>
+        el.getAttribute('href') ?? el.getAttribute('src')),
+    }));
+    const unique = new Set();
+    const duplicates = [];
+    for (const id of result.ids) {
+      if (unique.has(id)) duplicates.push(id);
+      unique.add(id);
+    }
+    expect(duplicates, path + ' has duplicate IDs').toEqual([]);
+    ids.set(path, unique);
+    for (const ref of result.refs) {
+      const url = new URL(ref, page.url());
+      if (url.origin === baseURL) links.push({ path, ref, url });
+    }
+  }
+  const broken = [];
+  for (const { path, ref, url } of links) {
+    const target = localPath(url);
+    const fragment = decodeURIComponent(url.hash.slice(1));
+    if (!files.includes(target) || (fragment && !ids.get(target)?.has(fragment))) {
+      broken.push(path + ' → ' + ref);
+    }
+  }
+  expect(broken, `Checked ${links.length} local references`).toEqual([]);
+});
+
+test.describe('reading without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 700 } });
+
+  for (const { path, title, chapters, attribution } of courses) {
+    test(title + ' renders all chapters, topics, tables and C++ examples', async ({ page }) => {
+      await page.goto('/' + path);
+      await expect(page.locator('#navigation')).toBeVisible();
+      await expect(page.locator('.credit')).toHaveText(attribution);
+      const links = page.locator('.chapter-list a');
+      expect(await links.evaluateAll(items => items.map(a => a.hash))).toEqual(chapters.map(c => '#' + c.id));
+      const rendered = await page.locator('article.chapter').evaluateAll(items => items.map(article => ({
+        id: article.id,
+        introduction: !!article.querySelector(':scope > h2 + p')?.textContent.trim(),
+        topics: article.querySelectorAll('section.topic[id] > h3').length,
+        tables: article.querySelectorAll('.table-wrap > table').length,
+        cpp: article.querySelectorAll('pre > code.cpp').length,
+      })));
+      expect(rendered).toEqual(chapters.map(({ id, markdown }) => ({
+        id, introduction: true,
+        topics: (markdown.match(/^### /gm) ?? []).length,
+        tables: (markdown.match(/^\| *:?--/gm) ?? []).length,
+        cpp: (markdown.match(/^```cpp$/gm) ?? []).length,
+      })));
+      await links.last().click();
+      await expect(page.locator('article:target')).toHaveId(chapters.at(-1).id);
+      await expect(page.locator('article:target h2')).toBeInViewport();
+    });
+  }
+});
+
+test('global search opens the right chapter, course search finds body text and code', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('/');
+  await expect(page.locator('#search li:visible')).toHaveCount(pages.length);
+  const query = page.locator('#search input');
+  await query.fill('COMP2012 virtual');
+  await query.press('Enter');
+  await expect(page).toHaveURL(/\/comp2012\/index\.html#dispatch$/);
+  await expect(page.locator('#dispatch h2')).toBeInViewport();
+
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('std::strlen');
+  await expect(page.locator('.matches a[href^="#copying-"]').first()).toBeVisible();
+  await notes.fill('tombstone');
+  await page.locator('.matches a[href="#hashing-deletion-without-breaking-lookup"]').click();
+  await expect(page.locator('.topic:target h3')).toBeInViewport();
+  await notes.fill('no-such-course-topic');
+  await expect(page.locator('.matches [role="status"]')).toHaveText('0 results');
+  await notes.press('Escape');
+  await expect(page.locator('.chapter-list')).toBeVisible();
+});
+
+for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
+  test(`navigation and course layout at ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    if (width <= 800) {
+      await expect(page.locator('#navigation')).toBeHidden();
+      await page.locator('#menu').click();
+    }
+    await page.locator('#navigation').getByText('Academy').click();
+    await page.getByRole('link', { name: 'COMP', exact: true }).click();
+    await expect(page).toHaveURL(/\/academy\/comp\/index\.html$/);
+    const listed = await page.locator('.directory a').evaluateAll(links =>
+      links.map(link => new URL(link.href).pathname.slice(1)));
+    for (const course of courses.filter(course => course.path.startsWith('academy/comp/'))) {
+      expect(listed).toContain(course.path);
+    }
+    for (const { path, title, chapters } of courses) {
+      await page.goto('/' + path);
+      await page.evaluate(() => document.fonts.ready);
+      const contents = page.locator('.contents');
+      await expect(contents).toHaveJSProperty('open', width > 920);
+      if (width <= 920) {
+        const longest = chapters.reduce((a, b) => a.label.length > b.label.length ? a : b);
+        await contents.locator('summary').click();
+        await contents.locator(`a[href="#${longest.id}"]`).click();
+        await expect(contents).toHaveJSProperty('open', false);
+        const label = contents.locator('summary span');
+        await expect(label).toBeVisible();
+        await expect(label).toHaveText(longest.label);
+        await expect(label).toHaveCSS('white-space', 'nowrap');
+        await expect(label).toHaveCSS('text-overflow', 'ellipsis');
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), title).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+for (const { path, title, chapters, attribution } of courses) {
+  test(title + ' downloads the complete Markdown with chapter credits', async ({ page }) => {
+    await page.goto('/' + path);
+    const pending = page.waitForEvent('download');
+    await page.locator('a[download]').click();
+    const download = await pending;
+    const saved = readFileSync(await download.path(), 'utf8');
+    expect(saved).toEqual(readFileSync(join(root, dirname(path), download.suggestedFilename()), 'utf8'));
+    expect(saved).toContain(attribution);
+    const sections = saved.split(/^## /m).slice(1);
+    expect(sections).toHaveLength(chapters.length);
+    for (const [i, chapter] of chapters.entries()) {
+      expect(sections[i]).toContain(chapter.number + ' · ' + chapter.markdown.slice(3));
+      expect(sections[i]).toContain(chapter.credit);
+    }
+  });
+}
+
+test('copying the Makefile preserves literal recipe tabs', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/academy/comp/comp2012/');
+  const block = page.locator('div.sourceCode').filter({ has: page.locator('code.makefile') }).first();
+  await block.getByRole('button', { name: 'Copy' }).click();
+  await expect(block.getByRole('button')).toHaveText('Copied');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  const make = courses.find(c => c.title === 'COMP2012').chapters.find(c => c.id === 'make');
+  const recipe = make.markdown.match(/```makefile\n([\s\S]+?)\n```/)[1];
+  expect(recipe).toMatch(/^\t\$\(CXX\)/m);
+  expect(copied.trimEnd()).toBe(recipe);
+});
