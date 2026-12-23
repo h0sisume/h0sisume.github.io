@@ -10,6 +10,10 @@ every branch push and when a pull request opens, reopens or receives new commits
 One push containing several commits tests the final commit. Pull request runs also
 test the proposed merge. Local commits wait until you push.
 
+The workflow runs `npm run test:build` first. Only after it passes does the runner
+install the browser dependencies and run `npm run test:browser`. The local
+`npm test` command in `tests/` uses the same two scripts.
+
 Open **Actions → Site tests** for logs or to start a manual run. Browser failures
 can include a `browser-failures` artifact, retained for seven days. This workflow
 has read-only repository access and does not deploy the site.
@@ -19,12 +23,13 @@ has read-only repository access and does not deploy the site.
 With Node.js and Pandoc on your PATH, run
 
 ```sh
-node --test tests/build.test.mjs
+npm --prefix tests run test:build
 ```
 
-This needs no npm packages. It checks script syntax, local CSS assets, the search index
-for pages, topic rows and chapters, numbered Markdown files, demo headings and `.nojekyll`. A clean
-build must match the published files byte for byte. The reference build uses Node.js
+This needs no npm packages. It checks script syntax, local CSS assets, local file
+links in `HANDOVER.md`, the search index for pages, topic rows and chapters,
+numbered Markdown files, demo headings and `.nojekyll`. A clean build must match
+the working tree byte for byte. The reference build uses Node.js
 24 and Pandoc **3.1.11.1**. Other Pandoc versions can produce different HTML.
 
 If output differs, check `pandoc --version` and review the named files. After an
@@ -60,8 +65,9 @@ interactive demo. For courses with math enabled, the tests compare the TeX in ea
 rendered MathML annotation with the original Markdown and check for rendering errors.
 
 The Utilities tests check the four category indexes without JavaScript, including
-the order of the rows and the existing Other URL. With JavaScript enabled, search
-must distinguish the two Next.js entries and target the right row on each page.
+the order of the rows and the existing Other URL. With JavaScript enabled, every
+Utilities topic result must match the label, category and URL of its row.
+The tests also open both Next.js entries through search.
 
 The COMP1021 tests check the COMP directory, both searches and all five demos.
 Examples include a negative dividend in Python’s modulo operation, clamped RGB

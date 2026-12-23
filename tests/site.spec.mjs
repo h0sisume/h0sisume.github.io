@@ -114,6 +114,28 @@ test.describe('Utilities indexes', () => {
   });
 });
 
+test('every Utilities search result points to the matching technology row', async ({ page }) => {
+  await page.goto('/utilities/');
+  const categories = await page.locator('.directory a').evaluateAll(links => links.map(a => a.href));
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  await page.getByRole('textbox', { name: 'Search pages' }).fill('utilities');
+  const results = await page.locator('#search li[data-fragment]:visible a').evaluateAll(links =>
+    links.map(a => ({ url: a.href, label: a.textContent.trim() })));
+
+  // Compare live search links with the rendered indexes independently of the manifest.
+  const rows = [];
+  for (const url of categories) {
+    await page.goto(url);
+    const category = await page.locator('h1').textContent();
+    const topics = await page.locator('.directory li[id]').evaluateAll(items =>
+      items.map(item => ({ id: item.id, title: item.textContent.trim() })));
+    for (const { id, title } of topics) {
+      rows.push({ url: url + '#' + id, label: title + ' Utilities / ' + category });
+    }
+  }
+  expect(results).toEqual(rows);
+});
+
 test('search distinguishes both Next.js entries and targets their index rows', async ({ page }) => {
   await page.goto('/');
   for (const category of ['Front End', 'Back End']) {

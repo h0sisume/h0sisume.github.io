@@ -4,9 +4,11 @@
 
 [HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses and three calculus courses. Other branches intentionally include empty states.
 
-**Current baseline through COMP1021.** The site has 26 pages and six Markdown downloads. The global search index contains those 26 pages and 126 chapters. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 26 pages and six Markdown downloads. The global search index contains those 26 pages, 126 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
+
+**Handoff.** Commit `27e2e9c` on `main` includes the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. No local patch is needed to recover them. Check the current branch and working tree before editing.
 
 ## 2. Architecture and local workflow
 
@@ -32,7 +34,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | `_src/layout.mjs`, `_src/sections.mjs`, `_src/icons.mjs` | Shared header, Home, search dialog, breadcrumbs, directories, adjacent reading links, collections, contact groups, course routing and inline icons. |
 | `_src/blocks.mjs` | Escapes values. `embed()` requires HTTPS and a provider that allows framing. `example()` shows source and runs HTML on demand in an iframe with `sandbox="allow-scripts"`. |
 | [`_src/course.mjs`](_src/course.mjs) | `prepareCourse()` renders GitHub-flavored Markdown with Pandoc and assembles the download. `courseView()` renders the chapter index, permalinks, notes, credits and download link. |
-| `assets/site.js`, `assets/collection.js` | Mobile navigation, site search, example runner and collection controls. Global search (`/`) matches titles, subtitles and section labels. Both searches normalize accents, apostrophes within words and dashes. Chapter results appear once a query is entered. |
+| `assets/site.js`, `assets/collection.js` | Mobile navigation, site search, example runner and collection controls. Global search (`/`) matches titles, subtitles and section labels. Both searches normalize accents, apostrophes within words and dashes. Course chapters and Utilities entries appear once a query is entered. |
 | `assets/course.js` | Tracks the current chapter, searches introductions and topics including code, adds copy controls and defines `mountCourseDemo()` before the course script loads. |
 | `assets/site.css`, `home.css`, `sections.css`, `course.css` | Shared theme and page styles under `assets/`. Navigation switches at 800 px. The sticky chapter sidebar becomes a collapsible bar at 920 px and below. |
 
@@ -43,7 +45,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
 | Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
-| Utilities | `utilities/` contains Front End, Back End, Database and Others. All four are empty. Nested topics and runnable HTML examples are supported. |
+| Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
 | Otaku | `otaku/` contains Anime, Manga, Game, Music and Others. All lists are empty. Title search, minimum rating, sorting and reset are implemented. Pass an array of `{title, year, rating, href}` objects as the third argument of `collection()`. Only title is required. Ratings are out of 10. |
 
@@ -117,9 +119,10 @@ The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.j
 
 ## 4. Verification
 
-- The build checks parse scripts, reproduce committed files byte for byte in a temporary directory and validate the search index, manifests, demo targets and local CSS assets.
+- Build checks compare temporary output byte for byte with the working tree and validate scripts, search entries, manifests, demo targets, local CSS assets and the file links in this handover.
+- Utilities checks verify category order, labels, the retained `others/` URL and all 16 search targets. To turn a row into a page later, follow [the Utilities authoring guide](README.md#utilities-indexes) and update the expected directory structure in `tests/site.spec.mjs`.
 - The Chromium tests use a temporary local HTTP server. They check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
-- The workflow runs on branch pushes, pull requests and manual dispatch. A push with several commits tests the tip. After pushing, check the run for the actual commit. The test suite does not require the original PDFs.
+- The workflow runs on branch pushes, pull requests and manual dispatch. It runs `test:build` before installing the browser dependencies, then `test:browser`. A push with several commits tests the tip. Check the run for the actual commit. No original PDFs are needed.
 - Browser coverage is Chromium only. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
 
 ## 5. Technical decisions

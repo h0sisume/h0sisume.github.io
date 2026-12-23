@@ -43,6 +43,19 @@ test('stylesheets reference local fonts and images that exist', () => {
   }
 });
 
+test('local file links in HANDOVER.md resolve', t => {
+  // Parse the Markdown so that code blocks and example links in backticks are ignored.
+  const html = execFileSync('pandoc', ['-f', 'gfm', '-t', 'html5', '--wrap=none', 'HANDOVER.md'],
+    { cwd: root, encoding: 'utf8' });
+  const handover = new URL('../HANDOVER.md', import.meta.url);
+  // Skip same-document fragments, including Pandoc's code-line anchors.
+  const links = Array.from(html.matchAll(/<a href="(?!#)([^"]+)"/g), match => new URL(match[1], handover))
+    .filter(url => url.protocol === 'file:');
+  assert.ok(links.length, 'Expected local links in HANDOVER.md');
+  assert.deepEqual(links.filter(url => !existsSync(url)).map(url => url.pathname), []);
+  t.diagnostic(`Checked ${links.length} local handover links`);
+});
+
 test('the search index covers every page, index-only topic and course chapter once', t => {
   const script = readFileSync(join(root, 'assets/page-index.js'), 'utf8');
   const data = script.match(/const pageIndex = (\[[\s\S]*\]);/);
