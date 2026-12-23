@@ -1,5 +1,11 @@
 # HOSISUME project handover
 
+## Update through MATH1013
+
+The sections below record the earlier COMP2012 snapshot. Since then, [MATH1013 · Calculus IB](academy/math/math1013/index.html) has joined Academy → MATH. Its [manifest](_src/math1013/index.mjs) groups 22 Markdown chapters drawn from lecture notes 0–4 and supplements A–D. With `math: true`, Pandoc renders TeX to static MathML. The [Markdown download](academy/math/math1013/MATH1013.md) retains the TeX. Four optional graphs use `assets/math1013.js`.
+
+The repository now includes [build and browser tests](tests/README.md). Run `npm --prefix tests test` after rebuilding. [Site tests](.github/workflows/site-tests.yml) runs on branch pushes and pull requests. The suite derives page and chapter counts from the manifests. The development checkout at `/workspace/h0sisume.github.io` now uses SHA-256 like the remote.
+
 ## 1. Project overview
 
 [HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small personal homepage with a growing, searchable reference library. The responsive site framework and the first two C++ courses are complete. Most other branches intentionally contain only navigation and empty states.

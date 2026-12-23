@@ -25,18 +25,21 @@
     const body = section === chapter ? chapter.querySelector('p') : section;
     return {
       heading, context, id: section.id,
-      search: [context, heading, body.textContent].join(' ').toLowerCase(),
+      text: [context, heading, body.textContent].join(' '),
     };
   });
 
   function filter() {
-    const query = field.value.trim().toLowerCase();
+    const query = searchKey(field.value.trim());
     list.hidden = Boolean(query);
     matches.hidden = !query;
     matches.replaceChildren();
     if (!query) return revealCurrent();
     const terms = query.split(/\s+/);
-    const hits = topics.filter(topic => terms.every(word => topic.search.includes(word)));
+    const hits = topics.filter(topic => {
+      topic.search ??= searchKey(topic.text);
+      return terms.every(word => topic.search.includes(word));
+    });
     const count = document.createElement('p');
     count.setAttribute('role', 'status');
     count.textContent = hits.length === 1 ? '1 result' : hits.length + ' results';

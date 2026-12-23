@@ -14,7 +14,11 @@ Use `_src/layout.mjs` for the shared header and Home, `_src/sections.mjs` for se
 
 ## Edit Markdown courses
 
-COMP2011 and COMP2012 each have one continuous page. Edit the numbered Markdown files in `_src/comp2011/` or `_src/comp2012/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `cpp`, `bash` or `makefile`. Keep literal tabs at the start of Makefile recipes. Only build trusted Markdown, as it can contain HTML.
+COMP2011, COMP2012 and [MATH1013](academy/math/math1013/index.html) each have one continuous page. Edit the numbered Markdown files in the matching course directory under `_src/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `cpp`, `bash` or `makefile`. Keep literal tabs at the start of Makefile recipes. Only build trusted Markdown, as it can contain HTML.
+
+For calculus, see [the MATH1013 manifest](_src/math1013/index.mjs). With `math: true`, Pandoc converts `$...$` and `$$...$$` to native MathML at build time. Use plain text headings and `\vert` for absolute values inside tables. The Markdown download keeps the TeX source. The page uses local [STIX Two Math](https://github.com/google/fonts/tree/main/ofl/stixtwomath) in WOFF2 format under the [SIL Open Font License](assets/fonts/stix-two-math-OFL.txt). The four interactive graphs in `assets/math1013.js` are optional enhancements.
+
+Run the [regression tests](tests/README.md) after rebuilding. GitHub Actions also runs them on branch pushes and pull requests.
 
 The order in each course’s `index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos attach by topic heading through the `demos` mapping. The `script` entry selects the file in `assets/`. COMP2011 uses `demos.js` and COMP2012 uses `comp2012.js`. Both use `mountCourseDemo` from `assets/course.js`.
 

@@ -1,3 +1,9 @@
+// Both searches accept keyboard spellings such as "lhopital" and "Stolz-Cesaro".
+function searchKey(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/(\p{L})['’](?=\p{L})/gu, '$1').replace(/[–—]/g, '-');
+}
+
 // Navigation and search are enhancements. All destination links are static.
 (() => {
   const bar = document.querySelector('.topbar');
@@ -38,12 +44,12 @@
   }
 
   function buildResults() {
-    for (const { title, section, path, chapter } of pageIndex) {
+    for (const { title, subtitle, section, path, chapter } of pageIndex) {
       const item = document.createElement('li');
       if (chapter) item.dataset.chapter = 'true';
       const link = document.createElement('a');
       link.href = dialog.dataset.root + path;
-      link.textContent = title;
+      link.textContent = subtitle ? title + ' · ' + subtitle : title;
       if (section) {
         const label = document.createElement('small');
         label.textContent = section;
@@ -57,9 +63,9 @@
 
   // Match title and ancestor names, so "academy others" is unambiguous.
   function filter() {
-    const words = input.value.trim().toLowerCase().split(/\s+/);
+    const words = searchKey(input.value.trim()).split(/\s+/);
     for (const item of results) {
-      const text = item.textContent.toLowerCase();
+      const text = searchKey(item.textContent);
       item.hidden = (!words[0] && !!item.dataset.chapter) ||
         !words.every(word => text.includes(word));
     }

@@ -56,7 +56,9 @@ off-site requests. No Pages deployment, PDF files or running server are needed.
 
 The browser tests check local links, fragments, unique IDs, navigation, both searches,
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
-interactive demo. Layout checks cover 1440, 390 and 320 pixel widths.
+interactive demo. For courses with math enabled, the tests compare the TeX in each
+rendered MathML annotation with the original Markdown and check for rendering errors.
+Layout checks cover 1440, 390 and 320 pixel widths.
 
 ## Extending the tests
 

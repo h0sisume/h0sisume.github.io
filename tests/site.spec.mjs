@@ -41,11 +41,21 @@ test('every page has unique IDs and valid local links, assets and fragments', as
 test.describe('reading without JavaScript', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 700 } });
 
-  for (const { path, title, chapters, attribution } of courses) {
-    test(title + ' renders all chapters, topics, tables and C++ examples', async ({ page }) => {
+  for (const { path, title, chapters, attribution, math } of courses) {
+    test(title + ' renders its chapters, topics, tables and examples', async ({ page }) => {
       await page.goto('/' + path);
       await expect(page.locator('#navigation')).toBeVisible();
       await expect(page.locator('.credit')).toHaveText(attribution);
+      if (math) {
+        // Each rendered formula must preserve its original TeX, in source order.
+        const formulas = chapters.flatMap(c =>
+          Array.from(c.markdown.matchAll(/(\$\$?)([^$]+)\1/g), m => m[2].trim()));
+        const rendered = await page.locator('math semantics annotation').allTextContents();
+        expect(formulas.length).toBeGreaterThan(0);
+        expect(rendered.map(tex => tex.trim())).toEqual(formulas);
+        await expect(page.locator('math merror')).toHaveCount(0);
+        await expect(page.locator('math mfrac').first()).toBeVisible();
+      }
       const links = page.locator('.chapter-list a');
       expect(await links.evaluateAll(items => items.map(a => a.hash))).toEqual(chapters.map(c => '#' + c.id));
       const rendered = await page.locator('article.chapter').evaluateAll(items => items.map(article => ({
@@ -66,6 +76,23 @@ test.describe('reading without JavaScript', () => {
       await expect(page.locator('article:target h2')).toBeInViewport();
     });
   }
+});
+
+test('MATH1013 is discoverable by subject, course name and theorem', async ({ page }) => {
+  await page.goto('/academy/');
+  await page.getByRole('link', { name: 'MATH', exact: true }).click();
+  await page.getByRole('link', { name: /MATH1013/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math1013\/index\.html$/);
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.locator('#search input');
+  await query.fill('calculus');
+  await expect(page.locator('#search li:visible').first()).toContainText('MATH1013');
+  await query.fill("math1013 l'hopital");
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('lhopital');
+  await page.getByRole('searchbox').fill('stolz-cesaro');
+  await page.locator('.matches a[href^="#growth-"]').first().click();
+  await expect(page.locator('#growth .topic:target h3')).toContainText('Stolz–Cesàro');
 });
 
 test('global search opens the right chapter, course search finds body text and code', async ({ page }) => {

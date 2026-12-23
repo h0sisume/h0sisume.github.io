@@ -9,6 +9,36 @@ async function advance(lab, steps, name = 'Next') {
 
 // Check the effect of each interaction, including cases where the demo must reset.
 const scenarios = {
+  async tolerance(lab) {
+    const slider = lab.getByRole('slider');
+    await slider.fill('1');
+    await expect(lab.locator('output')).toContainText('δ = 0.2');
+    await expect(lab.locator('output')).toContainText('3.24 < x² < 4.84');
+    await lab.getByText('Reset').click();
+    await expect(slider).toHaveValue('2');
+  },
+  async secant(lab) {
+    await lab.getByRole('slider').fill('-0.5');
+    await expect(lab.locator('output')).toContainText('Secant slope = 1.5');
+    await lab.getByRole('slider').fill('0');
+    await expect(lab.locator('output')).toContainText('undefined. Its limit is 2');
+  },
+  async newton(lab) {
+    await advance(lab, 1);
+    await expect(lab.locator('output')).toContainText('Next x = 1.416666667');
+    await advance(lab, 3);
+    await expect(lab.locator('output')).toContainText('x = 1.414213562');
+    await expect(lab.getByText('Next', { exact: true })).toBeDisabled();
+    await advance(lab, 1, 'Reset');
+    await expect(lab.locator('output')).toContainText('Step 0');
+  },
+  async cubic(lab) {
+    await expect(lab.locator('output')).toContainText('local maximum');
+    await lab.getByRole('slider').fill('0');
+    await expect(lab.locator('output')).toContainText('f′ = -3 (falling) · f″ = 0 (inflection)');
+    await lab.getByRole('slider').fill('1');
+    await expect(lab.locator('output')).toContainText('local minimum');
+  },
   async byte(lab) {
     await lab.getByRole('button', { name: 'Bit with weight 32' }).click();
     await expect(lab.locator('output')).toContainText('Decimal 97 · Hex 0x61 · ASCII a');

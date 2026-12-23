@@ -17,11 +17,13 @@ const pageIndex = [
   },
   {
     "title": "COMP2011",
+    "subtitle": "Programming with C++",
     "section": "Academy / COMP",
     "path": "academy/comp/comp2011/index.html"
   },
   {
     "title": "COMP2012",
+    "subtitle": "Object-Oriented C++ and Data Structures",
     "section": "Academy / COMP",
     "path": "academy/comp/comp2012/index.html"
   },
@@ -29,6 +31,12 @@ const pageIndex = [
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
+  },
+  {
+    "title": "MATH1013",
+    "subtitle": "Calculus IB",
+    "section": "Academy / MATH",
+    "path": "academy/math/math1013/index.html"
   },
   {
     "title": "Others",
@@ -324,6 +332,138 @@ const pageIndex = [
     "title": "Linux and debugging",
     "section": "COMP2012",
     "path": "academy/comp/comp2012/index.html#debugging",
+    "chapter": true
+  },
+  {
+    "title": "Logic, quantifiers and proof",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#logic",
+    "chapter": true
+  },
+  {
+    "title": "Sets, intervals and inequalities",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#sets",
+    "chapter": true
+  },
+  {
+    "title": "Induction, sums and products",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#induction",
+    "chapter": true
+  },
+  {
+    "title": "Functions, domains and graphs",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#functions",
+    "chapter": true
+  },
+  {
+    "title": "Symmetry, order and inverses",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#inverses",
+    "chapter": true
+  },
+  {
+    "title": "Powers, logarithms and trigonometry",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#elementary",
+    "chapter": true
+  },
+  {
+    "title": "Sequences and convergence",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#sequences",
+    "chapter": true
+  },
+  {
+    "title": "Limits of functions and computation",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#limits",
+    "chapter": true
+  },
+  {
+    "title": "Infinity and asymptotes",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#infinity",
+    "chapter": true
+  },
+  {
+    "title": "Rigorous definitions and limit proofs",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#epsilon-delta",
+    "chapter": true
+  },
+  {
+    "title": "Continuity and existence theorems",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#continuity",
+    "chapter": true
+  },
+  {
+    "title": "Differentiability and tangent lines",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#derivative",
+    "chapter": true
+  },
+  {
+    "title": "Rules of differentiation",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#rules",
+    "chapter": true
+  },
+  {
+    "title": "The chain rule and its consequences",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#chain",
+    "chapter": true
+  },
+  {
+    "title": "Higher derivatives and Leibniz’s rule",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#higher",
+    "chapter": true
+  },
+  {
+    "title": "Linear approximation and Newton’s method",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#newton",
+    "chapter": true
+  },
+  {
+    "title": "Critical points and extrema",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#extrema",
+    "chapter": true
+  },
+  {
+    "title": "Rolle’s theorem and the mean value theorem",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#mvt",
+    "chapter": true
+  },
+  {
+    "title": "L’Hôpital’s rule and indeterminate forms",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#lhopital",
+    "chapter": true
+  },
+  {
+    "title": "Growth rates and Stolz–Cesàro",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#growth",
+    "chapter": true
+  },
+  {
+    "title": "Concavity, inflection and graph sketching",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#sketching",
+    "chapter": true
+  },
+  {
+    "title": "Antiderivatives and initial value problems",
+    "section": "MATH1013",
+    "path": "academy/math/math1013/index.html#primitives",
     "chapter": true
   }
 ];

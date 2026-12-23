@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#8548ff" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#8548ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#cf96ff" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#5520cf" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2="0">
+      <stop stop-color="#763ce6"/><stop offset=".55" stop-color="#b17bfd"/><stop offset="1" stop-color="#421787"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#f5deff"/>
+    <path id="wave" d="M79 146C132 -80 236 286 307 34"/>
+    <clipPath id="under"><path d="M79 146C132 -80 236 286 307 34V156L79 182Z"/></clipPath>
+  </defs>
+  <ellipse cx="195" cy="119" rx="194" ry="118" fill="url(#aura)"/>
+  <ellipse cx="196" cy="118" rx="179" ry="68" transform="rotate(-13 196 118)" stroke="#cfaaff" stroke-dasharray="3 6" opacity=".55"/>
+  <path d="M43 166L283 112 350 160 110 214 43 166V175L110 223 350 169V160L110 214" fill="url(#edge)" stroke="#e7cfff"/>
+  <path d="M43 166L283 112 350 160 110 214Z" fill="#32126d" stroke="#e7cfff"/>
+  <path d="M83 157l67 48m-27-57 67 48m-27-57 67 48m-27-57 67 48m-27-57 67 48M60 178l240-54M77 190l240-54M93 202l240-54" stroke="#a674ff" opacity=".62"/>
+  <path d="M194 185V28m-6 8 6-8 6 8M61 185l275-31-9-4m9 4-8 6" stroke="#cca9ff" stroke-width="1.5"/>
+  <g clip-path="url(#under)">
+    <path d="M79 10H307V200H79Z" fill="url(#glass)"/>
+    <path d="M79 10V200M98 10V200M117 10V200M136 10V200M155 10V200M174 10V200M193 10V200M212 10V200M231 10V200M250 10V200M269 10V200M288 10V200M307 10V200" stroke="#e4c6ff" stroke-width="2" opacity=".53"/>
+  </g>
+  <use href="#wave" stroke="#8144ff" stroke-width="10"/>
+  <use href="#wave" stroke="#f8deff" stroke-width="4"/>
+  <path d="M103.25 36.25L269.25 163.25" stroke="#8ef0ed" stroke-width="2.6"/>
+  <circle cx="186.25" cy="99.75" r="6" fill="#ecfbff" stroke="#6a39b8" stroke-width="2"/>
+  <use href="#star" x="67" y="73"/><use href="#star" x="253" y="48"/>
+  <use href="#star" transform="translate(339 99) scale(.7)"/>
+  <use href="#star" transform="translate(170 206) scale(.6)"/>
+  <g fill="#d6baff"><circle cx="102" cy="31" r="2"/><circle cx="165" cy="54" r="2.5"/><circle cx="318" cy="195" r="2"/><circle cx="42" cy="129" r="2.5"/><circle cx="273" cy="65" r="2"/></g>
+</svg>

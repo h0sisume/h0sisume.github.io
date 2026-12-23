@@ -4,10 +4,18 @@ import { escapeHTML as esc } from './blocks.mjs';
 import { icon } from './icons.mjs';
 
 // Compile Markdown at build time. Nothing on the page needs a server or a CDN.
-function renderChapter(markdown, id, demos) {
-  const html = execFileSync('pandoc', [
-    '-f', 'gfm', '-t', 'html5', '--wrap=none', '--section-divs', '--preserve-tabs', '--id-prefix=' + id + '-',
+function renderChapter(markdown, id, demos, math) {
+  const reader = math ? ['-f', 'gfm+tex_math_dollars', '--mathml', '--fail-if-warnings'] : ['-f', 'gfm'];
+  let html = execFileSync('pandoc', [
+    ...reader, '-t', 'html5', '--wrap=none', '--section-divs', '--preserve-tabs', '--id-prefix=' + id + '-',
   ], { input: markdown, encoding: 'utf8' });
+
+  if (math) html = html.replace(/<math display="(inline|block)"[\s\S]*?<\/math>/g, (formula, mode) => {
+    // Some 3.1.11.1 packages tag these operators as identifiers. Match upstream MathML spacing.
+    const mathml = formula.replace(/<mi>([−+±∩∪*])<\/mi>/g, '<mo>$1</mo>');
+    // Let long formulas scroll independently of the surrounding text on small screens.
+    return `<span class="formula ${mode}">${mathml}</span>`;
+  });
 
   // The outer article uses the stable ID from the course manifest.
   return html.trim().replace(/^<section [^>]+>\s*/, '').replace(/<\/section>$/, '')
@@ -37,7 +45,7 @@ export function prepareCourse(page) {
       const text = readFileSync(new URL(number + '.md', directory), 'utf8').trim();
       const title = text.match(/^## (.+)/)?.[1];
       if (!title || text.match(/^## /gm).length !== 1) throw new Error('Check Markdown heading in ' + number);
-      const html = renderChapter(text, id, pending);
+      const html = renderChapter(text, id, pending, page.course.math);
       chapters.push({ group, id, label, title, source, html, number });
       notes.push(text.replace(/^## /, `## ${number} · `), `*Course material — ${source}*`);
     }

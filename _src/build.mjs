@@ -16,7 +16,7 @@ function pages(node, ancestors = [], directory = '') {
   const path = directory + 'index.html';
   if (index.has(path)) throw new Error('Duplicate page ' + path);
   const section = ancestors.slice(1).map(parent => parent.title).join(' / ');
-  index.set(path, { title: node.title, section, path });
+  index.set(path, { title: node.title, subtitle: node.subtitle, section, path });
 
   const page = { ...node, ancestors, path, root: '../'.repeat(ancestors.length) };
   page.children = node.children?.map(child => pages(child, [...ancestors, page], directory));

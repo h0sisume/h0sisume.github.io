@@ -1,0 +1,50 @@
+@font-face {
+  font-family: "STIX Two Math";
+  src: url("fonts/stix-two-math.woff2") format("woff2");
+  font-display: swap;
+}
+
+.formula {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: #f5ebff;
+}
+.formula math {
+  font-family: "STIX Two Math", math;
+  font-size: 1.13em;
+  padding: .13em .04em;
+}
+.formula.inline {
+  display: inline-block;
+  vertical-align: middle;
+}
+.formula.block {
+  display: block;
+  padding: 11px 6px;
+  background: #b899fa0b;
+  border-left: 2px solid #9572d7;
+}
+.formula.block math { width: max-content; margin-inline: auto; font-size: 1.22em; }
+.chapter table .formula { max-width: none; }
+.chapter table td { vertical-align: middle; }
+
+.plot .cells svg { width: 100%; max-width: 520px; margin-inline: auto; }
+.plot .cells { background: #100b1b; border: 1px solid var(--paper-line); }
+.plot .controls label { display: flex; gap: 10px; align-items: center; flex: 1 1 180px; }
+.plot input[type="range"] { flex: 1; padding: 0; margin: 0; accent-color: var(--lavender); cursor: pointer; }
+.plot text { font: 14px var(--mono); fill: var(--muted); }
+.plot output { min-height: 3.3em; }
+@media(max-width: 600px) {
+  .formula.block math { font-size: 1.075em; }
+  .plot text { font-size: 18px; }
+  .plot output { min-height: 4.95em; }
+}
+@media print {
+  .formula { color: black; overflow: visible; }
+}
+@media(max-width: 390px) {
+  .chapter { padding-inline: 12px; }
+  .formula.block { margin-inline: -12px; max-width: none; padding-inline: 0; }
+  .formula math, .formula.block math { font-size: 1em; }
+}

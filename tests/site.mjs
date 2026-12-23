@@ -23,7 +23,9 @@ export const courses = [];
 function visit(node, directory, ancestors) {
   const path = directory + 'index.html';
   const section = ancestors.slice(1).join(' / ');
-  pages.push({ path, title: node.title, section });
+  const page = { path, title: node.title, section };
+  if (node.subtitle) page.subtitle = node.subtitle;
+  pages.push(page);
 
   if (node.course) {
     const { groups, directory: source, demos = {}, attribution } = node.course;
@@ -33,7 +35,7 @@ function visit(node, directory, ancestors) {
       const title = markdown.split('\n')[0].slice(3).trim();
       return { id, label, credit, number, markdown, title };
     });
-    courses.push({ title: node.title, path, source, chapters, demos, attribution });
+    courses.push({ title: node.title, path, source, chapters, demos, attribution, math: node.course.math });
   }
 
   for (const child of node.children ?? []) {
