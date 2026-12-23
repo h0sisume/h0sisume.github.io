@@ -9,6 +9,49 @@ async function advance(lab, steps, name = 'Next') {
 
 // Check the effect of each interaction, including cases where the demo must reset.
 const scenarios = {
+  async saddle(lab) {
+    const height = lab.getByRole('slider', { name: 'Height h' });
+    const result = lab.locator('output');
+    await height.fill('0');
+    await expect(result).toContainText('Two lines · y = ±x');
+    await height.fill('-0.4');
+    await expect(result).toContainText('Hyperbola opening along y · Vertex distance = 0.6325');
+    await advance(lab, 1, 'Reset');
+    await expect(result).toContainText('h = 0.4 · Hyperbola opening along x');
+  },
+  async direction(lab) {
+    const turn = lab.getByRole('slider', { name: 'Turn' });
+    const result = lab.locator('output');
+    await turn.fill('0');
+    await expect(result).toContainText('Slope = 4.4721 (uphill)');
+    await turn.fill('90');
+    await expect(result).toContainText('Slope = 0 (level tangent)');
+    await turn.fill('180');
+    await expect(result).toContainText('Slope = -4.4721 (downhill)');
+  },
+  async slices(lab) {
+    const orientation = lab.getByRole('combobox', { name: 'Slice orientation' });
+    const result = lab.locator('output');
+    await expect(result).toHaveText('x = 0.25 · 0.0625 ≤ y ≤ 0.25 · Slice length = 0.1875');
+    await orientation.selectOption({ label: 'Horizontal' });
+    await expect(lab.locator('svg')).toContainText('dx dy');
+    await expect(result).toHaveText('y = 0.25 · 0.25 ≤ x ≤ 0.5 · Slice length = 0.25');
+    await lab.getByRole('slider', { name: 'Position' }).fill('1');
+    await expect(result).toContainText('Slice length = 0');
+  },
+  async winding(lab) {
+    const center = lab.getByRole('slider', { name: 'Center c' });
+    const result = lab.locator('output');
+    await expect(result).toContainText('Winding number = 1 · Circulation = 2π');
+    await lab.getByRole('combobox', { name: 'Traversal' }).selectOption({ label: 'Clockwise' });
+    await expect(result).toContainText('Winding number = -1 · Circulation = −2π');
+    await center.fill('1');
+    await expect(result).toContainText('Path hits the origin · Winding and circulation undefined');
+    await center.fill('1.5');
+    await expect(result).toContainText('Winding number = 0 · Circulation = 0');
+    await advance(lab, 1, 'Reset');
+    await expect(result).toHaveText('c = 0.5 · Winding number = 1 · Circulation = 2π');
+  },
   async quadrature(lab) {
     const rule = lab.getByRole('combobox', { name: 'Integration rule' });
     const strips = lab.getByRole('slider', { name: 'Strips' });

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#9e66ff" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#7436d3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2=".2" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ba85ff"/><stop offset=".48" stop-color="#722dee"/><stop offset="1" stop-color="#381378"/>
+    </linearGradient>
+    <path id="star" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2-9 0Q-1-2 0-12Z" fill="#f9e5ff"/>
+  </defs>
+  <ellipse cx="195" cy="116" rx="192" ry="116" fill="url(#glow)"/>
+  <ellipse cx="197" cy="116" rx="178" ry="74" transform="rotate(-13 197 116)" stroke="#e7baff" stroke-dasharray="2 6" opacity=".72"/>
+  <path d="M195 214V14l-5 9m5-9 5 9M21 140 366 85l-9-3m9 3-7 6M55 26 332 196l-3-9m3 9-10 1" stroke="#cda7ff" stroke-width="1.5"/>
+  <g opacity=".92">
+    <path d="M46 98Q146 200 246 66L252.13 55.92Q152.13 189.92 52.13 87.92Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M52.13 87.92Q152.13 189.92 252.13 55.92L258.25 47.69Q158.25 181.69 58.25 79.69Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M58.25 79.69Q158.25 181.69 258.25 47.69L264.38 41.3Q164.38 175.3 64.38 73.3Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M64.38 73.3Q164.38 175.3 264.38 41.3L270.5 36.75Q170.5 170.75 70.5 68.75Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M70.5 68.75Q170.5 170.75 270.5 36.75L276.63 34.05Q176.63 168.05 76.63 66.05Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M76.63 66.05Q176.63 168.05 276.63 34.05L282.75 33.19Q182.75 167.19 82.75 65.19Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M82.75 65.19Q182.75 167.19 282.75 33.19L288.88 34.17Q188.88 168.17 88.88 66.17Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M88.88 66.17Q188.88 168.17 288.88 34.17L295 37Q195 171 95 69Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M95 69Q195 171 295 37L301.13 41.67Q201.13 175.67 101.13 73.67Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M101.13 73.67Q201.13 175.67 301.13 41.67L307.25 48.19Q207.25 182.19 107.25 80.19Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M107.25 80.19Q207.25 182.19 307.25 48.19L313.38 56.55Q213.38 190.55 113.38 88.55Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M113.38 88.55Q213.38 190.55 313.38 56.55L319.5 66.75Q219.5 200.75 119.5 98.75Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M119.5 98.75Q219.5 200.75 319.5 66.75L325.63 78.8Q225.63 212.8 125.63 110.8Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M125.63 110.8Q225.63 212.8 325.63 78.8L331.75 92.69Q231.75 226.69 131.75 124.69Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M131.75 124.69Q231.75 226.69 331.75 92.69L337.88 108.42Q237.88 242.42 137.88 140.42Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M137.88 140.42Q237.88 242.42 337.88 108.42L344 126Q244 260 144 158Z" fill="url(#sheet)" stroke="#d6a1ff" stroke-width="1"/>
+    <path d="M46 98Q95 10 144 158" stroke="#ebcfff" opacity=".74"/>
+    <path d="M58.5 109.83Q107.5 21.83 156.5 169.83" stroke="#ebcfff" opacity=".74"/>
+    <path d="M71 119.81Q120 31.81 169 179.81" stroke="#ebcfff" opacity=".74"/>
+    <path d="M83.5 127.95Q132.5 39.95 181.5 187.95" stroke="#ebcfff" opacity=".74"/>
+    <path d="M96 134.25Q145 46.25 194 194.25" stroke="#ebcfff" opacity=".74"/>
+    <path d="M108.5 138.7Q157.5 50.7 206.5 198.7" stroke="#ebcfff" opacity=".74"/>
+    <path d="M121 141.31Q170 53.31 219 201.31" stroke="#ebcfff" opacity=".74"/>
+    <path d="M133.5 142.08Q182.5 54.08 231.5 202.08" stroke="#ebcfff" opacity=".74"/>
+    <path d="M146 141Q195 53 244 201" stroke="#ebcfff" opacity=".74"/>
+    <path d="M158.5 138.08Q207.5 50.08 256.5 198.08" stroke="#ebcfff" opacity=".74"/>
+    <path d="M171 133.31Q220 45.31 269 193.31" stroke="#ebcfff" opacity=".74"/>
+    <path d="M183.5 126.7Q232.5 38.7 281.5 186.7" stroke="#ebcfff" opacity=".74"/>
+    <path d="M196 118.25Q245 30.25 294 178.25" stroke="#ebcfff" opacity=".74"/>
+    <path d="M208.5 107.95Q257.5 19.95 306.5 167.95" stroke="#ebcfff" opacity=".74"/>
+    <path d="M221 95.81Q270 7.81 319 155.81" stroke="#ebcfff" opacity=".74"/>
+    <path d="M233.5 81.83Q282.5 -6.17 331.5 141.83" stroke="#ebcfff" opacity=".74"/>
+    <path d="M246 66Q295 -22 344 126" stroke="#ebcfff" opacity=".74"/>
+  </g>
+  <path d="M46 98Q146 200 246 66M144 158Q244 260 344 126M246 66Q295 -22 344 126M46 98Q95 10 144 158" stroke="#f5dcff" stroke-width="2"/>
+  <path d="M95 69Q195 171 295 37" stroke="#7341f3" stroke-width="9"/>
+  <path d="M95 69Q195 171 295 37" stroke="#fff2ff" stroke-width="3.5"/>
+  <path d="M146 141Q195 53 244 201" stroke="#94fff5" stroke-width="3"/>
+  <circle cx="195" cy="112" r="6" fill="white" stroke="#51159a" stroke-width="2"/>
+  <use href="#star" x="121" y="37"/><use href="#star" x="322" y="57"/>
+  <use href="#star" transform="translate(69 168) scale(.8)"/>
+  <use href="#star" transform="translate(282 214) scale(.6)"/>
+  <g fill="#ead2ff"><circle cx="144" cy="194" r="2.4"/><circle cx="232" cy="34" r="2"/><circle cx="349" cy="151" r="2.3"/><circle cx="45" cy="68" r="2"/></g>
+</svg>

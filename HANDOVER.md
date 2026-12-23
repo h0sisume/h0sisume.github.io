@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains two C++ courses and two calculus courses. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains two C++ courses and three calculus courses. Other branches intentionally include empty states.
 
-**Current baseline through MATH1014.** The site has 24 pages and four Markdown downloads. The global search index contains those 24 pages and 90 chapters. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current baseline through MATH2023.** The site has 25 pages and five Markdown downloads. The global search index contains those 25 pages and 114 chapters. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -41,7 +41,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013 and MATH1014. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | `utilities/` contains Front End, Back End, Database and Others. All four are empty. Nested topics and runnable HTML examples are supported. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -82,10 +82,26 @@ The Fall 2024 notes cover proof, functions, limits, continuity, differentiation 
 
 The illustration is `assets/harmonics.svg`. The graphs in `assets/math1014.js` compare numerical integration rules, trace a limaçon, approximate sine and build a square wave. Chapter 05 uses the total number of equal subintervals for all three rules. Simpson’s rule requires an even count, so the sharper Gaussian bound in Supplement A calls for eight subintervals even though seven meets the numerical inequality.
 
+### MATH2023 · Multivariable Calculus
+
+[Source manifest](_src/math2023/index.mjs) and `_src/math2023/01.md` through `24.md` produce [the course](academy/math/math2023/index.html) and [MATH2023.md](academy/math/math2023/MATH2023.md). **24 chapters and 95 topics.** The source is the 76-page `2023_Benz.pdf`, [Multivariable Calculus — A Quick Review](https://github.com/Stupid-Benz/MATH2023/tree/main) by Stupid-Benz and Bailan, HKUST Fall 2025. The manifest maps each chapter to the review’s sections and printed pages.
+
+| Chapters | Material | Review pages |
+| --- | --- | --- |
+| 01–05 | Vectors, lines, planes, quadrics, motion, arc length and area | 7–20 |
+| 06–13 | Limits, differentiability, Jacobians, gradients, tangent planes, extrema, constraints and vector operators | 22–41 |
+| 14–18 | Multiple integrals, changing order, coordinate transformations, surface area and volume | 43–55 |
+| 19–21 | Line integrals, potentials, Green’s theorem and winding numbers | 57–69 |
+| 22–24 | Parametric surfaces, flux, Stokes’ theorem and the divergence theorem | 70–76 |
+
+The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.js` show level curves of a saddle, directional derivatives, vertical and horizontal slices of a region, and circulation around a singularity. The static notes explain each calculation independently.
+
+**Source details.** In chapter 18, Example 4.12 requires splitting the height interval wherever the squared radius would be negative. The allowed heights are `[0, π/2] ∪ [3π/2, 5]`. Chapter 24 distinguishes the normal on a replacement disk from the outward normal on a disk closing the same surface. Page 2 of the review names CC BY-NC 4.0 but links to CC BY-NC-SA 4.0. The notes credit both authors and retain the supplied license link. The source PDF and working extracts remain outside Git.
+
 ## 4. Verification
 
 - The build checks parse scripts, reproduce committed files byte for byte in a temporary directory and validate the search index, manifests, demo targets and local CSS assets.
-- The Chromium tests use a temporary local HTTP server. They check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 17 demos and reading each course without JavaScript. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
+- The Chromium tests use a temporary local HTTP server. They check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 21 demos and reading each course without JavaScript. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
 - The workflow runs on branch pushes, pull requests and manual dispatch. A push with several commits tests the tip. After pushing, check the run for the actual commit. The test suite does not require the original PDFs.
 - Browser coverage is Chromium only. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
 
@@ -120,5 +136,5 @@ For each course, synthesize the supplied material in original language. Cover co
 ## 8. Recommended next steps
 
 1. **Resume from the current checkout.** Inspect `git status -sb`, `git remote -v`, `git rev-parse --show-object-format` and `git ls-remote origin refs/heads/main`. Preserve local edits and limit new work to the next user request.
-2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP2012 virtual` → `#dispatch` and `MATH1014 Fourier` → `#fourier`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
+2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP2012 virtual` → `#dispatch`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
 3. **If a push is requested**, work from up-to-date, compatible history. If formats still differ, use a clean compatible clone based on current `main` and transfer only the intended changes. Review the staged diff and run `git diff --cached --check`. Push without force and verify the remote commit. Check Pages separately before reporting a live deployment.

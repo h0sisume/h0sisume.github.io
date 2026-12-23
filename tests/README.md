@@ -58,9 +58,12 @@ The browser tests check local links, fragments, unique IDs, navigation, both sea
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
 interactive demo. For courses with math enabled, the tests compare the TeX in each
 rendered MathML annotation with the original Markdown and check for rendering errors.
-The MATH1014 tests check that both calculus courses can be found by name, that
-Fourier coefficients and the Dirichlet integral are searchable, and that the
-quadrature, polar, Taylor and Fourier controls produce the expected values.
+A search for `calculus` must return all three math courses. MATH1014 tests cover
+Fourier coefficients, the Dirichlet integral and the quadrature, polar, Taylor
+and Fourier controls. MATH2023 tests follow the MATH directory link, find Green’s
+theorem in global search and locate Gabriel’s horn in the course text. The four
+diagram tests check the saddle’s zero level, uphill and downhill slopes, reversal
+of integration order and what happens when a loop crosses a singularity.
 Layout checks cover 1440, 390 and 320 pixel widths.
 
 ## Extending the tests

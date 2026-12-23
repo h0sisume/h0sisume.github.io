@@ -86,7 +86,7 @@ test('MATH1013 is discoverable by subject, course name and theorem', async ({ pa
   await page.getByRole('button', { name: 'Search pages' }).click();
   const query = page.locator('#search input');
   await query.fill('calculus');
-  for (const title of ['MATH1013', 'MATH1014']) {
+  for (const title of ['MATH1013', 'MATH1014', 'MATH2023']) {
     await expect(page.locator('#search li:not([data-chapter]):visible').filter({ hasText: title })).toHaveCount(1);
   }
   await query.fill("math1013 l'hopital");
@@ -114,6 +114,23 @@ test('MATH1014 is listed beside MATH1013 and both searches reach the right notes
   await page.getByRole('searchbox').fill('dirichlet integral');
   await page.locator('.matches a[href^="#feynman-"]').first().click();
   await expect(page.locator('#feynman .topic:target h3')).toContainText('Dirichlet integral');
+});
+
+test('MATH2023 opens from MATH and both searches find vector calculus notes', async ({ page }) => {
+  await page.goto('/academy/math/');
+  await page.locator('.directory').getByRole('link', { name: /MATH2023/ }).click();
+  await expect(page.locator('h1')).toHaveText('MATH2023');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('multivariable calculus');
+  await expect(page.locator('#search li:visible')).toHaveCount(1);
+  await expect(page.locator('#search li:visible')).toContainText('MATH2023');
+  await query.fill('math2023 green');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('green');
+  await page.getByRole('searchbox').fill('gabriel');
+  await page.locator('.matches a[href^="#surfaces-"]').first().click();
+  await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
 test('global search opens the right chapter, course search finds body text and code', async ({ page }) => {

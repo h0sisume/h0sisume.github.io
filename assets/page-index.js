@@ -45,6 +45,12 @@ const pageIndex = [
     "path": "academy/math/math1014/index.html"
   },
   {
+    "title": "MATH2023",
+    "subtitle": "Multivariable Calculus",
+    "section": "Academy / MATH",
+    "path": "academy/math/math2023/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -662,6 +668,150 @@ const pageIndex = [
     "title": "Fourier convergence, jumps and the Basel problem",
     "section": "MATH1014",
     "path": "academy/math/math1014/index.html#jumps",
+    "chapter": true
+  },
+  {
+    "title": "Vectors, projections and products",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#vectors",
+    "chapter": true
+  },
+  {
+    "title": "Lines, planes and shortest distances",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#lines",
+    "chapter": true
+  },
+  {
+    "title": "Cylinders and quadric surfaces",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#quadrics",
+    "chapter": true
+  },
+  {
+    "title": "Vector functions and motion along curves",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#motion",
+    "chapter": true
+  },
+  {
+    "title": "Arc length, area and volume",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#length",
+    "chapter": true
+  },
+  {
+    "title": "Domains, level sets and multivariable limits",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#limits",
+    "chapter": true
+  },
+  {
+    "title": "Partial derivatives and differentiability",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#partials",
+    "chapter": true
+  },
+  {
+    "title": "Jacobian matrices, the chain rule and implicit differentiation",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#chain",
+    "chapter": true
+  },
+  {
+    "title": "Gradients and directional derivatives",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#gradient",
+    "chapter": true
+  },
+  {
+    "title": "Tangent planes, differentials and the mean value theorem",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#tangent",
+    "chapter": true
+  },
+  {
+    "title": "Critical points, Hessians and local extrema",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#hessian",
+    "chapter": true
+  },
+  {
+    "title": "Constrained optimization and Lagrange multipliers",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#lagrange",
+    "chapter": true
+  },
+  {
+    "title": "Gradient, divergence, curl and the Laplacian",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#operators",
+    "chapter": true
+  },
+  {
+    "title": "Double integrals on rectangles",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#double",
+    "chapter": true
+  },
+  {
+    "title": "Double integrals over general regions",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#regions",
+    "chapter": true
+  },
+  {
+    "title": "Polar coordinates and the Jacobian",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#polar",
+    "chapter": true
+  },
+  {
+    "title": "Surface area and triple integrals",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#triple",
+    "chapter": true
+  },
+  {
+    "title": "Cylindrical and spherical coordinates",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#coordinates",
+    "chapter": true
+  },
+  {
+    "title": "Vector fields, work and line integrals",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#work",
+    "chapter": true
+  },
+  {
+    "title": "Conservative fields, potentials and the curl test",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#potentials",
+    "chapter": true
+  },
+  {
+    "title": "Green’s theorem and winding numbers",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#green",
+    "chapter": true
+  },
+  {
+    "title": "Parametric surfaces and orientation",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#surfaces",
+    "chapter": true
+  },
+  {
+    "title": "Scalar surface integrals and flux",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#flux",
+    "chapter": true
+  },
+  {
+    "title": "Stokes’ theorem and the divergence theorem",
+    "section": "MATH2023",
+    "path": "academy/math/math2023/index.html#stokes",
     "chapter": true
   }
 ];
