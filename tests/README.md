@@ -38,16 +38,16 @@ The generator leaves old files behind when pages move.
 
 ## Full suite
 
-Use Node.js 20 or newer, Pandoc and Chromium. The Playwright dependency is confined to
-this directory. Install once on a fresh checkout with
+Use Node.js 20 or newer, Pandoc, Microsoft Edge and Playwright's bundled Chromium. The
+Playwright dependency is confined to this directory. Install once on a fresh checkout with
 
 ```sh
 npm --prefix tests ci
-(cd tests && npx playwright install chromium)
+(cd tests && npx playwright install chromium msedge)
 ```
 
-The browser installation is optional if `chromium` is already on your PATH.
-Set `CHROMIUM_PATH` to choose a specific executable.
+The browser installations are optional when the required browsers are already available.
+The test configuration runs the `edge` and `chromium` projects.
 
 Run both the build checks and the browser tests with
 

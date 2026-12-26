@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    name: Build and Chromium
+    name: Build, Edge and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -40,10 +40,10 @@ jobs:
       - name: Install browser test dependencies
         run: npm ci
 
-      - name: Install Chromium and system dependencies
-        run: npx playwright install --with-deps chromium
+      - name: Install Edge, Chromium and system dependencies
+        run: npx playwright install --with-deps chromium msedge
 
-      - name: Test navigation, Utilities and courses in Chromium
+      - name: Test navigation, Utilities and courses in Edge and Chromium
         run: npm run test:browser
 
       - name: Save browser failure details

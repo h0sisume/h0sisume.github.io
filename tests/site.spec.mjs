@@ -8,6 +8,10 @@ function pythonBlocks(markdown) {
   return Array.from(markdown.matchAll(/^```python\n([\s\S]*?)\n```$/gm), match => match[1]);
 }
 
+function normalizeNewlines(text) {
+  return text.replace(/\r\n/g, '\n');
+}
+
 test('every page has unique IDs and valid local links, assets and fragments', async ({ page, baseURL }) => {
   const ids = new Map();
   const links = [];
@@ -190,7 +194,7 @@ test('copying a Python function keeps indentation and literal escape sequences',
   await expect(bar).toContainText('Python');
   await bar.getByRole('button', { name: 'Copy' }).click();
   await expect(bar.getByRole('button')).toHaveText('Copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(source);
+  expect(normalizeNewlines(await page.evaluate(() => navigator.clipboard.readText()))).toBe(source);
 });
 
 test('MATH1013 is discoverable by subject, course name and theorem', async ({ page }) => {
@@ -319,7 +323,7 @@ for (const { path, title, chapters, attribution } of courses) {
     const sections = saved.split(/^## /m).slice(1);
     expect(sections).toHaveLength(chapters.length);
     for (const [i, chapter] of chapters.entries()) {
-      expect(sections[i]).toContain(chapter.number + ' · ' + chapter.markdown.slice(3));
+      expect(normalizeNewlines(sections[i])).toContain(chapter.number + ' · ' + chapter.markdown.slice(3));
       expect(sections[i]).toContain(chapter.credit);
     }
   });
@@ -335,5 +339,5 @@ test('copying the Makefile preserves literal recipe tabs', async ({ page, contex
   const make = courses.find(c => c.title === 'COMP2012').chapters.find(c => c.id === 'make');
   const recipe = make.markdown.match(/```makefile\n([\s\S]+?)\n```/)[1];
   expect(recipe).toMatch(/^\t\$\(CXX\)/m);
-  expect(copied.trimEnd()).toBe(recipe);
+  expect(normalizeNewlines(copied.trimEnd())).toBe(recipe);
 });
