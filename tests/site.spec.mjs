@@ -166,6 +166,19 @@ test('COMP1021 opens from COMP and both searches reach its Python notes', async 
   await expect(page.locator('#events .topic:target h3')).toHaveText('A complete three-handle mixer');
 });
 
+test('COMP2211 opens from COMP and searches the AI notes', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  const directory = page.locator('.directory');
+  await expect(directory.getByRole('link', { name: /COMP2211/ })).toBeVisible();
+  await directory.getByRole('link', { name: /COMP2211/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp2211\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP2211');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('alpha beta');
+  await page.locator('.matches a[href="#minimax"]').click();
+  await expect(page.locator('#minimax h2')).toHaveText('Minimax and alpha-beta search');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('Laplace');
+  await expect(page.locator('.matches a[href^="#bayes-"]')).toBeVisible();
+});
 test('copying a Python function keeps indentation and literal escape sequences', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const course = courses.find(c => c.title === 'COMP1021');

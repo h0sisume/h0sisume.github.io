@@ -34,6 +34,12 @@ const pageIndex = [
     "path": "academy/comp/comp2012/index.html"
   },
   {
+    "title": "COMP2211",
+    "subtitle": "Introduction to Artificial Intelligence",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp2211/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -502,6 +508,90 @@ const pageIndex = [
     "title": "Linux and debugging",
     "section": "COMP2012",
     "path": "academy/comp/comp2012/index.html#debugging",
+    "chapter": true
+  },
+  {
+    "title": "What artificial intelligence studies",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#foundations",
+    "chapter": true
+  },
+  {
+    "title": "Representing a learning problem",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#data",
+    "chapter": true
+  },
+  {
+    "title": "Bayes' rule and Naive Bayes classification",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#bayes",
+    "chapter": true
+  },
+  {
+    "title": "Nearest neighbours and model evaluation",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#knn",
+    "chapter": true
+  },
+  {
+    "title": "K-means clustering and principal components",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#clustering",
+    "chapter": true
+  },
+  {
+    "title": "Neurons and the perceptron",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#perceptron",
+    "chapter": true
+  },
+  {
+    "title": "Multilayer perceptrons and backpropagation",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#backprop",
+    "chapter": true
+  },
+  {
+    "title": "Designing, training and checking neural networks",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#networks",
+    "chapter": true
+  },
+  {
+    "title": "Digital images and geometric transformations",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#images",
+    "chapter": true
+  },
+  {
+    "title": "Image enhancement, convolution and morphology",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#filters",
+    "chapter": true
+  },
+  {
+    "title": "Convolutional neural networks",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#cnn",
+    "chapter": true
+  },
+  {
+    "title": "PyTorch tensors, devices and automatic differentiation",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#pytorch",
+    "chapter": true
+  },
+  {
+    "title": "Minimax and alpha-beta search",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#minimax",
+    "chapter": true
+  },
+  {
+    "title": "Ethics, fairness and responsible AI",
+    "section": "COMP2211",
+    "path": "academy/comp/comp2211/index.html#ethics",
     "chapter": true
   },
   {
