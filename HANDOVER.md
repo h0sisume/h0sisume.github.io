@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses and three calculus courses. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, three C++ courses and three calculus courses. Other branches intentionally include empty states.
 
-**Current site structure.** The site has 26 pages and six Markdown downloads. The global search index contains those 26 pages, 126 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 27 pages and seven Markdown downloads. The global search index contains those 27 pages, 140 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -43,7 +43,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011 and COMP2012. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012 and COMP2211. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -80,6 +80,13 @@ The notes cover const, lifetime, copying, static members, inheritance, polymorph
 
 **C++ sources.** The courses draw on 29 supplied PDFs for HKUST COMP2011 (Spring 2025, 686 pages including tutorials and language comparisons) and 19 for COMP2012 (Fall 2026, 707 pages). The manifests preserve source credits. The PDFs and working extracts are outside Git. Check attachment availability before promising a slide-by-slide audit in a new session.
 
+### COMP2211 · Introduction to Artificial Intelligence
+
+[Source manifest](_src/comp2211/index.mjs) and `_src/comp2211/01.md` through `14.md` produce [the course](academy/comp/comp2211/index.html) and [COMP2211.md](academy/comp/comp2211/COMP2211.md). **14 chapters and 44 topics.**
+
+The notes synthesize the supplied Lecture 0 Logistics, Lectures 1-11 and eight supplementary PDFs for HKUST COMP2211. They cover AI foundations and history, supervised and unsupervised learning, evaluation, Bayes and Naive Bayes, KNN, K-means, PCA, perceptrons, MLP backpropagation, neural-network design, image processing, CNNs, PyTorch, minimax and alpha-beta search, and responsible AI. The original PDFs remain outside Git. `assets/ai.svg` illustrates the learned network structure.
+
+The notes deliberately combine repeated supplements with their main lecture. They preserve the central formulas and proofs, including Bayes' rule, the K-means convergence argument, PCA projection, KNN's asymptotic conditions, backpropagation deltas, convolution geometry and alpha-beta bounds. The gamma-correction supplement uses a convention that conflicts with its code, so the page states the power-law transform and calls out the convention explicitly.
 ### MATH1013 · Calculus IB
 
 [Source manifest](_src/math1013/index.mjs) and `_src/math1013/01.md` through `22.md` produce [the course](academy/math/math1013/index.html) and [MATH1013.md](academy/math/math1013/MATH1013.md). **22 chapters and 105 topics.**
@@ -156,5 +163,5 @@ For each course, synthesize the supplied material in original language. Cover co
 ## 8. Recommended next steps
 
 1. **Resume from the current checkout.** Inspect `git status -sb`, `git remote -v`, `git rev-parse --show-object-format` and `git ls-remote origin refs/heads/main`. Preserve local edits and limit new work to the next user request.
-2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP1021 state diagrams` → `#states`, `COMP2012 virtual` → `#dispatch`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
+2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP1021 state diagrams` → `#states`, `COMP2012 virtual` → `#dispatch`, `COMP2211 alpha beta` → `#minimax`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
 3. **If a push is requested**, work from up-to-date, compatible history. If formats still differ, use a clean compatible clone based on current `main` and transfer only the intended changes. Review the staged diff and run `git diff --cached --check`. Push without force and verify the remote commit. Check Pages separately before reporting a live deployment.
