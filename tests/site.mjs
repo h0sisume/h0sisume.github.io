@@ -31,7 +31,9 @@ function visit(node, directory, ancestors) {
     const { groups, directory: source, demos = {}, attribution } = node.course;
     const chapters = groups.flatMap(([, items]) => items).map(([id, label, credit], i) => {
       const number = String(i + 1).padStart(2, '0');
-      const markdown = readFileSync(new URL(number + '.md', source), 'utf8').trim();
+      const markdown = readFileSync(new URL(number + '.md', source), 'utf8')
+        .replace(/\r\n/g, '\n')
+        .trim();
       const title = markdown.split('\n')[0].slice(3).trim();
       return { id, label, credit, number, markdown, title };
     });
