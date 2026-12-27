@@ -8,7 +8,7 @@
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
-**Handoff.** Commit `27e2e9c` introduced the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. No local patch is needed to recover them. The handoff checkout is commit `08ea870` on `main`, one commit ahead of its local `origin/main` reference. Check the current branch and working tree before editing.
+**Handoff.** Commit `27e2e9c` introduced the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. The browser-test workflow update is in `2d6e105`. Check the current branch and working tree before editing.
 
 ## 2. Architecture and local workflow
 

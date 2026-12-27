@@ -63,10 +63,11 @@ Run both the build checks and the browser tests with
 npm --prefix tests test
 ```
 
-That command runs the full Edge and Chromium suite. For local verification without a
-Chromium download, run `npm --prefix tests run test:build` and then the Edge command above.
-
 To run only the browser tests, use `npm --prefix tests run test:browser`.
+
+For local verification without a Chromium download, run `npm --prefix tests run test:build`
+and then the Edge command above.
+
 Playwright starts and stops a local HTTP server on a free loopback port. It blocks
 off-site requests. No Pages deployment, PDF files or running server are needed.
 
