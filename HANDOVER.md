@@ -2,17 +2,17 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, three C++ courses and three calculus courses. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course and three calculus courses. Other branches intentionally include empty states.
 
-**Current site structure.** The site has 27 pages and seven Markdown downloads. The global search index contains those 27 pages, 140 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 28 pages and eight Markdown downloads. The global search index contains those 28 pages, 159 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
-**Handoff.** Commit `27e2e9c` on `main` includes the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. No local patch is needed to recover them. Check the current branch and working tree before editing.
+**Handoff.** Commit `27e2e9c` introduced the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. No local patch is needed to recover them. The handoff checkout is commit `08ea870` on `main`, one commit ahead of its local `origin/main` reference. Check the current branch and working tree before editing.
 
 ## 2. Architecture and local workflow
 
-Run from the repository root with Node.js 18+ and Pandoc 3 on `PATH`. The site build needs no npm packages, application server or database. For the full test suite, use Node.js 24, Pandoc 3.1.11.1 and Chromium. Install the test dependencies under `tests/` as described in the testing guide.
+Run from the repository root with Node.js 18+ and Pandoc 3 on `PATH`. The site build needs no npm packages, application server or database. For the full browser suite, use Node.js 24, Pandoc 3.1.11.1, Microsoft Edge and Playwright’s bundled Chromium. A local Edge-only run uses the installed Edge channel and does not require a Chromium download. Install the test dependencies under `tests/` as described in the testing guide.
 
 ```sh
 git status -sb
@@ -43,7 +43,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012 and COMP2211. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -87,6 +87,13 @@ The notes cover const, lifetime, copying, static members, inheritance, polymorph
 The notes synthesize the supplied Lecture 0 Logistics, Lectures 1-11 and eight supplementary PDFs for HKUST COMP2211. They cover AI foundations and history, supervised and unsupervised learning, evaluation, Bayes and Naive Bayes, KNN, K-means, PCA, perceptrons, MLP backpropagation, neural-network design, image processing, CNNs, PyTorch, minimax and alpha-beta search, and responsible AI. The original PDFs remain outside Git. `assets/ai.svg` illustrates the learned network structure.
 
 The notes deliberately combine repeated supplements with their main lecture. They preserve the central formulas and proofs, including Bayes' rule, the K-means convergence argument, PCA projection, KNN's asymptotic conditions, backpropagation deltas, convolution geometry and alpha-beta bounds. The gamma-correction supplement uses a convention that conflicts with its code, so the page states the power-law transform and calls out the convention explicitly.
+
+### COMP2711 · Discrete Mathematical Tools for Computer Science
+
+[Source manifest](_src/comp2711/index.mjs) and `_src/comp2711/01.md` through `19.md` produce [the course](academy/comp/comp2711/index.html) and [COMP2711.md](academy/comp/comp2711/COMP2711.md). **19 chapters and 52 topics.**
+
+The notes synthesize Lectures 0-18 on logic, sets and functions, cardinality, modular arithmetic, GCDs, cryptography, algorithm analysis, induction, recursion, counting, probability and graph theory. They preserve the central definitions, formulas, proof strategies and algorithms, including quantifier laws, Cantor diagonalization, Bézout and the Chinese remainder theorem, RSA correctness, asymptotic bounds, structural induction, inclusion-exclusion, Bayes' theorem, expectation and variance, and Euler graph criteria. The source PDFs are in `D:\-A-Academy\-A-Course\COMP\COMP2711\lecture\` and remain outside Git. `assets/discrete.svg` illustrates the connected structures of the course.
+
 ### MATH1013 · Calculus IB
 
 [Source manifest](_src/math1013/index.mjs) and `_src/math1013/01.md` through `22.md` produce [the course](academy/math/math1013/index.html) and [MATH1013.md](academy/math/math1013/MATH1013.md). **22 chapters and 105 topics.**

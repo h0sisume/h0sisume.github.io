@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" role="img" aria-labelledby="title desc">
+  <title id="title">A discrete mathematics network</title>
+  <desc id="desc">Purple nodes connected by lines around a central logical symbol.</desc>
+  <defs>
+    <linearGradient id="glow" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#b99cff"/>
+      <stop offset="1" stop-color="#6d4ed4"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="390" height="236" rx="18" fill="#151022"/>
+  <g stroke="#7457d8" stroke-width="2" opacity=".75">
+    <path d="M43 48 126 94 74 188 183 164 302 193 347 88 261 45 126 94 261 45 302 193" fill="none"/>
+    <path d="M43 48 183 164M74 188 347 88M126 94 302 193" fill="none" opacity=".45"/>
+  </g>
+  <g fill="#b99cff" opacity=".35" filter="url(#soft)">
+    <circle cx="43" cy="48" r="13"/><circle cx="126" cy="94" r="13"/><circle cx="74" cy="188" r="13"/>
+    <circle cx="183" cy="164" r="13"/><circle cx="302" cy="193" r="13"/><circle cx="347" cy="88" r="13"/><circle cx="261" cy="45" r="13"/>
+  </g>
+  <g fill="url(#glow)" stroke="#e5dcff" stroke-width="1.5">
+    <circle cx="43" cy="48" r="6"/><circle cx="126" cy="94" r="6"/><circle cx="74" cy="188" r="6"/>
+    <circle cx="183" cy="164" r="6"/><circle cx="302" cy="193" r="6"/><circle cx="347" cy="88" r="6"/><circle cx="261" cy="45" r="6"/>
+  </g>
+  <g transform="translate(195 111)" fill="none" stroke="#f3efff" stroke-width="3" stroke-linecap="round">
+    <path d="M-24-21h14c13 0 22 8 22 21s-9 21-22 21h-14z"/>
+    <path d="M-24-21v42M17-21v42" opacity=".22"/>
+    <circle cx="33" cy="-12" r="2" fill="#f3efff"/><circle cx="33" cy="12" r="2" fill="#f3efff"/>
+  </g>
+</svg>

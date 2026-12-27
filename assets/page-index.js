@@ -40,6 +40,12 @@ const pageIndex = [
     "path": "academy/comp/comp2211/index.html"
   },
   {
+    "title": "COMP2711",
+    "subtitle": "Discrete Mathematical Tools for Computer Science",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp2711/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -592,6 +598,120 @@ const pageIndex = [
     "title": "Ethics, fairness and responsible AI",
     "section": "COMP2211",
     "path": "academy/comp/comp2211/index.html#ethics",
+    "chapter": true
+  },
+  {
+    "title": "Why discrete mathematics matters",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#orientation",
+    "chapter": true
+  },
+  {
+    "title": "Propositions and logical equivalence",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#propositions",
+    "chapter": true
+  },
+  {
+    "title": "Predicates and quantifiers",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#predicates",
+    "chapter": true
+  },
+  {
+    "title": "Inference rules and proof techniques",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#proofs",
+    "chapter": true
+  },
+  {
+    "title": "Sets, functions and cardinality",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#sets",
+    "chapter": true
+  },
+  {
+    "title": "Divisibility and modular arithmetic",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#modular",
+    "chapter": true
+  },
+  {
+    "title": "GCDs, inverses and the Chinese remainder theorem",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#gcd",
+    "chapter": true
+  },
+  {
+    "title": "Cryptography and one-way functions",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#crypto",
+    "chapter": true
+  },
+  {
+    "title": "Algorithm analysis and asymptotic growth",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#algorithms",
+    "chapter": true
+  },
+  {
+    "title": "Mathematical induction",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#induction",
+    "chapter": true
+  },
+  {
+    "title": "Recurrences and recursive algorithms",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#recursion",
+    "chapter": true
+  },
+  {
+    "title": "The basic counting principles",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#counting",
+    "chapter": true
+  },
+  {
+    "title": "Permutations and combinations",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#combinations",
+    "chapter": true
+  },
+  {
+    "title": "Binomial coefficients and identities",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#binomial",
+    "chapter": true
+  },
+  {
+    "title": "Inclusion-exclusion and derangements",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#inclusion-exclusion",
+    "chapter": true
+  },
+  {
+    "title": "Probability models and independence",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#probability",
+    "chapter": true
+  },
+  {
+    "title": "Conditional probability and Bayes’ theorem",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#conditional",
+    "chapter": true
+  },
+  {
+    "title": "Random variables, expectation and variance",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#random-variables",
+    "chapter": true
+  },
+  {
+    "title": "Graphs, paths and traversals",
+    "section": "COMP2711",
+    "path": "academy/comp/comp2711/index.html#graphs",
     "chapter": true
   },
   {

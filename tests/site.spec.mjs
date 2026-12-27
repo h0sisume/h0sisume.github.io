@@ -183,6 +183,22 @@ test('COMP2211 opens from COMP and searches the AI notes', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Search course notes' }).fill('Laplace');
   await expect(page.locator('.matches a[href^="#bayes-"]')).toBeVisible();
 });
+
+test('COMP2711 opens from COMP and searches the discrete mathematics notes', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  const directory = page.locator('.directory');
+  await expect(directory.getByRole('link', { name: /COMP2711/ })).toBeVisible();
+  await directory.getByRole('link', { name: /COMP2711/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp2711\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP2711');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('Chinese remainder theorem');
+  await page.locator('.matches a[href^="#gcd-"]').first().click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Chinese remainder theorem');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('discrete mathematical');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP2711');
+});
 test('copying a Python function keeps indentation and literal escape sequences', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const course = courses.find(c => c.title === 'COMP1021');
