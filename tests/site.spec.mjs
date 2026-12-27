@@ -12,6 +12,11 @@ function normalizeNewlines(text) {
   return text.replace(/\r\n/g, '\n');
 }
 
+function texFormulas(markdown) {
+  return Array.from(markdown.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g), match =>
+    (match[1] ?? match[2]).trim());
+}
+
 test('every page has unique IDs and valid local links, assets and fragments', async ({ page, baseURL }) => {
   const ids = new Map();
   const links = [];
@@ -63,8 +68,7 @@ test.describe('reading without JavaScript', () => {
       }
       if (math) {
         // Each rendered formula must preserve its original TeX, in source order.
-        const formulas = chapters.flatMap(c =>
-          Array.from(c.markdown.matchAll(/(\$\$?)([^$]+)\1/g), m => m[2].trim()));
+        const formulas = chapters.flatMap(c => texFormulas(c.markdown));
         const rendered = await page.locator('math semantics annotation').allTextContents();
         expect(formulas.length).toBeGreaterThan(0);
         expect(rendered.map(tex => tex.trim())).toEqual(formulas);
