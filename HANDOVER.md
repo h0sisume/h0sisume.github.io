@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course and three calculus courses. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course, three calculus courses and one probability course. Other branches intentionally include empty states.
 
-**Current site structure.** The site has 28 pages and eight Markdown downloads. The global search index contains those 28 pages, 159 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 29 pages and nine Markdown downloads. The global search index contains those 29 pages, 183 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -43,7 +43,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014 and MATH2023. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023 and MATH2421. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -128,6 +128,12 @@ The illustration is `assets/harmonics.svg`. The graphs in `assets/math1014.js` c
 | 22–24 | Parametric surfaces, flux, Stokes’ theorem and the divergence theorem | 70–76 |
 
 The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.js` show level curves of a saddle, directional derivatives, vertical and horizontal slices of a region, and circulation around a singularity. The static notes explain each calculation independently.
+
+### MATH2421 · Probability Theory
+
+[Source manifest](_src/math2421/index.mjs) and `_src/math2421/01.md` through `24.md` produce [the course](academy/math/math2421/index.html) and [MATH2421.md](academy/math/math2421/MATH2421.md). **24 chapters and 48 topics.**
+
+The notes synthesize Lectures 1-8 on combinatorial analysis, probability axioms, conditional probability, Bayes’ theorem, independence, discrete and continuous random variables, joint distributions, transformations, expectation, covariance, conditional expectation, moment generating functions and limit theorems. They preserve the central formulas and models, including multinomial coefficients, stars-and-bars, inclusion-exclusion, common discrete and continuous distributions, convolution, Jacobians, total expectation and variance, MGFs, Markov and Chebyshev inequalities, the weak and strong laws of large numbers and the central limit theorem. The source PDFs are in `D:\-A-Academy\-A-Course\MATH\MATH2421\lecture\` and remain outside Git. `assets/probability.svg` illustrates discrete masses beside a continuous density.
 
 **Source details.** In chapter 18, Example 4.12 requires splitting the height interval wherever the squared radius would be negative. The allowed heights are `[0, π/2] ∪ [3π/2, 5]`. Chapter 24 distinguishes the normal on a replacement disk from the outward normal on a disk closing the same surface. Page 2 of the review names CC BY-NC 4.0 but links to CC BY-NC-SA 4.0. The notes credit both authors and retain the supplied license link. The source PDF and working extracts remain outside Git.
 

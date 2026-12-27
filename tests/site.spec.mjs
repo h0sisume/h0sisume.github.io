@@ -272,6 +272,26 @@ test('MATH2023 opens from MATH and both searches find vector calculus notes', as
   await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
+test('MATH2421 opens from MATH and searches the probability notes', async ({ page }) => {
+  await page.goto('/academy/math/');
+  const directory = page.locator('.directory');
+  await expect(directory.getByRole('link', { name: /MATH2421/ })).toBeVisible();
+  await directory.getByRole('link', { name: /MATH2421/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math2421\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH2421');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('probability theory');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH2421');
+  await page.getByRole('button', { name: 'Close search' }).click();
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('Bayes theorem');
+  await page.locator('.matches a[href^="#bayes-"]').first().click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Bayes’ theorem');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('continuity correction');
+  await page.locator('.matches a[href^="#clt-"]').first().click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Binomial approximation');
+});
+
 test('global search opens the right chapter, course search finds body text and code', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('/');

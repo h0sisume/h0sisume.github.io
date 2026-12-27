@@ -69,6 +69,12 @@ const pageIndex = [
     "path": "academy/math/math2023/index.html"
   },
   {
+    "title": "MATH2421",
+    "subtitle": "Probability Theory",
+    "section": "Academy / MATH",
+    "path": "academy/math/math2421/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -1180,6 +1186,150 @@ const pageIndex = [
     "title": "Stokes’ theorem and the divergence theorem",
     "section": "MATH2023",
     "path": "academy/math/math2023/index.html#stokes",
+    "chapter": true
+  },
+  {
+    "title": "Counting principles",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#counting",
+    "chapter": true
+  },
+  {
+    "title": "Permutations and arrangements",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#permutations",
+    "chapter": true
+  },
+  {
+    "title": "Combinations and binomial identities",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#combinations",
+    "chapter": true
+  },
+  {
+    "title": "Multinomial coefficients and integer solutions",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#multinomial",
+    "chapter": true
+  },
+  {
+    "title": "Sample spaces and events",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#events",
+    "chapter": true
+  },
+  {
+    "title": "Probability axioms and properties",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#axioms",
+    "chapter": true
+  },
+  {
+    "title": "Conditional probability and multiplication",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#conditional",
+    "chapter": true
+  },
+  {
+    "title": "Total probability and Bayes’ theorem",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#bayes",
+    "chapter": true
+  },
+  {
+    "title": "Independence and Bernoulli trials",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#independence",
+    "chapter": true
+  },
+  {
+    "title": "Random variables, pmfs and CDFs",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#random-variables",
+    "chapter": true
+  },
+  {
+    "title": "Expectation, moments and variance",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#expectation",
+    "chapter": true
+  },
+  {
+    "title": "Discrete distributions",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#discrete-distributions",
+    "chapter": true
+  },
+  {
+    "title": "Continuous random variables",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#continuous",
+    "chapter": true
+  },
+  {
+    "title": "Continuous distributions",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#continuous-distributions",
+    "chapter": true
+  },
+  {
+    "title": "Functions of continuous random variables",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#transformations",
+    "chapter": true
+  },
+  {
+    "title": "Joint distributions and marginals",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#joint",
+    "chapter": true
+  },
+  {
+    "title": "Independence, sums and convolution",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#joint-independence",
+    "chapter": true
+  },
+  {
+    "title": "Conditional distributions and transformations",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#joint-conditional",
+    "chapter": true
+  },
+  {
+    "title": "Covariance, correlation and sums",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#covariance",
+    "chapter": true
+  },
+  {
+    "title": "Conditional expectation and variance",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#conditional-expectation",
+    "chapter": true
+  },
+  {
+    "title": "Moment generating functions",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#mgf",
+    "chapter": true
+  },
+  {
+    "title": "Joint moment generating functions",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#joint-mgf",
+    "chapter": true
+  },
+  {
+    "title": "Markov, Chebyshev and the law of large numbers",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#limits",
+    "chapter": true
+  },
+  {
+    "title": "Central limit theorem and approximations",
+    "section": "MATH2421",
+    "path": "academy/math/math2421/index.html#clt",
     "chapter": true
   }
 ];
