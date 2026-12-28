@@ -8,7 +8,7 @@
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
-**Handoff.** The current `main` baseline is `d2a935a` and is synchronized with `origin/main`. GitHub Site tests run `52343522552` and Pages deployment run `52343519779` both passed for that commit, including 134 Edge and Chromium browser tests. Commit `27e2e9c` introduced the Utilities indexes, and `2d6e105` introduced the Edge and Chromium workflow. Keep the current 16 Utilities entries in order, with no separate technology pages. The latest push did not require account selection. Check the current branch and working tree before editing.
+**Handoff.** The last recorded verified baseline is `d2a935a`. GitHub Site tests run `52343522552` and Pages deployment run `52343519779` both passed for that commit, including 134 Edge and Chromium browser tests. Commit `27e2e9c` introduced the Utilities indexes, and `2d6e105` introduced the Edge and Chromium workflow. Keep the current 16 Utilities entries in order, with no separate technology pages. The latest push did not require account selection. Check the current branch and working tree before editing.
 
 ## 2. Architecture and local workflow
 
@@ -156,7 +156,7 @@ The notes synthesize Lectures 1-8 on combinatorial analysis, probability axioms,
 - Build checks compare temporary output byte for byte with the working tree and validate scripts, search entries, manifests, demo targets, local CSS assets and the file links in this handover.
 - Utilities checks verify category order, labels, the retained `others/` URL and all 16 search targets. To turn a row into a page later, follow [the Utilities authoring guide](README.md#utilities-indexes) and update the expected directory structure in `tests/site.spec.mjs`.
 - The Edge and bundled Chromium projects use a temporary local HTTP server. Together they check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every prose TeX expression in the Markdown.
-- The workflow runs on branch pushes, pull requests and manual dispatch. It runs `test:build` before installing the browser dependencies, then `test:browser`. A push with several commits tests the tip. Check the run for the actual commit. No original PDFs are needed.
+- The workflow runs on branch pushes, pull requests and manual dispatch. It runs one `test:build` job, then parallel Edge and Chromium jobs with their matching Playwright project. Browser files are cached per project, and superseded runs on the same branch or pull request are cancelled. A push with several commits tests the tip. Check the run for the actual commit. No original PDFs are needed.
 - Browser coverage includes Microsoft Edge and Playwright's bundled Chromium. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
 
 ## 5. Technical decisions
