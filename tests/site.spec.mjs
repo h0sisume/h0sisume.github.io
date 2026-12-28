@@ -76,7 +76,9 @@ test.describe('reading without JavaScript', () => {
         expect(formulas.length).toBeGreaterThan(0);
         expect(rendered.map(tex => tex.trim())).toEqual(formulas);
         await expect(page.locator('math merror')).toHaveCount(0);
-        await expect(page.locator('math mfrac').first()).toBeVisible();
+        if (formulas.some(formula => formula.includes('\\frac'))) {
+          await expect(page.locator('math mfrac').first()).toBeVisible();
+        }
       }
       const links = page.locator('.chapter-list a');
       expect(await links.evaluateAll(items => items.map(a => a.hash))).toEqual(chapters.map(c => '#' + c.id));
