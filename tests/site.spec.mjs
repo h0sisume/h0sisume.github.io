@@ -272,6 +272,26 @@ test('MATH2023 opens from MATH and both searches find vector calculus notes', as
   await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
+test('COMP2611 opens from COMP and searches the computer organization notes', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  const directory = page.locator('.directory');
+  await expect(directory.getByRole('link', { name: /COMP2611/ })).toBeVisible();
+  await directory.getByRole('link', { name: /COMP2611/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp2611\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP2611');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('computer organization');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP2611');
+  await page.getByRole('button', { name: 'Close search' }).click();
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('IEEE 754');
+  await page.locator('.matches a[href="#floating-point"]').click();
+  await expect(page.locator('article:target h2')).toHaveText('IEEE 754 floating-point representation');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('AMAT');
+  await page.locator('.matches a[href="#cache"]').click();
+  await expect(page.locator('article:target h2')).toHaveText('Caches, mapping and write policies');
+});
+
 test('MATH2121 opens from MATH and searches the linear algebra notes', async ({ page }) => {
   await page.goto('/academy/math/');
   const directory = page.locator('.directory');

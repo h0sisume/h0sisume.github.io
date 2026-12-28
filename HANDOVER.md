@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course, three calculus courses, one linear-algebra course and one probability course. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, two computer-architecture courses, one artificial-intelligence course, three calculus courses, one linear-algebra course and one probability course. Other branches intentionally include empty states.
 
-**Current site structure.** The site has 30 pages and ten Markdown downloads. The global search index contains those 30 pages, 207 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 31 pages and eleven Markdown downloads. The global search index contains those 31 pages, 229 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -43,7 +43,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023, MATH2121 and MATH2421. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211, COMP2611 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023, MATH2121 and MATH2421. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -88,6 +88,13 @@ The notes synthesize the supplied Lecture 0 Logistics, Lectures 1-11 and eight s
 
 The notes deliberately combine repeated supplements with their main lecture. They preserve the central formulas and proofs, including Bayes' rule, the K-means convergence argument, PCA projection, KNN's asymptotic conditions, backpropagation deltas, convolution geometry and alpha-beta bounds. The gamma-correction supplement uses a convention that conflicts with its code, so the page states the power-law transform and calls out the convention explicitly.
 
+### COMP2611 · Computer Organization
+
+[Source manifest](_src/comp2611/index.mjs) and `_src/comp2611/01.md` through `22.md` produce [the course](academy/comp/comp2611/index.html) and [COMP2611.md](academy/comp/comp2611/COMP2611.md). **22 chapters and 35 topics.**
+
+The notes synthesize the supplied Fall 2026 lectures on computer abstraction and ISA, Boolean and sequential logic, integer and IEEE 754 representation, arithmetic circuits, MIPS assembly, instruction encoding, single-cycle datapaths, control, pipelining, hazards, caches and virtual memory. The eight source PDFs are in `D:\-A-Academy\-A-Course\COMP\COMP2611\lecture\` and remain outside Git. `assets/processor.svg` illustrates the register–ALU–memory datapath and pipeline stages.
+
+The page preserves the central formulas and design rules, including radix notation, two’s-complement ranges, IEEE 754 fields and special cases, full-adder equations, ALU control, MIPS branch and jump targets, the five-stage pipeline, AMAT, cache address fields and page translation. The explanations are reorganized and rewritten as a static reference.
 ### COMP2711 · Discrete Mathematical Tools for Computer Science
 
 [Source manifest](_src/comp2711/index.mjs) and `_src/comp2711/01.md` through `19.md` produce [the course](academy/comp/comp2711/index.html) and [COMP2711.md](academy/comp/comp2711/COMP2711.md). **19 chapters and 52 topics.**

@@ -40,6 +40,12 @@ const pageIndex = [
     "path": "academy/comp/comp2211/index.html"
   },
   {
+    "title": "COMP2611",
+    "subtitle": "Computer Organization",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp2611/index.html"
+  },
+  {
     "title": "COMP2711",
     "subtitle": "Discrete Mathematical Tools for Computer Science",
     "section": "Academy / COMP",
@@ -610,6 +616,138 @@ const pageIndex = [
     "title": "Ethics, fairness and responsible AI",
     "section": "COMP2211",
     "path": "academy/comp/comp2211/index.html#ethics",
+    "chapter": true
+  },
+  {
+    "title": "Abstraction, ISA and performance",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#organization",
+    "chapter": true
+  },
+  {
+    "title": "Bits, Boolean algebra and logic gates",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#logic",
+    "chapter": true
+  },
+  {
+    "title": "Combinational circuit design",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#combinational",
+    "chapter": true
+  },
+  {
+    "title": "Latches, registers and clocked state",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#sequential",
+    "chapter": true
+  },
+  {
+    "title": "Unsigned and two’s-complement integers",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#integers",
+    "chapter": true
+  },
+  {
+    "title": "IEEE 754 floating-point representation",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#floating-point",
+    "chapter": true
+  },
+  {
+    "title": "Addition, subtraction and the ALU",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#alu",
+    "chapter": true
+  },
+  {
+    "title": "Multiplication and division hardware",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#multiply-divide",
+    "chapter": true
+  },
+  {
+    "title": "Floating-point arithmetic",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#fp-arithmetic",
+    "chapter": true
+  },
+  {
+    "title": "RISC principles and MIPS registers",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#isa",
+    "chapter": true
+  },
+  {
+    "title": "Arithmetic, logic and shifts",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#data-processing",
+    "chapter": true
+  },
+  {
+    "title": "Loads, stores and byte order",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#memory-instructions",
+    "chapter": true
+  },
+  {
+    "title": "Branches, jumps and comparisons",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#control-flow",
+    "chapter": true
+  },
+  {
+    "title": "MIPS procedures, stack and calling convention",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#procedures",
+    "chapter": true
+  },
+  {
+    "title": "Instruction formats and addressing modes",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#encoding",
+    "chapter": true
+  },
+  {
+    "title": "Single-cycle datapath",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#single-cycle",
+    "chapter": true
+  },
+  {
+    "title": "ALU and main control unit",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#control-unit",
+    "chapter": true
+  },
+  {
+    "title": "Five-stage pipelining and throughput",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#pipeline",
+    "chapter": true
+  },
+  {
+    "title": "Structural, data and control hazards",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#hazards",
+    "chapter": true
+  },
+  {
+    "title": "Memory technologies and locality",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#technology",
+    "chapter": true
+  },
+  {
+    "title": "Caches, mapping and write policies",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#cache",
+    "chapter": true
+  },
+  {
+    "title": "Virtual memory and translation",
+    "section": "COMP2611",
+    "path": "academy/comp/comp2611/index.html#virtual-memory",
     "chapter": true
   },
   {
