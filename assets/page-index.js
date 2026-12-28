@@ -69,6 +69,12 @@ const pageIndex = [
     "path": "academy/math/math2023/index.html"
   },
   {
+    "title": "MATH2121",
+    "subtitle": "Linear Algebra",
+    "section": "Academy / MATH",
+    "path": "academy/math/math2121/index.html"
+  },
+  {
     "title": "MATH2421",
     "subtitle": "Probability Theory",
     "section": "Academy / MATH",
@@ -1186,6 +1192,150 @@ const pageIndex = [
     "title": "Stokes’ theorem and the divergence theorem",
     "section": "MATH2023",
     "path": "academy/math/math2023/index.html#stokes",
+    "chapter": true
+  },
+  {
+    "title": "Equations and Gaussian elimination",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#systems",
+    "chapter": true
+  },
+  {
+    "title": "RREF, rank and solution criteria",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#rank",
+    "chapter": true
+  },
+  {
+    "title": "Vectors, span and independence",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#span",
+    "chapter": true
+  },
+  {
+    "title": "Column spaces, null spaces and solution shifts",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#subspaces",
+    "chapter": true
+  },
+  {
+    "title": "Bases, dimension and rank–nullity",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#basis",
+    "chapter": true
+  },
+  {
+    "title": "Sums and direct sums",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#sums",
+    "chapter": true
+  },
+  {
+    "title": "Matrices of transformations",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#matrices",
+    "chapter": true
+  },
+  {
+    "title": "Composition, range, kernel and invertibility",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#maps",
+    "chapter": true
+  },
+  {
+    "title": "Block matrices and LU decomposition",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#blocks-lu",
+    "chapter": true
+  },
+  {
+    "title": "Vector spaces and subspaces",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#abstract-spaces",
+    "chapter": true
+  },
+  {
+    "title": "Coordinates and change of basis",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#coordinates",
+    "chapter": true
+  },
+  {
+    "title": "Maps, rank–nullity and isomorphism",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#abstract-maps",
+    "chapter": true
+  },
+  {
+    "title": "Dot products, norms and geometry",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#dot-product",
+    "chapter": true
+  },
+  {
+    "title": "Orthogonal bases and isometries",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#orthogonal",
+    "chapter": true
+  },
+  {
+    "title": "Projection, Gram–Schmidt and QR",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#projection",
+    "chapter": true
+  },
+  {
+    "title": "Orthogonal complements, pseudoinverse and least squares",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#least-squares",
+    "chapter": true
+  },
+  {
+    "title": "Inner products, adjoints and complex spaces",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#inner-products",
+    "chapter": true
+  },
+  {
+    "title": "Determinants and their algebra",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#determinant",
+    "chapter": true
+  },
+  {
+    "title": "Determinants as signed volume",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#det-geometry",
+    "chapter": true
+  },
+  {
+    "title": "Eigenvalues, eigenspaces and characteristic polynomials",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#eigen",
+    "chapter": true
+  },
+  {
+    "title": "Diagonalisation and Cayley–Hamilton",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#diagonalisation",
+    "chapter": true
+  },
+  {
+    "title": "Symmetric matrices and quadratic forms",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#symmetric",
+    "chapter": true
+  },
+  {
+    "title": "Singular value decomposition",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#svd",
+    "chapter": true
+  },
+  {
+    "title": "Normal, Hermitian and unitary diagonalisation",
+    "section": "MATH2121",
+    "path": "academy/math/math2121/index.html#complex-spectral",
     "chapter": true
   },
   {

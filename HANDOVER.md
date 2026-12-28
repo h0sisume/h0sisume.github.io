@@ -2,9 +2,9 @@
 
 ## 1. Project overview
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course, three calculus courses and one probability course. Other branches intentionally include empty states.
+[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, one artificial-intelligence course, three calculus courses, one linear-algebra course and one probability course. Other branches intentionally include empty states.
 
-**Current site structure.** The site has 29 pages and nine Markdown downloads. The global search index contains those 29 pages, 183 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+**Current site structure.** The site has 30 pages and ten Markdown downloads. The global search index contains those 30 pages, 207 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
@@ -43,7 +43,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | Area | Current files and behavior |
 | --- | --- |
 | Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023 and MATH2421. Others has no courses yet. |
+| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023, MATH2121 and MATH2421. Others has no courses yet. |
 | Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
 | Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
 | Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
@@ -129,6 +129,13 @@ The illustration is `assets/harmonics.svg`. The graphs in `assets/math1014.js` c
 
 The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.js` show level curves of a saddle, directional derivatives, vertical and horizontal slices of a region, and circulation around a singularity. The static notes explain each calculation independently.
 
+### MATH2121 · Linear Algebra
+
+[Source manifest](_src/math2121/index.mjs) and `_src/math2121/01.md` through `24.md` produce [the course](academy/math/math2121/index.html) and [MATH2121.md](academy/math/math2121/MATH2121.md). **24 chapters and 47 topics.**
+
+The notes synthesize the supplied 241-page lecture note by Min Yan, December 2025. They cover Gaussian elimination, rank and solution spaces, spans and bases, linear transformations and LU decomposition, abstract vector spaces and change of basis, orthogonality and projections, Gram–Schmidt and QR, pseudoinverses and least squares, inner products and Fourier coefficients, complex adjoints, determinants, eigenvalues, diagonalisation, quadratic forms, SVD and the complex spectral theorem. The source PDF is at `D:\-A-Academy\-A-Course\MATH\MATH2121\lecture\lecture.pdf` and remains outside Git. `assets/linear-algebra.svg` illustrates a matrix acting on basis vectors.
+
+The page keeps the course's central equivalences and formulas, including rank–nullity, the four fundamental subspaces, normal equations, Moore–Penrose conditions, determinant volume scaling, Cayley–Hamilton, the symmetric spectral theorem and $A=U\Sigma V^T$. It reorganizes the lecture material into a searchable reference and uses original explanations rather than copying the note.
 ### MATH2421 · Probability Theory
 
 [Source manifest](_src/math2421/index.mjs) and `_src/math2421/01.md` through `24.md` produce [the course](academy/math/math2421/index.html) and [MATH2421.md](academy/math/math2421/MATH2421.md). **24 chapters and 48 topics.**

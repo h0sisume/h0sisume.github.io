@@ -272,6 +272,26 @@ test('MATH2023 opens from MATH and both searches find vector calculus notes', as
   await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
+test('MATH2121 opens from MATH and searches the linear algebra notes', async ({ page }) => {
+  await page.goto('/academy/math/');
+  const directory = page.locator('.directory');
+  await expect(directory.getByRole('link', { name: /MATH2121/ })).toBeVisible();
+  await directory.getByRole('link', { name: /MATH2121/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math2121\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH2121');
+  await page.getByRole('button', { name: 'Search pages' }).click();
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await query.fill('linear algebra');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH2121');
+  await page.getByRole('button', { name: 'Close search' }).click();
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('Moore Penrose');
+  await page.locator('.matches a[href^="#least-squares-"]').first().click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Moore–Penrose pseudoinverse');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('singular value decomposition');
+  await page.locator('.matches a[href="#svd"]').click();
+  await expect(page.locator('article:target h2')).toHaveText('Singular value decomposition');
+});
+
 test('MATH2421 opens from MATH and searches the probability notes', async ({ page }) => {
   await page.goto('/academy/math/');
   const directory = page.locator('.directory');
