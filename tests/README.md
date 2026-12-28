@@ -10,10 +10,10 @@ every branch push and when a pull request opens, reopens or receives new commits
 One push containing several commits tests the final commit. Pull request runs also
 test the proposed merge. Local commits wait until you push.
 
-The workflow runs `npm run test:build` once. Only after it passes does a browser
-job install both browser dependencies and run the Edge and Chromium projects with
-two Playwright workers. The local `npm test` command in `tests/` still runs the
-build checks followed by both browser projects in one process.
+The workflow runs `npm run test:build` once, then installs browser dependencies
+and runs the Edge and Chromium projects with two Playwright workers in the same
+job. The local `npm test` command in `tests/` still runs the build checks followed
+by both browser projects in one process.
 
 Open **Actions → Site tests** for logs or to start a manual run. Browser failures
 can include a `browser-failures` artifact, retained for seven days. This workflow
@@ -56,8 +56,7 @@ npx playwright test --project=edge
 ```
 
 The full configuration runs the `edge` and `chromium` projects. CI runs both
-projects with two workers after the shared build check and caches the browser
-files.
+projects with two workers after the build check and caches the browser files.
 
 Run both the build checks and the browser tests with
 

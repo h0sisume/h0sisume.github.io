@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build
+  test:
+    name: Build, Edge and Chromium
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -40,26 +40,6 @@ jobs:
 
       - name: Check static build, search index and handover links
         run: npm run test:build
-
-  browser:
-    name: Browser tests
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: tests
-
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
 
       - name: Install browser test dependencies
         run: npm ci
