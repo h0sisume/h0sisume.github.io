@@ -22,7 +22,7 @@
     const chapter = section.closest('.chapter');
     const heading = section.querySelector('h2, h3').textContent;
     const context = chapter.querySelector('.chapter-line span').textContent;
-    const body = section === chapter ? chapter.querySelector('p') : section;
+    const body = section === chapter ? chapter : section;
     return {
       heading, context, id: section.id,
       text: [context, heading, body.textContent].join(' '),

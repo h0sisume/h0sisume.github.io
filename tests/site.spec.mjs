@@ -13,7 +13,10 @@ function normalizeNewlines(text) {
 }
 
 function texFormulas(markdown) {
-  return Array.from(markdown.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g), match =>
+  // Code samples can contain dollar-prefixed identifiers such as MIPS `$f0`.
+  // They are rendered as code, so exclude them before collecting rendered TeX.
+  const prose = markdown.replace(/```[\s\S]*?```/g, '').replace(/`[^`\r\n]*`/g, '');
+  return Array.from(prose.matchAll(/\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g), match =>
     (match[1] ?? match[2]).trim());
 }
 
