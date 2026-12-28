@@ -8,7 +8,7 @@
 
 The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
 
-**Handoff.** Commit `27e2e9c` introduced the Utilities indexes. Keep the current 16 entries in order, with no separate technology pages. The browser-test workflow update is in `2d6e105`. Check the current branch and working tree before editing.
+**Handoff.** The current `main` baseline is `d2a935a` and is synchronized with `origin/main`. GitHub Site tests run `52343522552` and Pages deployment run `52343519779` both passed for that commit, including 134 Edge and Chromium browser tests. Commit `27e2e9c` introduced the Utilities indexes, and `2d6e105` introduced the Edge and Chromium workflow. Keep the current 16 Utilities entries in order, with no separate technology pages. The latest push did not require account selection. Check the current branch and working tree before editing.
 
 ## 2. Architecture and local workflow
 
@@ -35,7 +35,7 @@ Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http
 | `_src/blocks.mjs` | Escapes values. `embed()` requires HTTPS and a provider that allows framing. `example()` shows source and runs HTML on demand in an iframe with `sandbox="allow-scripts"`. |
 | [`_src/course.mjs`](_src/course.mjs) | `prepareCourse()` renders GitHub-flavored Markdown with Pandoc and assembles the download. `courseView()` renders the chapter index, permalinks, notes, credits and download link. |
 | `assets/site.js`, `assets/collection.js` | Mobile navigation, site search, example runner and collection controls. Global search (`/`) matches titles, subtitles and section labels. Both searches normalize accents, apostrophes within words and dashes. Course chapters and Utilities entries appear once a query is entered. |
-| `assets/course.js` | Tracks the current chapter, searches introductions and topics including code, adds copy controls and defines `mountCourseDemo()` before the course script loads. |
+| `assets/course.js` | Tracks the current chapter, searches full chapter introductions including code and each topic, adds copy controls and defines `mountCourseDemo()` before the course script loads. |
 | `assets/site.css`, `home.css`, `sections.css`, `course.css` | Shared theme and page styles under `assets/`. Navigation switches at 800 px. The sticky chapter sidebar becomes a collapsible bar at 920 px and below. |
 
 ## 3. Implementation status
@@ -155,7 +155,7 @@ The notes synthesize Lectures 1-8 on combinatorial analysis, probability axioms,
 
 - Build checks compare temporary output byte for byte with the working tree and validate scripts, search entries, manifests, demo targets, local CSS assets and the file links in this handover.
 - Utilities checks verify category order, labels, the retained `others/` URL and all 16 search targets. To turn a row into a page later, follow [the Utilities authoring guide](README.md#utilities-indexes) and update the expected directory structure in `tests/site.spec.mjs`.
-- The Edge and bundled Chromium projects use a temporary local HTTP server. Together they check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every TeX expression in the Markdown.
+- The Edge and bundled Chromium projects use a temporary local HTTP server. Together they check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every prose TeX expression in the Markdown.
 - The workflow runs on branch pushes, pull requests and manual dispatch. It runs `test:build` before installing the browser dependencies, then `test:browser`. A push with several commits tests the tip. Check the run for the actual commit. No original PDFs are needed.
 - Browser coverage includes Microsoft Edge and Playwright's bundled Chromium. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
 
