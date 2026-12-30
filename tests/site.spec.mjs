@@ -289,14 +289,22 @@ test('MATH2023 opens from MATH and both searches find vector calculus notes', as
   await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
+async function openSearchWithShortcut(page) {
+  // After a link click the static heading can appear before site.js registers "/".
+  await expect(page.getByRole('button', { name: 'Search pages' })).toBeVisible();
+  await page.keyboard.press('/');
+  const query = page.getByRole('textbox', { name: 'Search pages' });
+  await expect(query).toBeFocused();
+  return query;
+}
+
 test('MATH2043 opens from MATH and both searches reach analysis topics', async ({ page }) => {
   await page.goto('/academy/math/');
   const link = page.locator('.directory').getByRole('link', { name: /MATH2043 Mathematical Analysis/ });
   await link.click();
   await expect(page).toHaveURL(/\/academy\/math\/math2043\/index\.html$/);
   await expect(page.locator('h1')).toHaveText('MATH2043');
-  await page.keyboard.press('/');
-  const query = page.locator('#search input');
+  const query = await openSearchWithShortcut(page);
   await query.fill('mathematical analysis');
   await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH2043');
   await query.fill('math2043 riemann-stieltjes');
@@ -316,8 +324,7 @@ test('MATH3043 links to Real Analysis and searches for densities and sections', 
   await page.locator('.directory').getByRole('link', { name: /MATH3043 Real Analysis/ }).click();
   await expect(page).toHaveURL(/\/academy\/math\/math3043\/index\.html$/);
   await expect(page.locator('h1')).toHaveText('MATH3043');
-  await page.keyboard.press('/');
-  const query = page.locator('#search input');
+  const query = await openSearchWithShortcut(page);
   await query.fill('real analysis');
   await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH3043');
   await query.fill('math3043 radon-nikodym');
@@ -337,8 +344,7 @@ test('MATH3312 opens from MATH and searches for solvers and interpolation', asyn
   await page.locator('.directory').getByRole('link', { name: /MATH3312 Numerical Analysis/ }).click();
   await expect(page).toHaveURL(/\/academy\/math\/math3312\/index\.html$/);
   await expect(page.locator('h1')).toHaveText('MATH3312');
-  await page.keyboard.press('/');
-  const query = page.locator('#search input');
+  const query = await openSearchWithShortcut(page);
   await query.fill('numerical analysis');
   await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH3312');
   await query.fill('math3312 runge-kutta');
@@ -358,8 +364,7 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await page.locator('.directory').getByRole('link', { name: /COMP3111 Software Engineering/ }).click();
   await expect(page).toHaveURL(/\/academy\/comp\/comp3111\/index\.html$/);
   await expect(page.locator('h1')).toHaveText('COMP3111');
-  await page.keyboard.press('/');
-  const query = page.locator('#search input');
+  const query = await openSearchWithShortcut(page);
   await query.fill('software engineering');
   await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP3111');
   await query.fill('comp3111 cyclomatic complexity');
@@ -436,9 +441,8 @@ test('MATH2421 opens from MATH and searches the probability notes', async ({ pag
 
 test('global search opens the right chapter, course search finds body text and code', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('/');
+  const query = await openSearchWithShortcut(page);
   await expect(page.locator('#search li:visible')).toHaveCount(pages.length);
-  const query = page.locator('#search input');
   await query.fill('COMP2012 virtual');
   await query.press('Enter');
   await expect(page).toHaveURL(/\/comp2012\/index\.html#dispatch$/);
