@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Trapezoids approximate the area under a smooth curve</title>
+  <path fill="#583499" d="M35 196V151L99 51V196Z"/>
+  <path fill="#9050df" d="M99 196V51L163 67V196Z"/>
+  <path fill="#b589ff" d="M163 196V67L227 133V196Z"/>
+  <path fill="#7445bf" d="M227 196V133L291 151V196Z"/>
+  <path fill="#502591" d="M291 196V151L355 72V196Z"/>
+  <path stroke="#1a102c" stroke-width="4" d="M99 51V196M163 67V196M227 133V196M291 151V196"/>
+  <path stroke="#c7a2ff" stroke-width="3" stroke-dasharray="6 4" d="M35 151L99 51L163 67L227 133L291 151L355 72"/>
+  <path stroke="#f4edff" stroke-width="6" stroke-linecap="round" d="M35 151Q67 70 99 51T163 67T227 133T291 151T355 72"/>
+  <g fill="#110a20" stroke="#f4edff" stroke-width="4">
+    <circle cx="35" cy="151" r="7"/><circle cx="99" cy="51" r="7"/>
+    <circle cx="163" cy="67" r="7"/><circle cx="227" cy="133" r="7"/>
+    <circle cx="291" cy="151" r="7"/><circle cx="355" cy="72" r="7"/>
+  </g>
+</svg>

@@ -105,6 +105,12 @@ const pageIndex = [
     "path": "academy/math/math3043/index.html"
   },
   {
+    "title": "MATH3312",
+    "subtitle": "Numerical Analysis",
+    "section": "Academy / MATH",
+    "path": "academy/math/math3312/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -2230,6 +2236,234 @@ const pageIndex = [
     "title": "Change of variables and the Jacobian",
     "section": "MATH3043",
     "path": "academy/math/math3043/index.html#jacobian",
+    "chapter": true
+  },
+  {
+    "title": "What survives floating-point arithmetic?",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#rounding",
+    "chapter": true
+  },
+  {
+    "title": "Bisection and certified root brackets",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#bisection",
+    "chapter": true
+  },
+  {
+    "title": "Fixed points, contractions and order of convergence",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#fixed-points",
+    "chapter": true
+  },
+  {
+    "title": "Newton's method and damping",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#newton",
+    "chapter": true
+  },
+  {
+    "title": "Secant method and false position",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#secant",
+    "chapter": true
+  },
+  {
+    "title": "Nonlinear systems and acceleration",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#systems",
+    "chapter": true
+  },
+  {
+    "title": "Optimization with gradients and Hessians",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#optimization",
+    "chapter": true
+  },
+  {
+    "title": "Lagrange interpolation and its remainder",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#lagrange",
+    "chapter": true
+  },
+  {
+    "title": "Newton interpolation by divided differences",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#divided",
+    "chapter": true
+  },
+  {
+    "title": "Runge's phenomenon and piecewise linear interpolation",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#runge",
+    "chapter": true
+  },
+  {
+    "title": "Cubic splines from knot curvatures",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#splines",
+    "chapter": true
+  },
+  {
+    "title": "Tensor grids, triangles and scattered samples",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#scattered",
+    "chapter": true
+  },
+  {
+    "title": "Noisy data, regression and extrapolation",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#fitting",
+    "chapter": true
+  },
+  {
+    "title": "Finite differences and Taylor matching",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#differences",
+    "chapter": true
+  },
+  {
+    "title": "Derivative weights and automatic differentiation",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#derivatives",
+    "chapter": true
+  },
+  {
+    "title": "Newton–Cotes quadrature and composite error bounds",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#quadrature",
+    "chapter": true
+  },
+  {
+    "title": "Gaussian quadrature and weighted integrals",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#gauss",
+    "chapter": true
+  },
+  {
+    "title": "Euler methods, truncation and global error",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#euler",
+    "chapter": true
+  },
+  {
+    "title": "Absolute stability and stiff decay",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#stability",
+    "chapter": true
+  },
+  {
+    "title": "Runge–Kutta stages and order conditions",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#runge-kutta",
+    "chapter": true
+  },
+  {
+    "title": "Linear multistep methods, Adams formulas and BDF",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#multistep",
+    "chapter": true
+  },
+  {
+    "title": "Gaussian elimination, LU and pivoting",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#elimination",
+    "chapter": true
+  },
+  {
+    "title": "Cholesky, LDL and the Thomas algorithm",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#cholesky",
+    "chapter": true
+  },
+  {
+    "title": "Vector norms, matrix norms and spectral radius",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#norms",
+    "chapter": true
+  },
+  {
+    "title": "Condition numbers and sensitivity of linear solves",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#sensitivity",
+    "chapter": true
+  },
+  {
+    "title": "Least squares, pseudoinverse and reduced QR",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#least-squares",
+    "chapter": true
+  },
+  {
+    "title": "Householder reflections and Givens rotations",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#orthogonal",
+    "chapter": true
+  },
+  {
+    "title": "Stationary iterations, Jacobi, Gauss–Seidel and SOR",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#splitting",
+    "chapter": true
+  },
+  {
+    "title": "Krylov subspaces and the Arnoldi process",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#arnoldi",
+    "chapter": true
+  },
+  {
+    "title": "GMRES, Givens updates and restarting",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#gmres",
+    "chapter": true
+  },
+  {
+    "title": "Conjugate gradients and energy minimization",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#conjugate",
+    "chapter": true
+  },
+  {
+    "title": "Preconditioning and solver choice",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#preconditioning",
+    "chapter": true
+  },
+  {
+    "title": "Power iteration, inverse iteration and spectral gaps",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#power",
+    "chapter": true
+  },
+  {
+    "title": "Rayleigh quotient iteration and cubic convergence",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#rayleigh",
+    "chapter": true
+  },
+  {
+    "title": "Rayleigh–Ritz, Lanczos and QR iteration",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#ritz",
+    "chapter": true
+  },
+  {
+    "title": "Singular values, optimal low rank and PCA",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#svd",
+    "chapter": true
+  },
+  {
+    "title": "Computing the SVD by bidiagonalization",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#bidiagonal",
+    "chapter": true
+  },
+  {
+    "title": "Parallel computation, dependencies and scaling",
+    "section": "MATH3312",
+    "path": "academy/math/math3312/index.html#parallel",
     "chapter": true
   }
 ];

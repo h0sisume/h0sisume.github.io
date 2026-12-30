@@ -13,6 +13,7 @@ import { math2043 } from './math2043/index.mjs';
 import { math2421 } from './math2421/index.mjs';
 import { math2121 } from './math2121/index.mjs';
 import { math3043 } from './math3043/index.mjs';
+import { math3312 } from './math3312/index.mjs';
 
 export const profile = {
   name: 'HOSISUME',
@@ -34,7 +35,7 @@ export const home = {
       title: 'Academy',
       children: [
         subject('COMP', 'terminal', [comp1021, comp2011, comp2012, comp2211, comp2611, comp2711, comp3111]),
-        subject('MATH', 'sigma', [math1013, math1014, math2023, math2043, math2121, math2421, math3043]),
+        subject('MATH', 'sigma', [math1013, math1014, math2023, math2043, math2121, math2421, math3043, math3312]),
         subject('Others', 'folder'),
       ],
     },

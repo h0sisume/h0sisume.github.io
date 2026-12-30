@@ -3,6 +3,61 @@ import { expect } from '@playwright/test';
 const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 
 export const scenarios = {
+  async rootBracket(lab) {
+    const step = slider(lab, 'Step n');
+    const out = lab.locator('output');
+    await expect(out).toContainText('Midpoint = 1.375 · Error ≈ 0.0392136 · Bound = 0.125');
+    await step.press('Home');
+    await expect(out).toContainText('[1, 2] · Midpoint = 1.5');
+    await step.press('End');
+    await expect(out).toContainText('Bound = 0.0009765625');
+    await expect(lab.locator('circle')).toHaveCount(10);
+  },
+
+  async rungeNodes(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('11 nodes · At x = 0.9 · True = 0.0471 · Global = 1.5787 · Linear = 0.0486');
+    await slider(lab, 'Degree n').press('Home');
+    await expect(out).toContainText('5 nodes');
+    await expect(out).toContainText('Linear = 0.0584');
+  },
+
+  async stepError(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Forward error = 0.00501671 · Centred error = 0.000016666');
+    await slider(lab, 'Exponent k').press('End');
+    await expect(out).toContainText('Forward error = 1 · Centred error = 1');
+  },
+
+  async eulerMode(lab) {
+    const h = slider(lab, 'Step h');
+    const out = lab.locator('output');
+    await expect(out).toContainText('Forward = -1.5 (grows) · Backward = 0.285714 · Trapezoidal = -0.111111');
+    await h.fill('0.2');
+    await expect(out).toContainText('Forward = -1 (no decay)');
+    await h.press('Home');
+    await expect(out).toContainText('Forward = 0.5 (decays)');
+  },
+
+  async weakAxis(lab) {
+    const k = slider(lab, 'Exponent k');
+    const out = lab.locator('output');
+    await k.press('Home');
+    await expect(out).toContainText('κ₂ = 1 · Residual = 1');
+    await k.press('End');
+    await expect(out).toContainText('κ₂ = 100000000 · Residual = 1e-8 · Forward error = 1 · Bound = 1');
+  },
+
+  async powerGap(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Ratio = 0.000976563');
+    await slider(lab, 'Ratio s').press('Home');
+    await slider(lab, 'Steps k').press('ArrowRight');
+    await expect(out).toContainText('k = 11 · Ratio = -1 · Angle to first axis = 45°');
+    await slider(lab, 'Ratio s').fill('0');
+    await expect(out).toContainText('Ratio = 0 · Angle to first axis = 0°');
+  },
+
   async cantorLevels(lab) {
     const result = lab.locator('output');
     await expect(result).toContainText('Length = 4/9 ≈ 0.4444 · Slope on each piece = 2.25');

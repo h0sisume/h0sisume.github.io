@@ -140,6 +140,17 @@ with two critical paths.
 npm --prefix tests run test:browser -- --project=edge --grep=COMP3111
 ```
 
+MATH3312 checks open Numerical Analysis from MATH, search globally for
+Runge–Kutta using a hyphen and find the Runge interpolation plot and Arnoldi
+breakdown from the chapter search. Six scenarios in `math-labs.mjs` cover
+bisection guarantees, endpoint oscillation, finite difference cancellation,
+Euler stability, residual amplification and power iteration with a tied spectrum.
+The shared tests also compare the full Markdown and ordered MathML annotations.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=MATH3312
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests

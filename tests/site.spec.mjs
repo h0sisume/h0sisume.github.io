@@ -332,6 +332,27 @@ test('MATH3043 links to Real Analysis and searches for densities and sections', 
   await expect(page.locator('article:target')).toHaveId('lipschitz');
 });
 
+test('MATH3312 opens from MATH and searches for solvers and interpolation', async ({ page }) => {
+  await page.goto('/academy/math/');
+  await page.locator('.directory').getByRole('link', { name: /MATH3312 Numerical Analysis/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math3312\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH3312');
+  await page.keyboard.press('/');
+  const query = page.locator('#search input');
+  await query.fill('numerical analysis');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH3312');
+  await query.fill('math3312 runge-kutta');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('runge-kutta');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('last gap');
+  await page.locator('.matches a[href^="#runge-inspect"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Compare the interpolants');
+  await notes.fill('happy breakdown');
+  await page.locator('.matches a[href="#arnoldi"]').click();
+  await expect(page.locator('article:target')).toHaveId('arnoldi');
+});
+
 test('COMP3111 opens from COMP and finds software engineering examples and metrics', async ({ page }) => {
   await page.goto('/academy/comp/');
   await page.locator('.directory').getByRole('link', { name: /COMP3111 Software Engineering/ }).click();

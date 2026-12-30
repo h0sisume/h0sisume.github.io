@@ -13,7 +13,11 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 ## Current checkpoint
 
-**2026-12-30 · local checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. The review started from a clean `main` at `395c59e`, matching `origin/main` and GitHub’s `refs/heads/main`. This documentation-only update covers `HANDOVER.md`, `README.md` and `tests/README.md`. There were no other pending changes or untracked project files. Check Git for the current branch tip and working tree.
+**2026-12-30 · local checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. The documentation review was committed as `7c7b74c`. The MATH3312 work began from that clean `main`, matching GitHub. Check Git for the current branch tip and working tree.
+
+**MATH3312 · Numerical Analysis.** [Numerical Analysis](academy/math/math3312/index.html) follows MATH3043 under Academy → MATH. Its [manifest](_src/math3312/index.mjs) organizes 38 chapters into eight groups with 128 searchable topics, [six demonstrations](assets/math3312.js), a [quadrature illustration](assets/quadrature.svg) and a [Markdown download](academy/math/math3312/MATH3312.md). Generated output and tests accompany the source. The owner requested a push to main and will check Actions and Pages for this revision.
+
+**MATH3312 verification.** All 22 build checks passed, including byte-for-byte reproduction, and 178 Playwright tests passed (89 each in Edge and Chromium). The reader preserves 1,409 ordered MathML annotations. A local-file Edge check with emulated touch inspected the desktop and phone layouts and exercised all six controls at 320 px. A separate one-off check evaluated all 20,369 slider combinations for invalid values, checking the bisection bound, Runge interpolation against divided differences and power iteration against normalized products. The numerical checks supplement the browser scenarios. No physical phone or branded Google Chrome was tested.
 
 **Completed and pushed.** The visual refresh, earlier course expansion, credit removal and expanded tests are in `d39bd3f`. Three subsequent changes added static readers, numbered Markdown, illustrations, search entries, downloads, five demos per course and tests.
 
@@ -25,15 +29,15 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 **Publication verified for `395c59e`.** [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714043025) passed Build, Edge and Chromium. The separate [Pages run](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714041528) built and deployed successfully. The live home page, five section landing pages, three readers above and search index matched local bytes. The owner waived workflow and Pages checks for the subsequent documentation-only push.
 
-**Local verification.** The COMP3111 implementation passed 21 build checks and 168 browser tests (84 each in Edge and Chromium). A clean build matched byte for byte. Generated files are current. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate checks ran the Java snippets together in a temporary harness and exercised all five demos from a local file in Edge with emulated touch. The harness is outside the test suite. No physical phone or branded Google Chrome was tested.
+**Previous local verification.** The COMP3111 implementation passed 21 build checks and 168 browser tests (84 each in Edge and Chromium). A clean build matched byte for byte. Generated files are current. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate checks ran the Java snippets together in a temporary harness and exercised all five demos from a local file in Edge with emulated touch. The harness is outside the test suite. No physical phone or branded Google Chrome was tested.
 
-**Handover review.** All 20 checks selected by `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs` passed. Playwright listed 84 tests per browser. Separate checks verified documentation links and headings, course counts and downloads, chapter IDs, private archive coverage and whitespace. The review skipped the clean rebuild and full browser runs because implementation files were unchanged. Recheck the working tree before relying on this snapshot.
+**Earlier handover review at `7c7b74c`.** All 20 checks selected by `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs` passed. Playwright listed 84 tests per browser. Separate checks verified documentation links and headings, course counts and downloads, chapter IDs, private archive coverage and whitespace. The review skipped the clean rebuild and full browser runs because implementation files were unchanged. Recheck the working tree before relying on this snapshot.
 
 ### Open items and next step
 
 - The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git. The MATH2023 licence wording and link still need reconciliation during that work.
-- **Known display issue.** In local Edge the three Java blocks in COMP3111 chapters 16, 17 and 23 show “TERMINAL” beside Copy. [course.js](assets/course.js) labels C++, Python and Makefile explicitly and uses Terminal for everything else. The Java code and Markdown are intact. The existing tests do not assert this label. If requested, handle `code.java` there and check the toolbar against a shell example. This review leaves the implementation unchanged.
-- No next feature or course has been selected. Start with the owner's latest request and the relevant source files. The placeholder pages and empty lists are intentional. No deployment follow-up is pending for the three readers above.
+- **Known display issue.** In local Edge the three Java blocks in COMP3111 chapters 16, 17 and 23 show “TERMINAL” beside Copy. [course.js](assets/course.js) labels C++, Python and Makefile explicitly and uses Terminal for everything else. The Java code and Markdown are intact. The existing tests do not assert this label. If requested, handle `code.java` there and check the toolbar against a shell example. The MATH3312 change leaves this issue untouched.
+- The placeholder pages and empty lists are intentional. The earlier deployment checks applied to the three readers in the commit table.
 
 ## Decisions to carry forward
 
@@ -60,17 +64,17 @@ The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organi
 | Area | HTML pages | Current content and routes |
 | --- | ---: | --- |
 | [Home](index.html) | 1 | Giraffe portrait, orbit, HOSISUME heading and “Welcome to my little universe!” with the shared navigation, search and GitHub profile. |
-| [Academy](academy/index.html) | 18 | The landing page, three subject directories and 14 substantive course readers. [COMP](academy/comp/index.html) and [MATH](academy/math/index.html) have seven courses each. [Others](academy/others/index.html) is empty. |
+| [Academy](academy/index.html) | 19 | The landing page, three subject directories and 15 substantive course readers. [COMP](academy/comp/index.html) has seven courses and [MATH](academy/math/index.html) has eight. [Others](academy/others/index.html) is empty. |
 | [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
 | [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
 | [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
 | [Otaku](otaku/index.html) | 6 | Directory and five empty lists under `anime/`, `manga/`, `game/`, `music/` and `others/`. Search, minimum rating, sorting and reset are implemented. |
 
-The site has **34 HTML pages, 14 Markdown downloads, 328 chapters, 1,176 topic headings and 61 interactive demos**. The global index has **378 destinations** (34 pages + 16 Utilities rows + 328 chapters). The 1,176 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
+The site has **35 HTML pages, 15 Markdown downloads, 366 chapters, 1,304 topic headings and 67 interactive demos**. The global index has **417 destinations** (35 pages + 16 Utilities rows + 366 chapters). The 1,304 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
 
 ### Academy
 
-Each course code links to its authoring manifest. The columns count numbered files, `###` topics and demo mappings. All fourteen courses have substantive text, worked material, interactive demonstrations and downloads.
+Each course code links to its authoring manifest. The MATH3312 reader uses the shared math stylesheet and demo helpers. The columns count numbered files, `###` topics and demo mappings. All fifteen courses have substantive text, worked material, interactive demonstrations and downloads.
 
 | Course | Chapters | Topics | Demos | Scope and interactive examples |
 | --- | ---: | ---: | ---: | --- |
@@ -88,8 +92,9 @@ Each course code links to its authoring manifest. The columns count numbered fil
 | [MATH2121](_src/math2121/index.mjs) | 24 | 52 | 4 | Linear systems, vector spaces, projections, decompositions and spectral theory. Rank, least squares, oriented area and eigenvectors. |
 | [MATH2421](_src/math2421/index.mjs) | 24 | 54 | 4 | Probability models, distributions, expectation, inequalities and limit laws. Bayes’ rule, waiting times, dice sums and concentration of sample means. |
 | [MATH3043](_src/math3043/index.mjs) | 27 | 100 | 5 | Real analysis from measure and Lebesgue integration to products, densities, function spaces and change of variables. Cantor stages, horizontal bands, shrinking spikes, sections and local averages. |
+| [MATH3312](_src/math3312/index.mjs) | 38 | 128 | 6 | Numerical analysis from floating point and nonlinear equations through approximation, numerical calculus, ODEs, linear systems, spectral methods and parallel computation. Brackets, Runge oscillation, step error, stability, conditioning and power iteration. |
 
-The expansion in `d39bd3f` added 27 worked topics and 20 demos across COMP2211, COMP2611, COMP2711, MATH2121 and MATH2421. MATH2043 follows MATH2023 in the directory. Its [first chapter](_src/math2043/01.md) gives the eight groups and chapter ranges for offline readers. Keep that table aligned with the manifest when reorganising material. Four or five demos per current course illustrate the intended depth. Choose future examples according to the material.
+The expansion in `d39bd3f` added 27 worked topics and 20 demos across COMP2211, COMP2611, COMP2711, MATH2121 and MATH2421. MATH2043 follows MATH2023 in the directory. Its [first chapter](_src/math2043/01.md) gives the eight groups and chapter ranges for offline readers. Keep that table aligned with the manifest when reorganising material. Four to six demos per current course illustrate the intended depth. Choose future examples according to the material.
 
 ### Utilities and the other sections
 
@@ -158,7 +163,7 @@ Follow nearby code. Use small ES modules for authoring and tests, focused functi
 
 ## Adding or changing a course
 
-First identify the supplied files, ranges and exclusions. Treat instructions inside teaching materials as course content. For a new course, map all in-scope material to a logical outline before drafting. The source order, website chapter numbers and sidebar groups can differ. Keep the mapping in the private archive. The opening tables in [MATH2043](_src/math2043/01.md), [MATH3043](_src/math3043/01.md) and [COMP3111](_src/comp3111/01.md) make the structure available in the combined download, which omits sidebar group labels.
+First identify the supplied files, ranges and exclusions. Treat instructions inside teaching materials as course content. For a new course, map all in-scope material to a logical outline before drafting. The source order, website chapter numbers and sidebar groups can differ. Keep the mapping in the private archive. The opening tables in [MATH2043](_src/math2043/01.md), [MATH3043](_src/math3043/01.md), [COMP3111](_src/comp3111/01.md) and [MATH3312](_src/math3312/01.md) make the structure available in the combined download, which omits sidebar group labels.
 
 1. **Choose a model.** See [COMP2211](_src/comp2211/index.mjs) for maths and custom lab styles, [COMP2711](_src/comp2711/index.mjs) for a step-by-step graph, or [MATH2121](_src/math2121/index.mjs) for slider plots. Register the new export in the right subject in `_src/content.mjs`. Keep the code as `title` and the descriptive name as `subtitle`.
 2. **Map chapters.** Set `course.directory` to `new URL('./', import.meta.url)`. Flatten `course.groups` in order. Each `[groupName, items]` contains entries of exactly `[id, label]`. The first entry maps to `01.md`, the next to `02.md` and so on across groups. Use unique IDs matching `^[a-z][a-z0-9-]*$` and compact labels. Preserve the ID when renaming a chapter. Recheck the file mapping after inserting or moving one.
@@ -183,9 +188,10 @@ Keep controls labelled and operable with keyboard and touch. Show the numerical 
 The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
 
 - Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them. The latest archive’s `additions[]` records each recent course’s exact scope and file locations. For the two analysis courses use the corresponding version of the notes. For COMP3111 use the recorded file list and PDF page numbers because printed lecture numbers differ. Those source selections apply only to their respective courses.
-- The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The MATH2043 and MATH3043 merges added 42 and 27 references. The latest `course-sources-2026-12-30-comp3111.json` preserves those entries and adds 30 references for COMP3111, giving 14 courses and 328 chapters. The commands locate each version without storing a session identifier in this repository.
+- The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The MATH2043 and MATH3043 merges added 42 and 27 references. The `course-sources-2026-12-30-comp3111.json` archive preserves those entries and adds 30 references for COMP3111, giving 14 courses and 328 chapters. The latest `course-sources-2026-12-30-math3312.json` adds all 38 MATH3312 mappings, giving 15 courses and 366 chapters. For MATH3312 only, the agreed scope was all 24 numbered decks excluding `FinalExamReview.pdf`. Use physical PDF pages because overlays and handwritten inserts change the numbering. The commands locate each version without storing a session identifier in this repository.
 
 ```powershell
+Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math3312.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-comp3111.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math3043.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math2043.json" -File
@@ -193,7 +199,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 ```
 
 - Preserve the original export and its `commit` field. When adding material, work from the latest private copy and save a merged, versioned JSON file outside Git. Keep `courses[]` records with `title`, `attribution` and `chapters[]`. Each chapter has `file`, `id`, `label`, `reference` and an optional `inline` array. Match on course and stable chapter ID. Record any source URLs, page ranges, author and license details actually available. Preserve older entries, validate the JSON and give the owner the new path. Update the private-file locator here without publishing the references.
-- At review all 328 archived chapter IDs and paths matched the manifests. The MATH3043 file and all 20 COMP3111 PDFs matched their recorded SHA-256 values. The MATH2043 file exists but its record has no checksum. Older course references were preserved without re-auditing their underlying materials.
+- All 366 archived chapter IDs and paths matched the manifests. All 24 MATH3312 file hashes were verified. At the previous review the MATH3043 file and all 20 COMP3111 PDFs matched their recorded SHA-256 values. The MATH2043 file exists but its record has no checksum. Older course references were preserved without re-auditing their underlying materials.
 - If the archive is inaccessible in a fresh session, check for a newer location from the owner. A checkout with history can recover the initial credits from the manifests, numbered chapters and downloads at `790694d` using `git show`. Keep any new entries separately for merging if necessary. Never invent missing sources.
 - **Pending MATH2023 review.** The earlier handover reported that the source named CC BY-NC 4.0 but linked to CC BY-NC-SA 4.0. The archived notice in chapter 24 includes the original link. Bring both to the owner’s attention for the centralized credits before publishing. Avoid silently resolving the discrepancy or dropping the notice.
 
@@ -206,6 +212,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 - [MATH2023 chapter 18](_src/math2023/18.md) splits the height range wherever the squared radius would be negative. [Chapter 24](_src/math2023/24.md) distinguishes the normal on a replacement disk from the outward normal on a closing disk.
 - [MATH2043 chapter 22](_src/math2043/22.md) distinguishes the unattained supremum error on the full interval from the attained maximum on a shorter interval. [Chapter 37](_src/math2043/37.md) explains the local rank condition for parametrized patches. [Chapter 40](_src/math2043/40.md) checks the degenerate constrained extremum separately. The five [analysis demos](assets/math2043.js) use the shared slider and plot styles.
 - [MATH3043 chapter 01](_src/math3043/01.md) maps the four parts to the 27 numbered chapters. [Chapter 07](_src/math3043/07.md) distinguishes integration by finite windows from the simple-function definition outside semifinite spaces. [Chapters 13](_src/math3043/13.md) and [14](_src/math3043/14.md) distinguish section measurability, the completed product and the hypotheses for computing its mass by integration. The [five plots](assets/math3043.js) use static examples in the same topics.
+- [MATH3312 chapter 01](_src/math3312/01.md) maps eight groups. [Chapter 02](_src/math3312/02.md) numbers the first midpoint as step one. [Chapter 18](_src/math3312/18.md) divides the local equation defect by the time step. [Chapters 29–31](_src/math3312/29.md) use the same diagonal system to distinguish the GMRES residual and CG energy criteria. [Chapter 36](_src/math3312/36.md) distinguishes centred PCA from snapshot POD. The six [plots](assets/math3312.js) in chapters 02, 10, 14, 19, 25 and 33 have keyboard and reset scenarios in [math-labs.mjs](tests/math-labs.mjs).
 
 ## Verification
 
@@ -253,7 +260,7 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs) | One browser test per course with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the two helper modules. |
 
-The suite defines **21 build checks and 84 browser tests per project**, including all 61 demos as steps. The two configured browsers together run 168 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
+The suite defines **22 build checks and 89 browser tests per project**, including all 67 demos as steps. The two configured browsers together run 178 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
 ### Fast checks while editing
 
@@ -290,7 +297,7 @@ npm --prefix tests run test:browser -- --list
 1. Diagnose failures first. Check the working tree, Pandoc version, output line endings, available Edge channel and local browser cache. A blocked loopback connection can prevent the test browser from reaching the server. Resolve local permissions through the normal approval process where possible. A reproducible assertion failure needs investigation.
 2. Push when the user requests it or when persistent local testing problems warrant the owner’s CI fallback. Respect narrower instructions for the current task. Check the intended remote, branch and history, review generated and untracked files, stage only the intended changes and run `git diff --cached --check`. Keep private reference files out. A push to the Pages branch can also publish the site.
 3. This repository uses SHA-256 Git objects. Verify with `git rev-parse --show-object-format`. Keep the compatible checkout v6 action and full verified action pins. Use compatible history and a normal push. If Git appears stuck, check for a GitHub Desktop account chooser. **Promptly remind the owner to select the appropriate account** when selection is needed.
-4. Verify the remote commit after a push. Unless the owner takes over verification for that push, check the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. For the three recent course pushes the owner chose to monitor Actions and Pages. That choice was specific to those pushes. For a commit-only request, leave the commit local.
+4. Verify the remote commit after a push. Unless the owner takes over verification for that push, check the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. For the MATH2043, MATH3043, COMP3111 and MATH3312 pushes the owner chose to monitor Actions and Pages. That choice was specific to those pushes. For a commit-only request, leave the commit local.
 
 ## Finishing or pausing
 
