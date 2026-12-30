@@ -311,6 +311,27 @@ test('MATH2043 opens from MATH and both searches reach analysis topics', async (
   await expect(page.locator('article:target')).toHaveId('orientation');
 });
 
+test('MATH3043 links to Real Analysis and searches for densities and sections', async ({ page }) => {
+  await page.goto('/academy/math/');
+  await page.locator('.directory').getByRole('link', { name: /MATH3043 Real Analysis/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math3043\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH3043');
+  await page.keyboard.press('/');
+  const query = page.locator('#search input');
+  await query.fill('real analysis');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH3043');
+  await query.fill('math3043 radon-nikodym');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('densities');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('slice a curved region');
+  await page.locator('.matches a[href^="#fubini-"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Compare two sections of the same region');
+  await notes.fill('alexandrov');
+  await page.locator('.matches a[href="#lipschitz"]').click();
+  await expect(page.locator('article:target')).toHaveId('lipschitz');
+});
+
 test('COMP2611 opens from COMP and searches the computer organization notes', async ({ page }) => {
   await page.goto('/academy/comp/');
   const directory = page.locator('.directory');

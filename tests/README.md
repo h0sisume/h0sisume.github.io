@@ -111,6 +111,17 @@ To run just these course checks in Edge, use
 npm --prefix tests run test:browser -- --project=edge --grep=MATH2043
 ```
 
+MATH3043 checks open Real Analysis from MATH, find Radon–Nikodym by typing
+a hyphen in global search and follow in-course results to the section plot
+and Alexandrov's theorem. The five scenarios check Cantor intervals, simple
+function areas, a shrinking spike, vertical and horizontal slices and averages
+at a jump. The shared course checks cover the responsive chapter list, the
+download and every MathML annotation with JavaScript disabled for reading.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=MATH3043
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests

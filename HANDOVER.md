@@ -11,7 +11,9 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 3. Check the owning files in the [implementation map](#implementation-map). Treat the inventory below as a snapshot. Distinguish the checkout, local commits, the remote branch and the live [GitHub Pages site](https://h0sisume.github.io/). Verify the particular state you report.
 4. For a substantial change, plan the source edits, generated output, tests and documentation together. See [course changes](#adding-or-changing-a-course), [verification](#verification) and [finishing-or-pausing](#finishing-or-pausing).
 
-The visual refresh, earlier course expansion, credit removal and expanded tests are in `d39bd3f`. The MATH2043 work started from that revision on `main`. It adds the reader, five plots, illustration, download, indexes, tests and documentation. The local rebuild matched all generated files and all 19 build checks and 148 Edge and Chromium tests passed. Check Git for the current commit and publication status. The original private reference export still corresponds to `790694d`.
+The visual refresh, earlier course expansion, credit removal and expanded tests are in `d39bd3f`. MATH2043 is in `05fce89`. The MATH3043 work started from that revision on `main` and adds Real Analysis, five plots, a Cantor staircase illustration, a download, search entries, tests and documentation. Check Git for the current commit and publication status. The original private reference export still corresponds to `790694d`.
+
+The MATH3043 implementation passed all 20 build checks and 158 local Edge and Chromium tests. After a final content review, a fresh build matched byte for byte, all 20 build checks and the 12 course and site-link checks in both browsers passed again. The final reader has 961 MathML annotations matching the Markdown. Local file and touch checks used Edge with emulated touch.
 
 **Pending follow-up** — The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside the repository and flag the MATH2023 license wording when preparing publication.
 
@@ -39,17 +41,17 @@ The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organi
 | Area | HTML pages | Current content and routes |
 | --- | ---: | --- |
 | [Home](index.html) | 1 | Giraffe portrait, orbit, HOSISUME heading and “Welcome to my little universe!” with the shared navigation, search and GitHub profile. |
-| [Academy](academy/index.html) | 16 | The landing page, three subject directories and 12 substantive course readers. [COMP](academy/comp/index.html) and [MATH](academy/math/index.html) each have six courses. [Others](academy/others/index.html) is empty. |
+| [Academy](academy/index.html) | 17 | The landing page, three subject directories and 13 substantive course readers. [COMP](academy/comp/index.html) has six courses and [MATH](academy/math/index.html) has seven. [Others](academy/others/index.html) is empty. |
 | [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
 | [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
 | [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
 | [Otaku](otaku/index.html) | 6 | Directory and five empty lists under `anime/`, `manga/`, `game/`, `music/` and `others/`. Search, minimum rating, sorting and reset are implemented. |
 
-The site has **32 HTML pages, 12 Markdown downloads, 271 chapters, 960 topic headings and 51 interactive demos**. The global index has **319 destinations** (32 pages + 16 Utilities rows + 271 chapters). The 960 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
+The site has **33 HTML pages, 13 Markdown downloads, 298 chapters, 1,060 topic headings and 56 interactive demos**. The global index has **347 destinations** (33 pages + 16 Utilities rows + 298 chapters). The 1,060 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
 
 ### Academy
 
-Each course code links to its authoring manifest. The columns count numbered files, `###` topics and demo mappings. All twelve courses have substantive text, worked material, interactive demonstrations and downloads.
+Each course code links to its authoring manifest. The columns count numbered files, `###` topics and demo mappings. All thirteen courses have substantive text, worked material, interactive demonstrations and downloads.
 
 | Course | Chapters | Topics | Demos | Scope and interactive examples |
 | --- | ---: | ---: | ---: | --- |
@@ -65,6 +67,7 @@ Each course code links to its authoring manifest. The columns count numbered fil
 | [MATH2043](_src/math2043/index.mjs) | 42 | 151 | 5 | Mathematical analysis from sequences through integration, uniform convergence, Euclidean topology, exterior algebra and multivariable differentiation. Tail cutoffs, Darboux sums, powers, path limits and constrained extrema. |
 | [MATH2121](_src/math2121/index.mjs) | 24 | 52 | 4 | Linear systems, vector spaces, projections, decompositions and spectral theory. Rank, least squares, oriented area and eigenvectors. |
 | [MATH2421](_src/math2421/index.mjs) | 24 | 54 | 4 | Probability models, distributions, expectation, inequalities and limit laws. Bayes’ rule, waiting times, dice sums and concentration of sample means. |
+| [MATH3043](_src/math3043/index.mjs) | 27 | 100 | 5 | Real analysis from measure and Lebesgue integration to products, densities, function spaces and change of variables. Cantor stages, horizontal bands, shrinking spikes, sections and local averages. |
 
 The expansion in `d39bd3f` added 27 worked topics and 20 demos across COMP2211, COMP2611, COMP2711, MATH2121 and MATH2421. MATH2043 follows MATH2023 in the directory. Its [first chapter](_src/math2043/01.md) gives the eight groups and chapter ranges for offline readers. Keep that table aligned with the manifest when reorganising material. Four or five demos per current course illustrate the intended depth. Choose future examples according to the material.
 
@@ -157,9 +160,10 @@ Keep controls labelled and operable with keyboard and touch. Show the numerical 
 The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
 
 - Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them.
-- The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The merged `course-sources-2026-12-30-math2043.json` preserves those entries and adds 42 references for MATH2043, for 12 courses and 271 chapters in total. The first command locates the merged copy and the second locates the original without storing a session identifier in this repository.
+- The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The MATH2043 merge added 42 references. The latest `course-sources-2026-12-30-math3043.json` preserves that merge and adds 27 references for MATH3043, giving 13 courses and 298 chapters. The commands locate the latest copy, its predecessor and the original without storing a session identifier in this repository.
 
 ```powershell
+Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math3043.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math2043.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790694d.json" -File
 ```
@@ -175,6 +179,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 - [MATH1014 chapter 05](_src/math1014/05.md) counts total subintervals. Seven meets the sharper bound in the Gaussian example, but Simpson’s rule needs an even count, so it uses eight.
 - [MATH2023 chapter 18](_src/math2023/18.md) splits the height range wherever the squared radius would be negative. [Chapter 24](_src/math2023/24.md) distinguishes the normal on a replacement disk from the outward normal on a closing disk.
 - [MATH2043 chapter 22](_src/math2043/22.md) distinguishes the unattained supremum error on the full interval from the attained maximum on a shorter interval. [Chapter 37](_src/math2043/37.md) explains the local rank condition for parametrized patches. [Chapter 40](_src/math2043/40.md) checks the degenerate constrained extremum separately. The five [analysis demos](assets/math2043.js) use the shared slider and plot styles.
+- [MATH3043 chapter 01](_src/math3043/01.md) maps the four parts to the 27 numbered chapters. [Chapter 07](_src/math3043/07.md) distinguishes integration by finite windows from the simple-function definition outside semifinite spaces. [Chapters 13](_src/math3043/13.md) and [14](_src/math3043/14.md) distinguish section measurability, the completed product and the hypotheses for computing its mass by integration. The [five plots](assets/math3043.js) use static examples in the same topics.
 
 ## Verification
 
@@ -220,7 +225,7 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs) | One browser test per course with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the two helper modules. |
 
-The suite defines **19 build checks and 74 browser tests per project**, including all 51 demos as steps. The two configured browsers together run 148 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
+The suite defines **20 build checks and 79 browser tests per project**, including all 56 demos as steps. The two configured browsers together run 158 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
 ### Fast checks while editing
 

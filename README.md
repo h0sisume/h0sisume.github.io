@@ -16,7 +16,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find a phrase or a line of code. The link icon beside a chapter gives you a bookmarkable address.
 
-The 12 courses contain **271 chapters and 51 interactive demos**. Try changing the order of a graph traversal in COMP2711, moving the endpoint of an interval in MATH2043 or adjusting the slope of a fitted line in MATH2121. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+The 13 courses contain **298 chapters and 56 interactive demos**. Try changing the order of a graph traversal in COMP2711, moving the endpoint of an interval in MATH2043 or building the Cantor staircase in MATH3043. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -34,6 +34,7 @@ The course codes below open the Markdown files in this repository. The interacti
 | [MATH2043](academy/math/math2043/MATH2043.md) | Mathematical Analysis | 42 | Compare straight and curved paths to the origin |
 | [MATH2121](academy/math/math2121/MATH2121.md) | Linear Algebra | 24 | Fit a line to three measurements |
 | [MATH2421](academy/math/math2421/MATH2421.md) | Probability Theory | 24 | Explore the distribution of two dice |
+| [MATH3043](academy/math/math3043/MATH3043.md) | Real Analysis | 27 | Slice the same curved region in two directions |
 
 ## Run locally
 

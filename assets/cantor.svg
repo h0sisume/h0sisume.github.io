@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>The Cantor staircase above three stages of middle-third removal</title>
+  <path d="M33 158 45 141H57L69 124H105L117 107H129L141 90H249L261 73H273L285 56H321L333 39H345L357 22V158Z" fill="#5827a6"/>
+  <path d="M141 90H249V158H141ZM69 124H105V158H69ZM285 56H321V158H285Z" fill="#8f55ee"/>
+  <path d="M33 158 45 141H57L69 124H105L117 107H129L141 90H249L261 73H273L285 56H321L333 39H345L357 22" stroke="#f4ecff" stroke-width="6" stroke-linejoin="round"/>
+  <g stroke-width="10">
+    <path d="M33 175h108m108 0h108" stroke="#8854de"/>
+    <path d="M33 192h36m36 0h36m108 0h36m36 0h36" stroke="#b589ff"/>
+    <path d="M33 209h12m12 0h12m36 0h12m12 0h12m108 0h12m12 0h12m36 0h12m12 0h12" stroke="#e5cfff"/>
+  </g>
+</svg>

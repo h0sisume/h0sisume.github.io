@@ -93,6 +93,12 @@ const pageIndex = [
     "path": "academy/math/math2421/index.html"
   },
   {
+    "title": "MATH3043",
+    "subtitle": "Real Analysis",
+    "section": "Academy / MATH",
+    "path": "academy/math/math3043/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -1876,6 +1882,168 @@ const pageIndex = [
     "title": "Central limit theorem and approximations",
     "section": "MATH2421",
     "path": "academy/math/math2421/index.html#clt",
+    "chapter": true
+  },
+  {
+    "title": "From interval length to the Cantor set",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#length",
+    "chapter": true
+  },
+  {
+    "title": "Outer measure and the Carathéodory criterion",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#outer-measure",
+    "chapter": true
+  },
+  {
+    "title": "Sigma-algebras, measures and limits of sets",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#measure-spaces",
+    "chapter": true
+  },
+  {
+    "title": "Null sets and completion of measure spaces",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#null-sets",
+    "chapter": true
+  },
+  {
+    "title": "Lebesgue integration by measurable partitions",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#partitions",
+    "chapter": true
+  },
+  {
+    "title": "Measurable functions and simple approximation",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#simple-functions",
+    "chapter": true
+  },
+  {
+    "title": "Truncation and absolute integrability",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#truncation",
+    "chapter": true
+  },
+  {
+    "title": "Monotone convergence, Fatou and dominated convergence",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#limits",
+    "chapter": true
+  },
+  {
+    "title": "Convergence in measure and Egorov’s theorem",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#convergence",
+    "chapter": true
+  },
+  {
+    "title": "Smooth approximation, testing and Lusin’s theorem",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#approximation",
+    "chapter": true
+  },
+  {
+    "title": "The extension theorem for premeasures",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#extension",
+    "chapter": true
+  },
+  {
+    "title": "Lebesgue–Stieltjes measures and distributions",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#stieltjes",
+    "chapter": true
+  },
+  {
+    "title": "Product measures and measurable sections",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#rectangles",
+    "chapter": true
+  },
+  {
+    "title": "Tonelli and Fubini through slices",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#fubini",
+    "chapter": true
+  },
+  {
+    "title": "Euclidean volume and the limits of invariance",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#volume",
+    "chapter": true
+  },
+  {
+    "title": "Jordan content and the cost of a boundary",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#jordan",
+    "chapter": true
+  },
+  {
+    "title": "Riemann integration on a region",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#riemann",
+    "chapter": true
+  },
+  {
+    "title": "Signed measures and the Hahn and Jordan decompositions",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#signed",
+    "chapter": true
+  },
+  {
+    "title": "Radon–Nikodym densities and Lebesgue decomposition",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#densities",
+    "chapter": true
+  },
+  {
+    "title": "Lp norms, Hölder and Minkowski inequalities",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#norms",
+    "chapter": true
+  },
+  {
+    "title": "Banach spaces and the Riesz–Fischer theorem",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#banach",
+    "chapter": true
+  },
+  {
+    "title": "Bounded operators and the dual of Lp",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#duality",
+    "chapter": true
+  },
+  {
+    "title": "The Lebesgue differentiation theorem and maximal functions",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#differentiation",
+    "chapter": true
+  },
+  {
+    "title": "Bounded variation and signed Stieltjes measures",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#variation",
+    "chapter": true
+  },
+  {
+    "title": "Absolute continuity and the fundamental theorem",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#fundamental",
+    "chapter": true
+  },
+  {
+    "title": "Lipschitz maps and Rademacher’s theorem",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#lipschitz",
+    "chapter": true
+  },
+  {
+    "title": "Change of variables and the Jacobian",
+    "section": "MATH3043",
+    "path": "academy/math/math3043/index.html#jacobian",
     "chapter": true
   }
 ];

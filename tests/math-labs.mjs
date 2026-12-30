@@ -3,6 +3,58 @@ import { expect } from '@playwright/test';
 const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 
 export const scenarios = {
+  async cantorLevels(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Length = 4/9 ≈ 0.4444 · Slope on each piece = 2.25');
+    const stage = slider(lab, 'Stage n');
+    await stage.press('Home');
+    await expect(result).toContainText('Pieces = 1 · Length = 1/1');
+    await stage.press('End');
+    await expect(lab.locator('svg rect')).toHaveCount(32);
+    await expect(result).toContainText('Total rise = 1');
+  },
+
+  async simpleTent(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Lower area = 0.375 · Missing area = 0.125');
+    const level = slider(lab, 'Level n');
+    await level.press('ArrowRight');
+    await expect(result).toContainText('Lower area = 0.4375 · Missing area = 0.0625');
+    await level.press('Home');
+    await expect(result).toContainText('Bands = 1 · Lower area = 0 · Missing area = 0.5');
+  },
+
+  async shrinkingSpike(lab) {
+    const result = lab.locator('output');
+    await slider(lab, 'Index n').press('End');
+    await expect(result).toContainText('Width = 1/16 · Height ≈ 16 · Integral ≈ 1 · Area stays at one');
+    await slider(lab, 'Exponent α').fill('0.5');
+    await expect(result).toContainText('Height ≈ 4 · Integral ≈ 0.25 · Area tends to zero');
+    await slider(lab, 'Exponent α').press('Home');
+    await expect(result).toContainText('Height ≈ 1 · Integral ≈ 0.0625');
+  },
+
+  async sectionLengths(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Vertical = 0.1875 · Horizontal = 0.25');
+    await slider(lab, 'Position t').fill('0.81');
+    await expect(result).toContainText('Vertical = 0.1539 · Horizontal = 0.09');
+    await slider(lab, 'Position t').press('End');
+    await expect(result).toContainText('Vertical = 0 · Horizontal = 0 · Both integrate to 1/6');
+  },
+
+  async jumpAverage(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Average = 0.75 · Mean absolute error = 0.25');
+    await slider(lab, 'Radius r').fill('0.25');
+    await expect(result).toContainText('Average = 1 · Mean absolute error = 0');
+    await slider(lab, 'Centre a').fill('0');
+    await slider(lab, 'Radius r').press('Home');
+    await expect(result).toContainText('f(a) = 1 · Average = 0.5 · Mean absolute error = 0.5');
+    await slider(lab, 'Centre a').press('ArrowLeft');
+    await expect(result).toContainText('f(a) = 0 · Average = 0 · Mean absolute error = 0');
+  },
+
   async sequenceTail(lab) {
     const result = lab.locator('output');
     await expect(result).toContainText('All n ≥ 13 have error below 0.25');
