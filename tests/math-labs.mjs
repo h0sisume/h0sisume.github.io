@@ -3,6 +3,56 @@ import { expect } from '@playwright/test';
 const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 
 export const scenarios = {
+  async sequenceTail(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('All n ≥ 13 have error below 0.25');
+    const epsilon = slider(lab, 'Tolerance ε');
+    await epsilon.press('Home');
+    await expect(result).toContainText('All n ≥ 31 have error below 0.1');
+    await epsilon.fill('0.35');
+    await expect(result).toContainText('All n ≥ 9 have error below 0.35');
+  },
+
+  async darbouxGap(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Lower = 0.2188 · Upper = 0.4688 · Gap = 0.25');
+    await slider(lab, 'Cells').fill('8');
+    await expect(result).toContainText('Gap = 0.125');
+    await expect(lab.locator('svg rect[fill^="url"]')).toHaveCount(8);
+    await slider(lab, 'Cells').press('Home');
+    await expect(result).toContainText('Lower = 0 · Upper = 1 · Gap = 1');
+  },
+
+  async uniformPowers(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('At x ≈ 0.8409, error = 0.5');
+    await slider(lab, 'Power n').fill('16');
+    await expect(result).toContainText('At x ≈ 0.9576, error = 0.5 · Supremum error = 1 (unattained)');
+    await slider(lab, 'Endpoint r').fill('0.8');
+    await expect(result).toContainText('Maximum error = 0.0281 at x = 0.8');
+  },
+
+  async limitPaths(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('On the line: 0.4 → 0 · On the parabola: 0.5');
+    await slider(lab, 'Input x').press('Home');
+    await expect(result).toContainText('On the line: 0.01 → 0 · On the parabola: 0.5');
+    await slider(lab, 'Bend c').fill('-1');
+    await expect(result).toContainText('On the parabola: -0.5');
+    await slider(lab, 'Bend c').fill('0');
+    await expect(result).toContainText('On the parabola: 0 for every x');
+  },
+
+  async tangentTest(lab) {
+    const result = lab.locator('output');
+    await expect(result).toContainText('Tangent second derivative = -1 · Strict local maximum');
+    await slider(lab, 'Coefficient c').fill('0.5');
+    await expect(result).toContainText('Quadratic test inconclusive');
+    await expect(result).toContainText('fourth-order term gives a strict maximum');
+    await slider(lab, 'Coefficient c').fill('1');
+    await expect(result).toContainText('Tangent second derivative = 1 · Strict local minimum');
+  },
+
   async rankCases(lab) {
     const result = lab.locator('output');
     await expect(result).toContainText('Unique solution · (2, 1)');

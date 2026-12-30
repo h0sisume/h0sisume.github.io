@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Alternating terms converging inside a narrowing band</title>
+  <path d="M42 22 352 118 42 214Z" fill="#5827a6"/>
+  <path d="M42 22 352 118H42Z" fill="#8f55ee"/>
+  <path d="M32 118H358" stroke="#e5cfff" stroke-width="5" stroke-dasharray="12 9"/>
+  <path d="M63 52 108 172 153 75 198 149 243 97 288 129 333 118" stroke="#f4ecff" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#f4ecff" stroke="#210e42" stroke-width="4">
+    <circle cx="63" cy="52" r="13"/>
+    <circle cx="108" cy="172" r="13"/>
+    <circle cx="153" cy="75" r="12"/>
+    <circle cx="198" cy="149" r="12"/>
+    <circle cx="243" cy="97" r="11"/>
+    <circle cx="288" cy="129" r="10"/>
+    <circle cx="333" cy="118" r="9"/>
+  </g>
+</svg>

@@ -75,6 +75,12 @@ const pageIndex = [
     "path": "academy/math/math2023/index.html"
   },
   {
+    "title": "MATH2043",
+    "subtitle": "Mathematical Analysis",
+    "section": "Academy / MATH",
+    "path": "academy/math/math2043/index.html"
+  },
+  {
     "title": "MATH2121",
     "subtitle": "Linear Algebra",
     "section": "Academy / MATH",
@@ -1330,6 +1336,258 @@ const pageIndex = [
     "title": "Stokes’ theorem and the divergence theorem",
     "section": "MATH2023",
     "path": "academy/math/math2023/index.html#stokes",
+    "chapter": true
+  },
+  {
+    "title": "What a sequence limit promises",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#sequences",
+    "chapter": true
+  },
+  {
+    "title": "Comparing rates of growth",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#growth",
+    "chapter": true
+  },
+  {
+    "title": "Completeness and monotone convergence",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#completeness",
+    "chapter": true
+  },
+  {
+    "title": "Subsequences, oscillation and the Cauchy criterion",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#subsequences",
+    "chapter": true
+  },
+  {
+    "title": "Function limits and admissible approaches",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#function-limits",
+    "chapter": true
+  },
+  {
+    "title": "Basic limits and asymptotic equivalents",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#elementary",
+    "chapter": true
+  },
+  {
+    "title": "Continuity at a point and across an interval",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#continuity",
+    "chapter": true
+  },
+  {
+    "title": "Connected intervals, monotonicity and inverse functions",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#intervals",
+    "chapter": true
+  },
+  {
+    "title": "Differentiation as approximation at a chosen scale",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#approximation",
+    "chapter": true
+  },
+  {
+    "title": "From a local slope to a finite difference",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#mean-value",
+    "chapter": true
+  },
+  {
+    "title": "Higher-order approximation and Taylor error",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#taylor",
+    "chapter": true
+  },
+  {
+    "title": "Extrema, convexity and inequalities",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#convexity",
+    "chapter": true
+  },
+  {
+    "title": "Riemann integration by tagged sums",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#riemann",
+    "chapter": true
+  },
+  {
+    "title": "Darboux bounds and the geometry of area",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#darboux",
+    "chapter": true
+  },
+  {
+    "title": "What an integral preserves",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#integral-laws",
+    "chapter": true
+  },
+  {
+    "title": "Two directions of the fundamental theorem",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#fundamental",
+    "chapter": true
+  },
+  {
+    "title": "Riemann–Stieltjes integration",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#stieltjes",
+    "chapter": true
+  },
+  {
+    "title": "Total variation and cancellation",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#variation",
+    "chapter": true
+  },
+  {
+    "title": "Improper integrals and convergence at an endpoint",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#improper",
+    "chapter": true
+  },
+  {
+    "title": "Choosing a test for a numerical series",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#series",
+    "chapter": true
+  },
+  {
+    "title": "Rearrangements and the order of summation",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#rearrangement",
+    "chapter": true
+  },
+  {
+    "title": "Uniform convergence and moving inputs",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#uniform",
+    "chapter": true
+  },
+  {
+    "title": "When two limiting operations commute",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#exchange",
+    "chapter": true
+  },
+  {
+    "title": "Series depending on a parameter",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#power-series",
+    "chapter": true
+  },
+  {
+    "title": "Measuring distance in finite dimensions",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#euclidean",
+    "chapter": true
+  },
+  {
+    "title": "Multivariable limits and the danger of straight lines",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#paths",
+    "chapter": true
+  },
+  {
+    "title": "Compactness in Euclidean space",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#compactness",
+    "chapter": true
+  },
+  {
+    "title": "Open sets, closed sets and paths",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#topology",
+    "chapter": true
+  },
+  {
+    "title": "Linear maps as first-order models",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#linear-maps",
+    "chapter": true
+  },
+  {
+    "title": "Bilinear maps, pairings and area",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#bilinear",
+    "chapter": true
+  },
+  {
+    "title": "Reading signs from quadratic forms",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#quadratic",
+    "chapter": true
+  },
+  {
+    "title": "Multilinear maps, polynomials and exterior powers",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#exterior",
+    "chapter": true
+  },
+  {
+    "title": "Orientation, volume and the Hodge star",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#orientation",
+    "chapter": true
+  },
+  {
+    "title": "A single linear map for every direction",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#derivative",
+    "chapter": true
+  },
+  {
+    "title": "Composing and estimating derivatives",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#chain-rule",
+    "chapter": true
+  },
+  {
+    "title": "Solving locally by an invertible derivative",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#inverse",
+    "chapter": true
+  },
+  {
+    "title": "Submanifolds from graphs, parameters and equations",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#manifolds",
+    "chapter": true
+  },
+  {
+    "title": "Multivariable Taylor expansion and mixed partials",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#higher-derivatives",
+    "chapter": true
+  },
+  {
+    "title": "Classifying extrema in several variables",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#extrema",
+    "chapter": true
+  },
+  {
+    "title": "Lagrange multipliers and curvature along a constraint",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#constraints",
+    "chapter": true
+  },
+  {
+    "title": "Orthogonal coordinates, the Laplacian and scaling",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#coordinates",
+    "chapter": true
+  },
+  {
+    "title": "Recovering roots from coefficients",
+    "section": "MATH2043",
+    "path": "academy/math/math2043/index.html#roots",
     "chapter": true
   },
   {

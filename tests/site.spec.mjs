@@ -289,6 +289,28 @@ test('MATH2023 opens from MATH and both searches find vector calculus notes', as
   await expect(page.locator('#surfaces .topic:target h3')).toHaveText('Revolving a profile');
 });
 
+test('MATH2043 opens from MATH and both searches reach analysis topics', async ({ page }) => {
+  await page.goto('/academy/math/');
+  const link = page.locator('.directory').getByRole('link', { name: /MATH2043 Mathematical Analysis/ });
+  await link.click();
+  await expect(page).toHaveURL(/\/academy\/math\/math2043\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH2043');
+  await page.keyboard.press('/');
+  const query = page.locator('#search input');
+  await query.fill('mathematical analysis');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH2043');
+  await query.fill('math2043 riemann-stieltjes');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('stieltjes');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('moving witness');
+  await page.locator('.matches a[href^="#uniform-"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Move the edge of the interval');
+  await notes.fill('hodge star');
+  await page.locator('.matches a[href="#orientation"]').click();
+  await expect(page.locator('article:target')).toHaveId('orientation');
+});
+
 test('COMP2611 opens from COMP and searches the computer organization notes', async ({ page }) => {
   await page.goto('/academy/comp/');
   const directory = page.locator('.directory');

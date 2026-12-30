@@ -100,10 +100,22 @@ diagram tests check the saddle’s zero level, uphill and downhill slopes, rever
 of integration order and what happens when a loop crosses a singularity.
 Layout checks cover 1440, 390 and 320 pixel widths.
 
+MATH2043 tests follow the MATH directory link, find Riemann–Stieltjes integration
+through global search and use the reader search to reach the uniform convergence
+demo and Hodge star discussion. The five scenarios in `math-labs.mjs` check a
+strict error bound, Darboux sums, a moving input for powers, limits along two
+paths and the constrained second derivative test when its quadratic term vanishes.
+To run just these course checks in Edge, use
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=MATH2043
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests
 and the numbered Markdown. Keep the search examples and Makefile check in
 `site.spec.mjs` aligned with intentional content changes. For a new demo, add an
-interaction and expected result under its manifest key in `demos.spec.mjs`.
+interaction and expected result under its manifest key in `demos.spec.mjs` or
+one of its scenario modules, `comp-labs.mjs` and `math-labs.mjs`.
 Playwright writes failure details to the ignored `tests/test-results/` directory.
