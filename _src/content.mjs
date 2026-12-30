@@ -6,6 +6,7 @@ import { comp2211 } from './comp2211/index.mjs';
 import { comp2711 } from './comp2711/index.mjs';
 import { comp2611 } from './comp2611/index.mjs';
 import { comp3111 } from './comp3111/index.mjs';
+import { comp3511 } from './comp3511/index.mjs';
 import { math1013 } from './math1013/index.mjs';
 import { math1014 } from './math1014/index.mjs';
 import { math2023 } from './math2023/index.mjs';
@@ -35,7 +36,7 @@ export const home = {
     {
       title: 'Academy',
       children: [
-        subject('COMP', 'terminal', [comp1021, comp2011, comp2012, comp2211, comp2611, comp2711, comp3111]),
+        subject('COMP', 'terminal', [comp1021, comp2011, comp2012, comp2211, comp2611, comp2711, comp3111, comp3511]),
         subject('MATH', 'sigma', [math1013, math1014, math2023, math2043, math2121, math2421, math3043, math3312, math4223]),
         subject('Others', 'folder'),
       ],

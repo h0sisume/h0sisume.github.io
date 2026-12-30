@@ -58,6 +58,12 @@ const pageIndex = [
     "path": "academy/comp/comp3111/index.html"
   },
   {
+    "title": "COMP3511",
+    "subtitle": "Operating Systems",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp3511/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -1072,6 +1078,282 @@ const pageIndex = [
     "title": "PERT, slack and the critical path",
     "section": "COMP3111",
     "path": "academy/comp/comp3111/index.html#schedule",
+    "chapter": true
+  },
+  {
+    "title": "What happens when you press Print?",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#services",
+    "chapter": true
+  },
+  {
+    "title": "The storage hierarchy and locality",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#hardware",
+    "chapter": true
+  },
+  {
+    "title": "Interrupts, privilege and direct memory access",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#interrupts",
+    "chapter": true
+  },
+  {
+    "title": "System calls, linkers and loaders",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#interfaces",
+    "chapter": true
+  },
+  {
+    "title": "Where should an operating system draw its boundaries?",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#architecture",
+    "chapter": true
+  },
+  {
+    "title": "A program, a process and a thread",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#process",
+    "chapter": true
+  },
+  {
+    "title": "Scheduling queues and context switches",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#dispatch",
+    "chapter": true
+  },
+  {
+    "title": "Fork, exec and the lifetime of a child",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#creation",
+    "chapter": true
+  },
+  {
+    "title": "Interprocess communication by memory or messages",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#ipc",
+    "chapter": true
+  },
+  {
+    "title": "Pipes, sockets and remote procedure calls",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#pipes",
+    "chapter": true
+  },
+  {
+    "title": "Parallel threads and Amdahl’s law",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#threads",
+    "chapter": true
+  },
+  {
+    "title": "Thread mappings, signals and cancellation",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#mapping",
+    "chapter": true
+  },
+  {
+    "title": "CPU scheduling with FCFS and round robin",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#response",
+    "chapter": true
+  },
+  {
+    "title": "Shortest job first and remaining time",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#prediction",
+    "chapter": true
+  },
+  {
+    "title": "Priorities and multilevel feedback queues",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#priority",
+    "chapter": true
+  },
+  {
+    "title": "Multicore scheduling and processor affinity",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#affinity",
+    "chapter": true
+  },
+  {
+    "title": "Real-time scheduling with RM and EDF",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#deadlines",
+    "chapter": true
+  },
+  {
+    "title": "Evaluating schedulers with Little’s law",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#evaluation",
+    "chapter": true
+  },
+  {
+    "title": "A race condition in a shared counter",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#races",
+    "chapter": true
+  },
+  {
+    "title": "Atomic instructions and bounded waiting",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#atomic",
+    "chapter": true
+  },
+  {
+    "title": "Mutexes, spinlocks and semaphores",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#locks",
+    "chapter": true
+  },
+  {
+    "title": "Bounded buffers and condition variables",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#buffer",
+    "chapter": true
+  },
+  {
+    "title": "Many readers, one writer",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#readers",
+    "chapter": true
+  },
+  {
+    "title": "Deadlocks, resource graphs and prevention",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#cycles",
+    "chapter": true
+  },
+  {
+    "title": "Can everyone finish? The banker’s algorithm",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#banker",
+    "chapter": true
+  },
+  {
+    "title": "Detecting and recovering from deadlock",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#detection",
+    "chapter": true
+  },
+  {
+    "title": "Address binding and contiguous allocation",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#binding",
+    "chapter": true
+  },
+  {
+    "title": "Segmentation by module and offset",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#segments",
+    "chapter": true
+  },
+  {
+    "title": "Pages, frames and the unchanged offset",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#paging",
+    "chapter": true
+  },
+  {
+    "title": "TLB misses and page-table organization",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#tlb",
+    "chapter": true
+  },
+  {
+    "title": "Address translation on IA-32, x86-64 and ARM",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#machines",
+    "chapter": true
+  },
+  {
+    "title": "Demand paging and copy-on-write",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#faults",
+    "chapter": true
+  },
+  {
+    "title": "Page replacement with FIFO, OPT and LRU",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#victims",
+    "chapter": true
+  },
+  {
+    "title": "Approximating recency with a clock hand",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#clock",
+    "chapter": true
+  },
+  {
+    "title": "Working sets, frame allocation and thrashing",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#working-set",
+    "chapter": true
+  },
+  {
+    "title": "Page size, TLB reach and loop order",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#locality",
+    "chapter": true
+  },
+  {
+    "title": "Disk latency and transfer time",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#drives",
+    "chapter": true
+  },
+  {
+    "title": "Disk scheduling and head movement",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#seek",
+    "chapter": true
+  },
+  {
+    "title": "RAID and recovery after a drive failure",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#raid",
+    "chapter": true
+  },
+  {
+    "title": "What does an open file remember?",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#files",
+    "chapter": true
+  },
+  {
+    "title": "Resolving a path through a directory graph",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#paths",
+    "chapter": true
+  },
+  {
+    "title": "File-system layers and metadata",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#layout",
+    "chapter": true
+  },
+  {
+    "title": "Block allocation and indirect pointers",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#blocks",
+    "chapter": true
+  },
+  {
+    "title": "Finding and returning free blocks",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#free-space",
+    "chapter": true
+  },
+  {
+    "title": "File permissions and protection domains",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#domains",
+    "chapter": true
+  },
+  {
+    "title": "An access matrix for the print service",
+    "section": "COMP3511",
+    "path": "academy/comp/comp3511/index.html#matrix",
     "chapter": true
   },
   {

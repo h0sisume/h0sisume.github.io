@@ -140,6 +140,16 @@ with two critical paths.
 npm --prefix tests run test:browser -- --project=edge --grep=COMP3111
 ```
 
+COMP3511 checks open Operating Systems from COMP, find the banker’s algorithm
+using a straight apostrophe in global search and follow reader results to
+the page replacement demo and a POSIX write example. Eight scenarios in
+`comp-labs.mjs` cover CPU scheduling, lost updates, safe grants, address
+translation, replacement faults, disk movement, inode indexing and access rights.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=COMP3511
+```
+
 MATH3312 checks open Numerical Analysis from MATH, search globally for
 Runge–Kutta using a hyphen and find the Runge interpolation plot and Arnoldi
 breakdown from the chapter search. Six scenarios in `math-labs.mjs` cover

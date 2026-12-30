@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>One processor interleaves slices of three jobs</title>
+  <g stroke="#aa79ef" stroke-width="4" stroke-linejoin="round">
+    <path d="M82 53H99L123 98H145M82 118H145M82 183H99L123 138H145M230 118H365"/>
+    <path d="M153 60v18m23-18v18m23-18v18m-46 80v18m23-18v18m23-18v18"/>
+    <path d="M123 83h16m-16 70h16m74-70h16m-16 70h16"/>
+  </g>
+  <g stroke="#180d2e" stroke-width="3">
+    <path fill="#eadbff" d="M23 36h62v34H23zM239 96h31v44h-31zM324 96h26v44h-26z"/>
+    <path fill="#9055ed" d="M23 101h62v34H23zM270 96h21v44h-21zM350 96h18v44h-18z"/>
+    <path fill="#c18bff" d="M23 166h62v34H23zM291 96h33v44h-33z"/>
+  </g>
+  <rect x="132" y="74" width="88" height="88" rx="9" fill="#402071" stroke="#c7a2ff" stroke-width="4"/>
+  <rect x="146" y="88" width="60" height="60" rx="4" fill="#180b2a"/>
+  <circle cx="176" cy="118" r="20" stroke="#ab77ff" stroke-width="4"/>
+  <path d="M176 98v20l17 10a20 20 0 0 0-17-30" fill="#f5eaff"/>
+</svg>

@@ -399,6 +399,26 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('COMP3511 opens from COMP and finds allocation and page replacement', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  await page.locator('.directory').getByRole('link', { name: /COMP3511 Operating Systems/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp3511\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP3511');
+  const query = await openSearchWithShortcut(page);
+  await query.fill('operating systems');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP3511');
+  await query.fill("comp3511 banker's algorithm");
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('banker');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('extra frame hurts');
+  await page.locator('.matches a[href^="#victims-when"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Replay a page reference string');
+  await notes.fill('write_strip');
+  await page.locator('.matches a[href="#files"]').click();
+  await expect(page.locator('article:target pre code.cpp')).toContainText('write_strip');
+});
+
 test('COMP2611 opens from COMP and searches the computer organization notes', async ({ page }) => {
   await page.goto('/academy/comp/');
   const directory = page.locator('.directory');

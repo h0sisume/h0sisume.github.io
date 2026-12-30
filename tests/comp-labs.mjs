@@ -1,6 +1,114 @@
 import { expect } from '@playwright/test';
 
+const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
+const choice = (lab, name) => lab.getByRole('combobox', { name, exact: true });
+
 export const scenarios = {
+  async cpuQueue(lab) {
+    const out = lab.locator('output');
+    const quantum = slider(lab, 'RR quantum');
+    await expect(out).toContainText('Mean wait = 3.33 · Mean response = 1.00');
+    await quantum.press('End');
+    await expect(out).toContainText('Completion A/B/C = 6/9/10');
+    await choice(lab, 'Policy').selectOption('SRTF');
+    await expect(quantum).toBeDisabled();
+    await expect(out).toContainText('Mean wait = 1.67 · Mean response = 0.00 · Completion A/B/C = 10/5/3');
+  },
+
+  async lostUpdate(lab) {
+    const step = slider(lab, 'Step');
+    const out = lab.locator('output');
+    await step.press('Home');
+    await expect(out).toContainText('Shared = 7 · Ready');
+    await step.press('End');
+    await expect(out).toContainText('Shared = 8 · Lost update');
+    await choice(lab, 'Order').selectOption('Serial');
+    await expect(out).toContainText('Shared = 9 · Both counted');
+  },
+
+  async bankerGrant(lab) {
+    const out = lab.locator('output');
+    const x = slider(lab, 'Request X');
+    await expect(out).toContainText('A requests (1, 0) · Unsafe · Roll back');
+    await x.press('ArrowRight');
+    await expect(out).toContainText('Wait · Unavailable');
+    await x.press('End');
+    await expect(out).toContainText('Reject · Exceeds claim');
+    await x.fill('1');
+    await choice(lab, 'Caller').selectOption('B');
+    await expect(out).toContainText('B requests (1, 0) · Safe · B → A → C');
+    await slider(lab, 'Request Y').press('ArrowRight');
+    await expect(out).toContainText('B requests (1, 1) · Safe');
+  },
+
+  async pageLookup(lab) {
+    const address = slider(lab, 'Address');
+    const out = lab.locator('output');
+    await address.fill('15');
+    await expect(out).toContainText('Physical byte = 95');
+    await address.press('ArrowRight');
+    await expect(out).toContainText('Page 1 · Offset 0 · Frame 2 · Physical byte = 32');
+    await choice(lab, 'Access').selectOption('Write');
+    await address.press('ArrowLeft');
+    await expect(out).toContainText('Protection fault');
+    await address.fill('32');
+    await expect(out).toContainText('Page fault · Fetch page');
+    await address.press('End');
+    await expect(out).toContainText('Unmapped');
+  },
+
+  async pageTrace(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('FIFO · 3 frames · Faults = 9/12');
+    await slider(lab, 'Frames').press('ArrowRight');
+    await expect(out).toContainText('FIFO · 4 frames · Faults = 10/12');
+    await choice(lab, 'Policy').selectOption('LRU');
+    await expect(out).toContainText('Faults = 8/12');
+    await choice(lab, 'Policy').selectOption('OPT');
+    await expect(out).toContainText('Faults = 6/12');
+    await slider(lab, 'References').press('Home');
+    await expect(out).toContainText('Faults = 1/1 · Page 1 · Fill empty frame');
+  },
+
+  async diskArm(lab) {
+    const policy = choice(lab, 'Policy');
+    const direction = choice(lab, 'Direction');
+    const out = lab.locator('output');
+    await expect(out).toContainText('LOOK · Travel = 120');
+    await direction.selectOption('Down');
+    await expect(out).toContainText('Travel = 102 cylinders · 40 → 35 → 12');
+    await direction.selectOption('Up');
+    await policy.selectOption('C-SCAN');
+    await expect(out).toContainText('Travel = 193 cylinders · 40 → 57 → 70 → 86 → 99 → 0 → 12 → 35');
+    await policy.selectOption('SSTF');
+    await expect(direction).toBeDisabled();
+    await expect(out).toContainText('Travel = 130');
+  },
+
+  async inodePath(lab) {
+    const block = choice(lab, 'Logical block');
+    const out = lab.locator('output');
+    await expect(out).toContainText('Double indirect · Slots 0 → 0 · Reads = 3');
+    await block.selectOption('11');
+    await expect(out).toContainText('Direct · Slot 11 · Reads = 1');
+    await block.selectOption('1035');
+    await expect(out).toContainText('Single indirect · Slots 1023 · Reads = 2');
+    await block.selectOption('2063');
+    await expect(out).toContainText('Double indirect · Slots 1 → 3');
+    await block.selectOption('1049612');
+    await expect(out).toContainText('Triple indirect · Slots 0 → 0 → 0 · Reads = 4');
+  },
+
+  async accessCell(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Preview · Read on Draft · Allowed');
+    await choice(lab, 'Operation').selectOption('Print');
+    await choice(lab, 'Object').selectOption('Printer');
+    await expect(out).toContainText('Preview · Print on Printer · Denied');
+    await choice(lab, 'Domain').selectOption('Spooler');
+    await expect(out).toContainText('Spooler · Print on Printer · Allowed');
+  },
+
   async neighbours(lab) {
     const k = lab.getByRole('combobox', { name: 'K', exact: true });
     await k.selectOption('1');
