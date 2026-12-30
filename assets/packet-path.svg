@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>A packet crosses a mesh between two hosts</title>
+  <g stroke="#8455c2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 118 125 45 249 55 343 118 265 191 141 181Z"/>
+    <path d="m125 45 16 136 108-126 16 136Z"/>
+    <path d="M47 118 141 181 249 55 343 118" stroke="#ebd8ff" stroke-width="6"/>
+  </g>
+  <g fill="#251040" stroke-width="5">
+    <g stroke="#bc8bff">
+      <circle cx="125" cy="45" r="17"/>
+      <circle cx="265" cy="191" r="17"/>
+    </g>
+    <g stroke="#efdaff">
+      <circle cx="141" cy="181" r="17"/>
+      <circle cx="249" cy="55" r="17"/>
+      <rect x="23" y="96" width="48" height="44" rx="8"/>
+      <rect x="319" y="96" width="48" height="44" rx="8"/>
+    </g>
+  </g>
+  <path d="M34 118h26m-26 9h16m280-9h26m-26 9h16" stroke="#b68bff" stroke-width="5"/>
+  <g transform="translate(195 118) rotate(-49)" stroke="#160825" stroke-width="3">
+    <rect x="-32" y="-14" width="64" height="28" rx="4" fill="#b883ff"/>
+    <path d="M13-14h16v28H13z" fill="#f4e9ff"/>
+    <path d="M-21 0H2" stroke="#481d86" stroke-width="4"/>
+  </g>
+</svg>

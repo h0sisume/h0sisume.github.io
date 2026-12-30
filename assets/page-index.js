@@ -64,6 +64,12 @@ const pageIndex = [
     "path": "academy/comp/comp3511/index.html"
   },
   {
+    "title": "COMP5621",
+    "subtitle": "Computer Networks",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp5621/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -1354,6 +1360,288 @@ const pageIndex = [
     "title": "An access matrix for the print service",
     "section": "COMP3511",
     "path": "academy/comp/comp3511/index.html#matrix",
+    "chapter": true
+  },
+  {
+    "title": "Pressing play on a network",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#internet",
+    "chapter": true
+  },
+  {
+    "title": "The first link out of a building",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#access",
+    "chapter": true
+  },
+  {
+    "title": "Reserving capacity or sending packets",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#sharing",
+    "chapter": true
+  },
+  {
+    "title": "When does the last bit arrive?",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#delay",
+    "chapter": true
+  },
+  {
+    "title": "How a fast link becomes a slow download",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#rates",
+    "chapter": true
+  },
+  {
+    "title": "What a layer promises",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#layers",
+    "chapter": true
+  },
+  {
+    "title": "Two processes agree to talk",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#apps",
+    "chapter": true
+  },
+  {
+    "title": "The cost of an HTTP request",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#http",
+    "chapter": true
+  },
+  {
+    "title": "Remembering users and reusing objects",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#cache",
+    "chapter": true
+  },
+  {
+    "title": "Why a tiny caption file can wait",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#streams",
+    "chapter": true
+  },
+  {
+    "title": "How mail waits for its reader",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#mail",
+    "chapter": true
+  },
+  {
+    "title": "Finding a server with DNS",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#dns",
+    "chapter": true
+  },
+  {
+    "title": "How fast can everyone obtain a copy?",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#peers",
+    "chapter": true
+  },
+  {
+    "title": "Playing video before it finishes downloading",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#video",
+    "chapter": true
+  },
+  {
+    "title": "Two small socket conversations",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#sockets",
+    "chapter": true
+  },
+  {
+    "title": "Getting a datagram to the right socket",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#ports",
+    "chapter": true
+  },
+  {
+    "title": "Constructing a reliable channel",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#rdt",
+    "chapter": true
+  },
+  {
+    "title": "Keeping several packets in flight",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#windows",
+    "chapter": true
+  },
+  {
+    "title": "Selective Repeat and the cost of a gap",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#repeat",
+    "chapter": true
+  },
+  {
+    "title": "Reading a TCP sequence diagram",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#bytes",
+    "chapter": true
+  },
+  {
+    "title": "Measuring RTT and repairing a loss",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#timeout",
+    "chapter": true
+  },
+  {
+    "title": "Opening, pacing and closing a connection",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#connection",
+    "chapter": true
+  },
+  {
+    "title": "Where capacity goes under congestion",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#cost",
+    "chapter": true
+  },
+  {
+    "title": "Following a Reno congestion window",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#reno",
+    "chapter": true
+  },
+  {
+    "title": "Reading congestion before and after loss",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#signals",
+    "chapter": true
+  },
+  {
+    "title": "How QUIC changes the transport boundary",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#quic",
+    "chapter": true
+  },
+  {
+    "title": "A packet inside a router",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#forward",
+    "chapter": true
+  },
+  {
+    "title": "Deciding who waits and who drops",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#scheduling",
+    "chapter": true
+  },
+  {
+    "title": "Interpreting an IPv4 datagram",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#fragments",
+    "chapter": true
+  },
+  {
+    "title": "CIDR and longest prefix matching",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#prefix",
+    "chapter": true
+  },
+  {
+    "title": "Getting an address and sharing a public one",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#lease",
+    "chapter": true
+  },
+  {
+    "title": "Carrying IPv6 through an IPv4 region",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#ipv6",
+    "chapter": true
+  },
+  {
+    "title": "From destination lookup to programmable rules",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#match",
+    "chapter": true
+  },
+  {
+    "title": "Link state and Dijkstra’s algorithm",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#paths",
+    "chapter": true
+  },
+  {
+    "title": "Distance vectors and misleading good news",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#vector",
+    "chapter": true
+  },
+  {
+    "title": "Routing inside an autonomous system",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#areas",
+    "chapter": true
+  },
+  {
+    "title": "Why BGP can choose a longer path",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#bgp",
+    "chapter": true
+  },
+  {
+    "title": "Operating a programmable network",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#sdn",
+    "chapter": true
+  },
+  {
+    "title": "Distinguishing a path report from device state",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#manage",
+    "chapter": true
+  },
+  {
+    "title": "What a neighboring receiver can verify",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#frames",
+    "chapter": true
+  },
+  {
+    "title": "Who gets a shared channel?",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#aloha",
+    "chapter": true
+  },
+  {
+    "title": "Listening before sending",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#carrier",
+    "chapter": true
+  },
+  {
+    "title": "Which address belongs on the frame?",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#arp",
+    "chapter": true
+  },
+  {
+    "title": "How a switch learns without a directory",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#ethernet",
+    "chapter": true
+  },
+  {
+    "title": "VLAN tags and MPLS labels",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#vlan",
+    "chapter": true
+  },
+  {
+    "title": "Where the recording lives",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#fabric",
+    "chapter": true
+  },
+  {
+    "title": "From a cold start to the first playable frame",
+    "section": "COMP5621",
+    "path": "academy/comp/comp5621/index.html#play",
     "chapter": true
   },
   {

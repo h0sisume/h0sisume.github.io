@@ -74,7 +74,7 @@ test.describe('reading without JavaScript', () => {
       await expect(page.locator('#navigation')).toBeVisible();
       await expect(page.locator('.credit, .lab, .sample-bar')).toHaveCount(0);
       await expect(page.locator('.chapter footer a[href="#main"]')).toHaveCount(chapters.length);
-      if (title === 'COMP1021') {
+      if (title === 'COMP1021' || title === 'COMP5621') {
         const examples = chapters.flatMap(chapter => pythonBlocks(chapter.markdown));
         expect(examples.length).toBeGreaterThan(0);
         // Whitespace is significant in Python, including the nested callbacks.
@@ -397,6 +397,26 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await notes.fill('software maturity index');
   await page.locator('.matches a[href="#metrics"]').click();
   await expect(page.locator('article:target')).toHaveId('metrics');
+});
+
+test('COMP5621 opens from COMP and finds forwarding, playback and socket examples', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  await page.locator('.directory').getByRole('link', { name: /COMP5621 Computer Networks/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp5621\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP5621');
+  const query = await openSearchWithShortcut(page);
+  await query.fill('computer networks');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP5621');
+  await query.fill('COMP5621 longest prefix');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('prefix');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('next chunk arrive');
+  await page.locator('.matches a[href^="#video-will"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Beat the playout deadline');
+  await notes.fill('recvfrom');
+  await page.locator('.matches a[href="#sockets"]').click();
+  await expect(page.locator('article:target pre code.python').first()).toContainText('recvfrom');
 });
 
 test('COMP3511 opens from COMP and finds allocation and page replacement', async ({ page }) => {

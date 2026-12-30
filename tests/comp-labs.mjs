@@ -4,6 +4,106 @@ const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 const choice = (lab, name) => lab.getByRole('combobox', { name, exact: true });
 
 export const scenarios = {
+  async netTrain(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('First arrival 9 ms · Last arrival 12 ms');
+    await slider(lab, 'Packets').press('Home');
+    await expect(out).toContainText('Last arrival 9 ms');
+    await slider(lab, 'Propagation (ms)').press('Home');
+    await expect(out).toContainText('Last arrival 3 ms');
+  },
+
+  async netCache(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('6.00 Mb/s · Utilization 40.0% · Mean 210 ms');
+    await slider(lab, 'Hit rate (%)').press('End');
+    await expect(out).toContainText('Utilization 0.0% · Mean 10 ms');
+    await slider(lab, 'Hit rate (%)').press('Home');
+    await expect(out).toContainText('Utilization 80.0% · Mean 410 ms');
+  },
+
+  async netBuffer(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Stall 1.00 s · After 4.00 s');
+    await slider(lab, 'Buffered (s)').press('ArrowRight');
+    await expect(out).toContainText('Stall 0.00 s · After 4.00 s');
+    await slider(lab, 'Goodput (Mb/s)').press('End');
+    await expect(out).toContainText('Fetch 2.40 s · Stall 0.00 s · After 7.60 s');
+    await slider(lab, 'Encoding (Mb/s)').press('Home');
+    await expect(out).toContainText('After 9.60 s');
+  },
+
+  async netGap(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Resent 4 · Total sends 10');
+    await choice(lab, 'Protocol').selectOption('SR');
+    await expect(out).toContainText('Buffered 3 · Resent 1 · Total sends 7');
+    await slider(lab, 'Lost packet').press('End');
+    await choice(lab, 'Protocol').selectOption('GBN');
+    await expect(out).toContainText('Buffered 0 · Resent 1 · Total sends 7');
+  },
+
+  async netReno(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Round 7 · cwnd 5 MSS · Threshold 5 MSS');
+    await choice(lab, 'Signal').selectOption('Timeout');
+    await expect(out).toContainText('cwnd 1 MSS · Threshold 5 MSS');
+    await slider(lab, 'Round').press('End');
+    await expect(out).toContainText('cwnd 7 MSS');
+    await choice(lab, 'Signal').selectOption('No loss');
+    await expect(out).toContainText('cwnd 16 MSS · Threshold 8 MSS');
+  },
+
+  async netMtu(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Offsets 0, 185, 370 · Total 3660 bytes');
+    await choice(lab, 'Payload (bytes)').selectOption('1480');
+    await expect(out).toContainText('Pieces 1 · Offsets 0 · Total 1500 bytes');
+    await choice(lab, 'Payload (bytes)').selectOption('1481');
+    await expect(out).toContainText('Pieces 2 · Offsets 0, 185 · Total 1521 bytes');
+    await choice(lab, 'MTU').selectOption('1280');
+    await expect(out).toContainText('Offsets 0, 157');
+  },
+
+  async netPrefix(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('01000110 · /28 → C');
+    await slider(lab, 'Last byte').press('End');
+    await expect(out).toContainText('11111111 · /24 → A');
+    await choice(lab, 'Network').selectOption('192.0.2');
+    await expect(out).toContainText('/0 → D');
+  },
+
+  async netPaths(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('A → B → C → D · Cost 5 · Final');
+    await slider(lab, 'BC cost').press('End');
+    await expect(out).toContainText('A → B → D · Cost 7 · Final');
+    await slider(lab, 'Settled').press('Home');
+    await expect(out).toContainText('Settled A · D unknown · Tentative');
+  },
+
+  async netSlots(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Slotted 42.19% · Pure 17.80%');
+    await slider(lab, 'Attempt (%)').press('End');
+    await expect(out).toContainText('Slotted 0.00% · Pure 0.00%');
+    await slider(lab, 'Stations').press('Home');
+    await expect(out).toContainText('Slotted 100.00% · Pure 100.00%');
+  },
+
+  async netSwitch(lab) {
+    const out = lab.locator('output');
+    const frame = slider(lab, 'Frame');
+    await expect(out).toContainText('Learn A on 1 · Flood · Output 2, 3');
+    await frame.press('ArrowRight');
+    await expect(out).toContainText('Learn B on 2 · Forward · Output 1');
+    await frame.press('End');
+    await expect(out).toContainText('A → All · Learn A on 1 · Flood');
+    await frame.press('ArrowLeft');
+    await expect(out).toContainText('D → A · Learn D on 1 · Filter · Output none');
+  },
+
   async cpuQueue(lab) {
     const out = lab.locator('output');
     const quantum = slider(lab, 'RR quantum');

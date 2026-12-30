@@ -150,6 +150,18 @@ translation, replacement faults, disk movement, inode indexing and access rights
 npm --prefix tests run test:browser -- --project=edge --grep=COMP3511
 ```
 
+COMP5621 checks open Computer Networks from COMP, find longest prefix matching
+globally and follow course search results to adaptive playback and Python
+socket code. The JavaScript-disabled check compares both Python examples
+with their Markdown source. Ten scenarios in `comp-labs.mjs` exercise packet
+timing, web caching, playout, retransmission, Reno, IPv4 fragmentation,
+prefix matching, shortest paths, ALOHA and switch learning. The browser
+tests do not execute Python or send network traffic from the examples.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=COMP5621
+```
+
 MATH3312 checks open Numerical Analysis from MATH, search globally for
 Runge–Kutta using a hyphen and find the Runge interpolation plot and Arnoldi
 breakdown from the chapter search. Six scenarios in `math-labs.mjs` cover
