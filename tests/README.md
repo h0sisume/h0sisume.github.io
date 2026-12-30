@@ -1,7 +1,9 @@
 # Testing HOSISUME
 
-Run these commands from the repository root. The tests read the working tree, including
-uncommitted changes. They build in a temporary directory and leave the site untouched.
+Run these commands from the repository root. The build checks generate a temporary
+copy and compare it with the working tree. Browser tests serve the files already in
+the checkout, including uncommitted changes. Rebuild after editing `_src/` so the
+browser sees those changes.
 
 ## GitHub Actions
 
@@ -45,8 +47,9 @@ The generator leaves old files behind when pages move.
 
 ## Full suite
 
-Use Node.js 20 or newer, Pandoc, Microsoft Edge and Playwright's bundled Chromium for the
-full suite. The Playwright dependency is confined to this directory. Install the test
+Use Node.js 24 and Pandoc 3.1.11.1 to match CI, plus Microsoft Edge and the
+Chromium headless shell matching the locked Playwright version. The Playwright
+dependency is confined to this directory. Install the test
 package on a fresh checkout with
 
 ```sh
@@ -57,9 +60,13 @@ The local Edge project uses an installed Microsoft Edge and does not require a C
 download.
 
 ```sh
-cd tests
-npx playwright test --project=edge
+npm --prefix tests run test:browser -- --project=edge
 ```
+
+For both browsers, reuse the matching shell if available. If it lives in a
+custom cache, set `PLAYWRIGHT_BROWSERS_PATH` to that directory. On a fresh
+machine without a cached shell, `npm --prefix tests exec -- playwright install --only-shell chromium`
+installs the shell for the locked package. Skip this step for Edge alone.
 
 To run the build checks followed by both browser projects locally, use
 
@@ -92,7 +99,7 @@ chessboard. With JavaScript disabled, every rendered Python block must match
 its Markdown source exactly. A clipboard test also checks that indentation and
 literal backslash escapes survive copying. The suite does not run Python code.
 
-A search for `calculus` must return all three math courses. MATH1014 tests cover
+A search for `calculus` must include MATH1013, MATH1014 and MATH2023. MATH1014 tests cover
 Fourier coefficients, the Dirichlet integral and the quadrature, polar, Taylor
 and Fourier controls. MATH2023 tests follow the MATH directory link, find Green’s
 theorem in global search and locate Gabriel’s horn in the course text. The four

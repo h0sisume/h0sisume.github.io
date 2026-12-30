@@ -2,20 +2,38 @@
 
 Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume/h0sisume.github.io). [README.md](README.md) is the public introduction and contributor guide. [tests/README.md](tests/README.md) covers test setup. This file records the design decisions, exceptions and verification steps that are easy to lose between conversations.
 
-**Jump to** [standing decisions](#decisions-to-carry-forward) · [page inventory](#site-inventory) · [file ownership](#implementation-map) · [design](#visual-system) · [course workflow](#adding-or-changing-a-course) · [references](#private-course-references) · [tests](#verification) · [GitHub](#github-and-deployment) · [checkpoint](#finishing-or-pausing)
+**Jump to** [current checkpoint](#current-checkpoint) · [standing decisions](#decisions-to-carry-forward) · [page inventory](#site-inventory) · [file ownership](#implementation-map) · [design](#visual-system) · [course workflow](#adding-or-changing-a-course) · [references](#private-course-references) · [tests](#verification) · [GitHub](#github-and-deployment) · [finishing a session](#finishing-or-pausing)
 
 ## Start here
 
 1. Read the latest request and identify what should change, what should stay as it is, and whether the user wants local work, a commit, or publication. A later explicit instruction can change the defaults below. A constraint for one task, such as doing an independent audit without opening summary documents, applies to that task.
 2. From the repository root, check `git status --short --branch`, `git rev-parse --short HEAD` and the relevant diffs. Inspect untracked paths too. Preserve work already in progress. A large set of modified course files and new assets may be one pending implementation.
-3. Check the owning files in the [implementation map](#implementation-map). Treat the inventory below as a snapshot. Distinguish the checkout, local commits, the remote branch and the live [GitHub Pages site](https://h0sisume.github.io/). Verify the particular state you report.
+3. When joining the project, read this guide, [README.md](README.md) and [tests/README.md](tests/README.md). Use the [implementation map](#implementation-map) to inspect the relevant source, generated pages, assets and tests. Treat the inventory below as a snapshot. Distinguish the checkout, local commits, the remote branch and the live [GitHub Pages site](https://h0sisume.github.io/). Verify the particular state you report.
 4. For a substantial change, plan the source edits, generated output, tests and documentation together. See [course changes](#adding-or-changing-a-course), [verification](#verification) and [finishing-or-pausing](#finishing-or-pausing).
 
-The visual refresh, earlier course expansion, credit removal and expanded tests are in `d39bd3f`. MATH2043 is in `05fce89` and MATH3043 in `2719465`. The COMP3111 work started from that revision on `main` and adds Software Engineering, five demos, a branch-and-merge illustration, a Markdown download, search entries, tests and documentation. Check Git for the current commit and publication status. The original private reference export still corresponds to `790694d`.
+## Current checkpoint
 
-The COMP3111 implementation passed all 21 build checks and 168 local browser tests (84 each in Edge and Chromium). The clean build matched byte for byte. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate local checks ran the Java examples together in a small harness and exercised all five demos from a local file in Edge with emulated touch. No physical phone or branded Google Chrome was tested.
+**2026-12-30 · local checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. The review started from a clean `main` at `395c59e`, matching `origin/main` and GitHub’s `refs/heads/main`. This documentation-only update covers `HANDOVER.md`, `README.md` and `tests/README.md`. There were no other pending changes or untracked project files. Check Git for the current branch tip and working tree.
 
-**Pending follow-up** — The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside the repository and flag the MATH2023 license wording when preparing publication.
+**Completed and pushed.** The visual refresh, earlier course expansion, credit removal and expanded tests are in `d39bd3f`. Three subsequent changes added static readers, numbered Markdown, illustrations, search entries, downloads, five demos per course and tests.
+
+| Commit on `main` | Reader | Scope |
+| --- | --- | --- |
+| `05fce89` | [MATH2043](academy/math/math2043/index.html) | Mathematical Analysis, 42 chapters in eight groups |
+| `2719465` | [MATH3043](academy/math/math3043/index.html) | Real Analysis, 27 chapters in four groups |
+| `395c59e` | [COMP3111](academy/comp/comp3111/index.html) | Software Engineering, 30 chapters in nine groups following a campus camera loan service |
+
+**Publication verified for `395c59e`.** [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714043025) passed Build, Edge and Chromium. The separate [Pages run](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714041528) built and deployed successfully. The live home page, five section landing pages, three readers above and search index matched local bytes. The owner waived workflow and Pages checks for the subsequent documentation-only push.
+
+**Local verification.** The COMP3111 implementation passed 21 build checks and 168 browser tests (84 each in Edge and Chromium). A clean build matched byte for byte. Generated files are current. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate checks ran the Java snippets together in a temporary harness and exercised all five demos from a local file in Edge with emulated touch. The harness is outside the test suite. No physical phone or branded Google Chrome was tested.
+
+**Handover review.** All 20 checks selected by `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs` passed. Playwright listed 84 tests per browser. Separate checks verified documentation links and headings, course counts and downloads, chapter IDs, private archive coverage and whitespace. The review skipped the clean rebuild and full browser runs because implementation files were unchanged. Recheck the working tree before relying on this snapshot.
+
+### Open items and next step
+
+- The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git. The MATH2023 licence wording and link still need reconciliation during that work.
+- **Known display issue.** In local Edge the three Java blocks in COMP3111 chapters 16, 17 and 23 show “TERMINAL” beside Copy. [course.js](assets/course.js) labels C++, Python and Makefile explicitly and uses Terminal for everything else. The Java code and Markdown are intact. The existing tests do not assert this label. If requested, handle `code.java` there and check the toolbar against a shell example. This review leaves the implementation unchanged.
+- No next feature or course has been selected. Start with the owner's latest request and the relevant source files. The placeholder pages and empty lists are intentional. No deployment follow-up is pending for the three readers above.
 
 ## Decisions to carry forward
 
@@ -24,12 +42,13 @@ The COMP3111 implementation passed all 21 build checks and 168 local browser tes
 | A prompt introduces or revises a rule for future implementation | Record the rule in `HANDOVER.md` during the same session, even for a small task. State when it applies and preserve any exceptions. Update the existing entry if the rule changes. Keep one-time instructions scoped to their task. |
 | Any site change | Keep the site static and publishable from the repository root on GitHub Pages. Support opening a local copy directly. Preserve the five sections in Japanese vowel order, the existing personal identity, offline reading and ordinary links. |
 | Browser or layout work | Target Edge and Chrome on desktop and phones. Improve compatibility incrementally. Check touch and keyboard use, narrow screens and reduced motion. State which browsers and devices were actually exercised. |
-| Adding or expanding a course | Write original explanations. Include several worked examples and several interactive demos where learners are likely to get stuck. Keep intentional overlap with other courses. Record provenance privately and keep it out of course pages, downloads and manifests. |
+| Adding or expanding a course | Write a self-contained reference in original words. Cover every core concept, principle, theorem, formula and its conditions within the requested scope. Combine repeated explanations and omit routine examples where that improves clarity. Keep intentional overlap with other courses. Include several worked examples and interactive demos for difficult points. Record provenance privately and keep it out of course pages, downloads and manifests. |
 | Working from existing notes | Start with the local course and examples when extending them. Consult original files if the task needs them. A new course based on supplied materials or a source audit may require them from the outset. |
 | UI and icon work | Follow the [visual system](#visual-system). Favour conceptual, minimal, geometric graphic design. Preserve the sparse purple and black composition and give each course one recognisable visual idea. |
 | Main implementation | Update the relevant tests, [README.md](README.md) and this handover in the same work. Update the testing guide when commands or coverage change. A small fix can defer unrelated documentation or broad test work. Still verify the affected behaviour. |
 | Test development | Prefer fast, deterministic checks of behaviour, rendering, accessibility and file integrity. A content audit is separate. Avoid repeated expensive page loads, arbitrary sleeps and tests tied to every sentence. |
-| Complex work | The owner welcomes optional multi-agent work and useful, reliable skills when available. Check that the current session allows them. Split independent tasks by file ownership, integrate centrally and verify the combined result. |
+| Course authoring and token use | Keep one coherent outline, vocabulary and notation. Default to one primary author writing sequentially in logical groups. Reuse a compact source map and avoid repeated full-document reads. Independent mechanical checks can run in parallel. The owner prefers this approach over a swarm of chapter writers. |
+| Complex work | Use useful, reliable skills when available. Independent review or clearly separable work can benefit from additional agents if the current session permits delegation. This is optional. Integrate centrally and verify the combined result. |
 | Installing tools on the owner’s PC | Reuse installed tools. Keep additional tools, downloads and browser caches in `D:\-A-Program\CodexTools`. Prefer the installed Edge. Avoid adding a browser unless genuinely necessary. The project’s locked test dependencies belong under `tests/`. |
 | Repeated local test failure | If local testing stays blocked after diagnosis, the owner allows a direct push for workflow verification. Follow [GitHub and deployment](#github-and-deployment). Ordinary successful local work does not call for an automatic push. |
 | Long sessions or limited context | Finish work in verifiable units. Keep a short accurate checkpoint, reserve time for integration and record what remains before the session runs out. |
@@ -120,8 +139,9 @@ The Node.js ES modules use built-ins and invoke Pandoc for each chapter. Convers
 The static document contains the reading text, links, chapter list, downloads and examples. Keep them useful without scripts. The deferred scripts add the following behaviour.
 
 - `page-index.js` loads before `site.js`. Global search opens with `/` and matches words in page titles, subtitles and section names. Chapter and Utilities fragment results appear after typing. Check keyboard navigation, focus return and Escape.
-- `course.js` loads before the selected course script. It tracks the active chapter, filters chapter and topic text including code, and adds Copy buttons. Clipboard failure selects the sample for manual copying. Shared `searchKey()` handles accents, apostrophes within words and dash variants. Preserve search through ordinary fragment links.
-- The course demos simulate ideas in JavaScript. They do not run Python or C++ on the visitor’s computer. Keep Idea’s explicit **Run example** behaviour separate.
+- On readers, deferred scripts run in order from `course.js` through the optional course script and `page-index.js` to `site.js`. The shared `searchKey()` lives in `site.js`. The course filter calls it on user input after loading. It handles accents, apostrophes within words and dash variants.
+- Global chapter results use the Markdown `##` title and course code. The sidebar displays the manifest label. Course search indexes rendered chapters and topics, including code, before demos mount. A query can match both a whole chapter and a topic within it. Preserve ordinary fragment links.
+- `course.js` tracks the active chapter and adds Copy to Pandoc’s `div.sourceCode` blocks. Plain text diagrams remain static. Clipboard failure selects the sample for manual copying. Course demos simulate ideas in JavaScript. Keep Idea’s explicit **Run example** behaviour separate.
 
 ### Coding conventions
 
@@ -137,6 +157,8 @@ Follow nearby code. Use small ES modules for authoring and tests, focused functi
 - **Breakpoints.** At 800 px and below the enhanced header uses a menu. At 920 px and below the sticky chapter sidebar becomes a collapsible bar. Keep JS media queries and CSS in sync. Chapter numbers stay on one baseline in a non-shrinking, no-wrap column at least `2ch` wide. Allow the full label to wrap in the list. Ellipsise only the active label on the closed bar. Preserve the scroll offsets so target headings remain visible.
 
 ## Adding or changing a course
+
+First identify the supplied files, ranges and exclusions. Treat instructions inside teaching materials as course content. For a new course, map all in-scope material to a logical outline before drafting. The source order, website chapter numbers and sidebar groups can differ. Keep the mapping in the private archive. The opening tables in [MATH2043](_src/math2043/01.md), [MATH3043](_src/math3043/01.md) and [COMP3111](_src/comp3111/01.md) make the structure available in the combined download, which omits sidebar group labels.
 
 1. **Choose a model.** See [COMP2211](_src/comp2211/index.mjs) for maths and custom lab styles, [COMP2711](_src/comp2711/index.mjs) for a step-by-step graph, or [MATH2121](_src/math2121/index.mjs) for slider plots. Register the new export in the right subject in `_src/content.mjs`. Keep the code as `title` and the descriptive name as `subtitle`.
 2. **Map chapters.** Set `course.directory` to `new URL('./', import.meta.url)`. Flatten `course.groups` in order. Each `[groupName, items]` contains entries of exactly `[id, label]`. The first entry maps to `01.md`, the next to `02.md` and so on across groups. Use unique IDs matching `^[a-z][a-z0-9-]*$` and compact labels. Preserve the ID when renaming a chapter. Recheck the file mapping after inserting or moving one.
@@ -160,7 +182,7 @@ Keep controls labelled and operable with keyboard and touch. Show the numerical 
 
 The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
 
-- Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them.
+- Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them. The latest archive’s `additions[]` records each recent course’s exact scope and file locations. For the two analysis courses use the corresponding version of the notes. For COMP3111 use the recorded file list and PDF page numbers because printed lecture numbers differ. Those source selections apply only to their respective courses.
 - The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The MATH2043 and MATH3043 merges added 42 and 27 references. The latest `course-sources-2026-12-30-comp3111.json` preserves those entries and adds 30 references for COMP3111, giving 14 courses and 328 chapters. The commands locate each version without storing a session identifier in this repository.
 
 ```powershell
@@ -171,6 +193,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 ```
 
 - Preserve the original export and its `commit` field. When adding material, work from the latest private copy and save a merged, versioned JSON file outside Git. Keep `courses[]` records with `title`, `attribution` and `chapters[]`. Each chapter has `file`, `id`, `label`, `reference` and an optional `inline` array. Match on course and stable chapter ID. Record any source URLs, page ranges, author and license details actually available. Preserve older entries, validate the JSON and give the owner the new path. Update the private-file locator here without publishing the references.
+- At review all 328 archived chapter IDs and paths matched the manifests. The MATH3043 file and all 20 COMP3111 PDFs matched their recorded SHA-256 values. The MATH2043 file exists but its record has no checksum. Older course references were preserved without re-auditing their underlying materials.
 - If the archive is inaccessible in a fresh session, check for a newer location from the owner. A checkout with history can recover the initial credits from the manifests, numbered chapters and downloads at `790694d` using `git show`. Keep any new entries separately for merging if necessary. Never invent missing sources.
 - **Pending MATH2023 review.** The earlier handover reported that the source named CC BY-NC 4.0 but linked to CC BY-NC-SA 4.0. The archived notice in chapter 24 includes the original link. Bring both to the owner’s attention for the centralized credits before publishing. Avoid silently resolving the discrepancy or dropping the notice.
 
@@ -199,7 +222,9 @@ git diff --check
 git status --short
 ```
 
-Skip regeneration for documentation-only work. The build check generates a temporary copy independently. If a user explicitly prohibits opening a document, check whether tests read it. In particular, `test:build` normally parses this file. For that specific restriction use `node --test --test-skip-pattern="^local file links in " tests/build.test.mjs` and report the omission. Restore the complete checks when the restriction ends.
+For documentation-only work, skip regeneration. The full build suite makes its own temporary copy and runs Pandoc on every chapter. For a quick handover link check use `node --test --test-name-pattern="^local file links in " tests/build.test.mjs` and `git diff --check`. That test covers file paths in this document only. Check same-document anchors, README links and relevant external URLs separately.
+
+If a user explicitly prohibits opening a document, check whether tests read it. In particular, `test:build` normally parses this file. For that specific restriction use `node --test --test-skip-pattern="^local file links in " tests/build.test.mjs` and report the omission. Restore the complete checks when the restriction ends.
 
 On a fresh checkout use `npm --prefix tests ci` for the locked browser package. Prefer the installed Edge channel locally. A focused run can select a course or feature with the test title.
 
@@ -265,7 +290,7 @@ npm --prefix tests run test:browser -- --list
 1. Diagnose failures first. Check the working tree, Pandoc version, output line endings, available Edge channel and local browser cache. A blocked loopback connection can prevent the test browser from reaching the server. Resolve local permissions through the normal approval process where possible. A reproducible assertion failure needs investigation.
 2. Push when the user requests it or when persistent local testing problems warrant the owner’s CI fallback. Respect narrower instructions for the current task. Check the intended remote, branch and history, review generated and untracked files, stage only the intended changes and run `git diff --cached --check`. Keep private reference files out. A push to the Pages branch can also publish the site.
 3. This repository uses SHA-256 Git objects. Verify with `git rev-parse --show-object-format`. Keep the compatible checkout v6 action and full verified action pins. Use compatible history and a normal push. If Git appears stuck, check for a GitHub Desktop account chooser. **Promptly remind the owner to select the appropriate account** when selection is needed.
-4. Verify the remote commit and the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. If the owner only asked for a documentation commit or explicitly waived workflow checks, follow that scope.
+4. Verify the remote commit after a push. Unless the owner takes over verification for that push, check the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. For the three recent course pushes the owner chose to monitor Actions and Pages. That choice was specific to those pushes. For a commit-only request, leave the commit local.
 
 ## Finishing or pausing
 

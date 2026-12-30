@@ -14,7 +14,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 ## Reading the notes
 
-Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find a phrase or a line of code. The link icon beside a chapter gives you a bookmarkable address.
+Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find words in the text or code. Results can point to a whole chapter or a topic within it. The link icon beside a chapter gives you a bookmarkable address.
 
 The 14 courses contain **328 chapters and 61 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or building the Cantor staircase in MATH3043. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
@@ -45,26 +45,26 @@ The site targets desktop and mobile browsers, with Edge and Chrome as the main t
 
 ## Edit and rebuild
 
-Use Node.js 24 and [Pandoc 3.1.11.1](https://pandoc.org/installing.html) on your `PATH` to match the build used in CI. The generator uses Node’s built-in modules. Only the browser tests need npm packages.
+Use Node.js 24 and [Pandoc](https://pandoc.org/installing.html) **3.1.11.1** on your `PATH` to match CI. Check with `node --version` and `pandoc --version`. The build checks compare the generated files byte for byte, so a different Pandoc version can change the result. The generator uses Node’s built-in modules. Only the browser tests need npm packages.
 
 1. Edit the profile, navigation or page list in [`_src/content.mjs`](_src/content.mjs). Change the shared header and Home in [layout.mjs](_src/layout.mjs), section layouts in [sections.mjs](_src/sections.mjs) and interface icons in [icons.mjs](_src/icons.mjs).
-2. From the repository root, run `node _src/build.mjs`. Review the generated `index.html` files, course downloads and [search index](assets/page-index.js) with the source changes. Handwritten CSS, browser scripts and SVGs in [assets](assets/) are served directly.
-3. Open the changed pages and run `npm --prefix tests run test:build`. Include both the sources and the generated files in the same change.
+2. After editing `_src/`, run `node _src/build.mjs` from the repository root. Review the generated `index.html` files, course downloads and [search index](assets/page-index.js) with the source changes. Handwritten CSS, browser scripts and SVGs in [assets](assets/) are served directly. Changes confined to those assets or documentation need no rebuild.
+3. Open the changed pages and run `npm --prefix tests run test:build` for site changes. This check builds a temporary copy and leaves the checkout untouched. Include both the sources and the generated files in the same change.
 
 Child order controls navigation. Titles normally produce lowercase directory names. Set `slug` to preserve a URL across a rename or to give a non-Latin title a stable path. The builder leaves old output in place, so check for stale files after a move. Keep [`.nojekyll`](.nojekyll) so Pages serves the Markdown downloads directly.
 
 ### Courses
 
-Start with a manifest such as [COMP2211](_src/comp2211/index.mjs) and a [numbered chapter](_src/comp2211/04.md). For a new course, register its export under the relevant subject in [content.mjs](_src/content.mjs).
+Start with a manifest such as [COMP2211](_src/comp2211/index.mjs) and a [numbered chapter](_src/comp2211/04.md). For a new course, create `_src/<lowercase-code>/index.mjs` and register its export under the relevant subject in [content.mjs](_src/content.mjs). The [course renderer](_src/course.mjs) builds both the reader and the download from the numbered Markdown files.
 
-- Flatten the groups in order. Each `[id, label]` pair describes one file, starting at `01.md`. Keep the chapter ID stable when editing a label.
+- Flatten the groups in order. Each `[id, label]` pair describes one file, starting at `01.md`. The label appears in the sidebar. Global search uses the chapter’s Markdown title. Keep the chapter ID stable to preserve bookmarks.
 - Start each chapter with one `##` title and an introductory paragraph. Use `###` for searchable topics. Include worked examples for difficult steps. Courses can cover the same concept from different perspectives.
 - Use GitHub-style tables and language-tagged fences. Preserve Python indentation and literal Makefile recipe tabs. With `math: true`, Pandoc renders `$...$` and `$$...$$` as MathML. Use `\vert` inside table cells.
-- Map an exact topic heading to a unique key in `course.demos`. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a corresponding browser scenario. The text should still explain the result on its own.
+- Map an exact topic heading to a unique key in `course.demos`. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a [browser scenario](tests/demos.spec.mjs) under the same key. The text should still explain the result on its own.
 
 ### Projects, technology lists and collections
 
-Use trusted, author-written Markdown and HTML. In Idea, a page can supply `html` and optional `children`. Reading pages get previous and next links in sibling order. [blocks.mjs](_src/blocks.mjs) provides `embed()` for HTTPS providers that allow framing and `example()` for click-to-run snippets.
+Use trusted, author-written Markdown and HTML. In Idea, a page with `children` displays a directory below any supplied `html`. A reading page without `children` gets previous and next links to adjacent sibling pages where available. [blocks.mjs](_src/blocks.mjs) provides `embed()` for HTTPS providers that allow framing and `example()` for click-to-run snippets.
 
 ```js
 import { example } from './blocks.mjs';
