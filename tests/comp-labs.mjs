@@ -64,4 +64,64 @@ export const scenarios = {
     await lab.getByRole('slider', { name: 'Read' }).fill('7');
     await expect(result).toContainText('Miss, evict block 0 · Hits 3/7');
   },
+  async loanLinks(lab) {
+    const result = lab.locator('output');
+    const link = name => lab.getByRole('button', { name, exact: true });
+    await expect(result).toContainText('Valid snapshot');
+    await link('Ada borrows C').press('Space');
+    await expect(link('Ada borrows C')).toHaveAttribute('aria-pressed', 'true');
+    await expect(result).toContainText('Ada exceeds the limit · Camera C has two borrowers');
+    await link('Bo borrows C').click();
+    await expect(result).toHaveText('Ada: 3/2 · Bo: 0/2 · Ada exceeds the limit');
+    await link('Ada borrows A').click();
+    await expect(result).toContainText('Valid snapshot');
+  },
+  async loanState(lab) {
+    const send = name => lab.getByRole('button', { name, exact: true }).click();
+    const result = lab.locator('output');
+    await send('Hold');
+    await send('Borrow as Bo');
+    await expect(result).toContainText('Held for Ada · Refused, only Ada may collect');
+    await send('Expire');
+    await send('Borrow as Bo');
+    await expect(result).toContainText('On loan to Bo');
+    await send('Expire');
+    await expect(result).toContainText('On loan to Bo · No transition');
+    await send('Return');
+    await send('Hold');
+    await send('Borrow as Ada');
+    await expect(result).toContainText('On loan to Ada');
+  },
+  async pathSuite(lab) {
+    const toggle = name => lab.getByRole('button', { name, exact: true }).click();
+    const result = lab.locator('output');
+    await expect(result).toContainText('Branch outcomes: 4/4 · Paths: 2/4 · Fault still hidden');
+    await toggle('Delivery only');
+    await expect(result).toContainText('Paths: 3/4 · Delivery only fails: expected 5, got 8');
+    await toggle('Tripod only');
+    await expect(result).toContainText('Paths: 4/4');
+    for (const name of ['Neither', 'Tripod only', 'Delivery only', 'Both']) await toggle(name);
+    await expect(result).toContainText('Branch outcomes: 0/4 · Paths: 0/4 · No cases selected');
+  },
+  async functionPoints(lab) {
+    const reports = lab.getByRole('combobox', { name: 'Reports' });
+    const influence = lab.getByRole('slider', { name: 'Influence total' });
+    const result = lab.locator('output');
+    await expect(result).toContainText('FP = 53.00 · 10.60 person-months');
+    await reports.selectOption({ label: 'Complex' });
+    await influence.press('End');
+    await expect(result).toContainText('U = 57 · T = 70 · Factor = 1.35 · FP = 76.95');
+    await reports.selectOption({ label: 'Simple' });
+    await influence.press('Home');
+    await expect(result).toContainText('U = 51 · T = 0 · Factor = 0.65 · FP = 33.15');
+  },
+  async criticalPath(lab) {
+    const kiosk = lab.getByRole('slider', { name: 'B Kiosk' });
+    const result = lab.locator('output');
+    await expect(result).toContainText('Slack B = 2, C = 0 · Finish: day 12 · Critical: A–C–D–E');
+    await kiosk.fill('6');
+    await expect(result).toContainText('Slack B = 0, C = 0 · Finish: day 12 · Critical: A–B–D–E and A–C–D–E');
+    await kiosk.press('ArrowRight');
+    await expect(result).toContainText('Slack B = 0, C = 1 · Finish: day 13 · Critical: A–B–D–E');
+  },
 };

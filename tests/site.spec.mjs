@@ -332,6 +332,27 @@ test('MATH3043 links to Real Analysis and searches for densities and sections', 
   await expect(page.locator('article:target')).toHaveId('lipschitz');
 });
 
+test('COMP3111 opens from COMP and finds software engineering examples and metrics', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  await page.locator('.directory').getByRole('link', { name: /COMP3111 Software Engineering/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp3111\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP3111');
+  await page.keyboard.press('/');
+  const query = page.locator('#search input');
+  await query.fill('software engineering');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('COMP3111');
+  await query.fill('comp3111 cyclomatic complexity');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('paths');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('four paths through two decisions');
+  await page.locator('.matches a[href^="#paths-"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Can full branch coverage hide a bug?');
+  await notes.fill('software maturity index');
+  await page.locator('.matches a[href="#metrics"]').click();
+  await expect(page.locator('article:target')).toHaveId('metrics');
+});
+
 test('COMP2611 opens from COMP and searches the computer organization notes', async ({ page }) => {
   await page.goto('/academy/comp/');
   const directory = page.locator('.directory');

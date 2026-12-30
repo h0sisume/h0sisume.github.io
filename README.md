@@ -16,7 +16,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find a phrase or a line of code. The link icon beside a chapter gives you a bookmarkable address.
 
-The 13 courses contain **298 chapters and 56 interactive demos**. Try changing the order of a graph traversal in COMP2711, moving the endpoint of an interval in MATH2043 or building the Cantor staircase in MATH3043. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+The 14 courses contain **328 chapters and 61 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or building the Cantor staircase in MATH3043. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -28,6 +28,7 @@ The course codes below open the Markdown files in this repository. The interacti
 | [COMP2211](academy/comp/comp2211/COMP2211.md) | Introduction to Artificial Intelligence | 14 | Change the number of nearest neighbours |
 | [COMP2611](academy/comp/comp2611/COMP2611.md) | Computer Organization | 22 | Inspect a pipeline stall |
 | [COMP2711](academy/comp/comp2711/COMP2711.md) | Discrete Mathematical Tools for Computer Science | 19 | Find a shortest route with a queue |
+| [COMP3111](academy/comp/comp3111/COMP3111.md) | Software Engineering | 30 | Change a task duration and find the new critical path |
 | [MATH1013](academy/math/math1013/MATH1013.md) | Calculus IB | 22 | Move a secant towards a tangent |
 | [MATH1014](academy/math/math1014/MATH1014.md) | Calculus II | 32 | Build a square wave from harmonics |
 | [MATH2023](academy/math/math2023/MATH2023.md) | Multivariable Calculus | 24 | Reverse the order of integration |

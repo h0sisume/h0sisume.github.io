@@ -52,6 +52,12 @@ const pageIndex = [
     "path": "academy/comp/comp2711/index.html"
   },
   {
+    "title": "COMP3111",
+    "subtitle": "Software Engineering",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp3111/index.html"
+  },
+  {
     "title": "MATH",
     "section": "Academy",
     "path": "academy/math/index.html"
@@ -874,6 +880,186 @@ const pageIndex = [
     "title": "Graphs, paths and traversals",
     "section": "COMP2711",
     "path": "academy/comp/comp2711/index.html#graphs",
+    "chapter": true
+  },
+  {
+    "title": "Software engineering and the cost of complexity",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#engineering",
+    "chapter": true
+  },
+  {
+    "title": "Software life cycles and process models",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#process",
+    "chapter": true
+  },
+  {
+    "title": "Agile development, Scrum and the Unified Process",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#agile",
+    "chapter": true
+  },
+  {
+    "title": "UML views, classes and objects",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#uml",
+    "chapter": true
+  },
+  {
+    "title": "Associations, multiplicity and ownership",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#links",
+    "chapter": true
+  },
+  {
+    "title": "Generalization, inheritance and constraints",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#generalization",
+    "chapter": true
+  },
+  {
+    "title": "Requirements capture and domain modelling",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#capture",
+    "chapter": true
+  },
+  {
+    "title": "Actors, use cases and scenarios",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#actors",
+    "chapter": true
+  },
+  {
+    "title": "Writing basic, alternative and exceptional flows",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#flows",
+    "chapter": true
+  },
+  {
+    "title": "Nonfunctional requirements and SRS validation",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#validation",
+    "chapter": true
+  },
+  {
+    "title": "Architectural styles and design trade-offs",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#architecture",
+    "chapter": true
+  },
+  {
+    "title": "From use cases to boundary, control and entity classes",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#collaborations",
+    "chapter": true
+  },
+  {
+    "title": "Cohesion, coupling and SOLID principles",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#principles",
+    "chapter": true
+  },
+  {
+    "title": "State machines, events and guards",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#states",
+    "chapter": true
+  },
+  {
+    "title": "Composite states, concurrency and synchronization",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#regions",
+    "chapter": true
+  },
+  {
+    "title": "Strategy, Observer and Mediator",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#behaviour",
+    "chapter": true
+  },
+  {
+    "title": "Proxy, Bridge, Singleton and factories",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#structure",
+    "chapter": true
+  },
+  {
+    "title": "Selecting patterns and recognizing antipatterns",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#antipatterns",
+    "chapter": true
+  },
+  {
+    "title": "Implementation, defensive programming and assertions",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#contracts",
+    "chapter": true
+  },
+  {
+    "title": "Code review, refactoring and debugging",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#refactoring",
+    "chapter": true
+  },
+  {
+    "title": "Software configuration, change and release management",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#configuration",
+    "chapter": true
+  },
+  {
+    "title": "Planning tests and finding revealing subdomains",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#test-design",
+    "chapter": true
+  },
+  {
+    "title": "White-box testing and cyclomatic complexity",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#paths",
+    "chapter": true
+  },
+  {
+    "title": "Black-box testing, boundaries and regression",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#partitions",
+    "chapter": true
+  },
+  {
+    "title": "Unit, integration, system and acceptance testing",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#integration",
+    "chapter": true
+  },
+  {
+    "title": "Software quality assurance, standards and maturity models",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#quality",
+    "chapter": true
+  },
+  {
+    "title": "Software metrics, fan-in and Halstead measures",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#metrics",
+    "chapter": true
+  },
+  {
+    "title": "Project plans, risk, budgets and control",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#planning",
+    "chapter": true
+  },
+  {
+    "title": "Estimation, productivity and function points",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#estimates",
+    "chapter": true
+  },
+  {
+    "title": "PERT, slack and the critical path",
+    "section": "COMP3111",
+    "path": "academy/comp/comp3111/index.html#schedule",
     "chapter": true
   },
   {

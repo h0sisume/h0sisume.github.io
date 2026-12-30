@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Two development branches diverge and merge into a single release</title>
+  <path d="M43 118H347" stroke="#8254cd" stroke-width="10"/>
+  <path d="M43 118 120 41H237L314 118" stroke="#c7a2ff" stroke-width="10"/>
+  <path d="M98 118 175 195H237L314 118" stroke="#a66aff" stroke-width="10"/>
+  <g fill="#190e2c" stroke-width="9">
+    <circle cx="43" cy="118" r="18" stroke="#e9d8ff"/>
+    <circle cx="120" cy="41" r="17" stroke="#c7a2ff"/>
+    <circle cx="237" cy="41" r="17" stroke="#c7a2ff"/>
+    <circle cx="175" cy="195" r="17" stroke="#a66aff"/>
+    <circle cx="237" cy="195" r="17" stroke="#a66aff"/>
+    <circle cx="178" cy="118" r="17" stroke="#8254cd"/>
+  </g>
+  <path d="m314 81 37 37-37 37-37-37Z" fill="#f3ebff" stroke="#190e2c" stroke-width="5"/>
+  <path d="m300 118 10 10 18-21" stroke="#6028a9" stroke-width="7"/>
+</svg>

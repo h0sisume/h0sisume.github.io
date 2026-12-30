@@ -122,6 +122,17 @@ download and every MathML annotation with JavaScript disabled for reading.
 npm --prefix tests run test:browser -- --project=edge --grep=MATH3043
 ```
 
+COMP3111 checks follow the Software Engineering link from COMP, find
+cyclomatic complexity globally and reach the path example and maturity
+index through reader search. Five scenarios in `comp-labs.mjs` check both
+ends of an association, borrowing before and after a hold expires, a fault
+missed by full branch coverage, function-point adjustments and a schedule
+with two critical paths.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=COMP3111
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests
