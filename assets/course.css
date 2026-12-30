@@ -10,7 +10,7 @@
 .course-intro { position: relative; padding: 14px 0 34px; }
 .course-intro h1 { margin: 12px 0 3px; font-weight: 640; font-size: clamp(3.1rem, 5.1vw, 4.65rem); }
 .course-intro > p { max-width: 60%; text-wrap: balance; font: 1.28rem/1.6 var(--mono); color: #ded2f2; }
-.course-info, .course-info > *, .chapter-line, .chapter footer, .chapter footer span, .note-filter, .contents summary {
+.course-info, .course-info > *, .chapter-line, .chapter footer, .note-filter, .contents summary {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -93,6 +93,7 @@
   gap: 13px;
 }
 .contents a span { font: .78rem var(--mono); color: #a599bd; }
+.chapter-list a > span { flex: none; min-width: 2ch; white-space: nowrap; }
 .contents a:hover { color: white; background: #211a32; }
 .contents a:focus-visible { outline-offset: -3px; }
 .contents [aria-current] { background: #2c1e44; color: #e2c9ff; border-color: var(--violet); }
@@ -136,17 +137,14 @@
   font-size: .86em;
 }
 .chapter footer {
-  justify-content: space-between;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   padding-top: 20px;
   border-top: 1px solid var(--line);
   margin-top: 34px;
   color: var(--quiet);
   font-size: .9rem;
 }
-.chapter footer span { flex: 1 1 240px; }
 .chapter footer a { text-decoration: none; }
-.credit { background: #100c1ee8; padding: 20px 24px; color: var(--muted); margin-top: 24px; }
 .table-wrap {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -223,7 +221,6 @@ div.sourceCode { background: #090711; border: 1px solid var(--line); margin: 20p
   .chapter :is(th,td) { padding: 10px; min-width: 6em; }
   .chapter pre { padding: 14px; }
   .chapter pre code { font-size: .82rem; }
-  .credit { padding: 14px; font-size: .9rem; }
 }
 
 /* The diagrams retain the same ordering and labels at phone widths. */

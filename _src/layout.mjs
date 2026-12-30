@@ -84,7 +84,8 @@ export function render(page) {
   <link rel="stylesheet" href="${root}assets/site.css">
   <link rel="stylesheet" href="${root}assets/${isHome ? 'home' : 'sections'}.css">
   ${page.course ? `<link rel="stylesheet" href="${root}assets/course.css">${page.course.math ? `
-  <link rel="stylesheet" href="${root}assets/math.css">` : ''}
+  <link rel="stylesheet" href="${root}assets/math.css">` : ''}${page.course.style ? `
+  <link rel="stylesheet" href="${root}assets/${esc(page.course.style)}">` : ''}
   <script defer src="${root}assets/course.js"></script>${page.course.script ? `
   <script defer src="${root}assets/${esc(page.course.script)}"></script>` : ''}
   ` : ''}<script defer src="${root}assets/page-index.js"></script>

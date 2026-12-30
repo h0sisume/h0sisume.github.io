@@ -4,6 +4,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { home } from '../_src/content.mjs';
+import { embed, example } from '../_src/blocks.mjs';
 import { courses, destinations, files, filesIn, pages, root } from './site.mjs';
 
 test('all site scripts parse', () => {
@@ -36,11 +38,41 @@ test('stylesheets reference local fonts and images that exist', () => {
     const css = readFileSync(join(root, path), 'utf8');
     for (const [, ref] of css.matchAll(/url\(\s*["']?([^"')\s]+)/g)) {
       const url = new URL(ref, 'https://site.invalid/' + path);
-      if (url.origin === 'https://site.invalid') {
-        assert.ok(files.includes(decodeURIComponent(url.pathname.slice(1))), path + ' → ' + ref);
-      }
+      assert.equal(url.origin, 'https://site.invalid', 'Remote stylesheet resource ' + ref);
+      assert.ok(files.includes(decodeURIComponent(url.pathname.slice(1))), path + ' → ' + ref);
     }
   }
+});
+
+test('course manifests have portable IDs, local artwork and no source metadata', () => {
+  const academy = home.children.find(section => section.title === 'Academy');
+  const entries = academy.children.flatMap(subject => subject.children).filter(page => page.course);
+  assert.ok(entries.length > 0);
+  for (const { course, title } of entries) {
+    assert.ok(!Object.hasOwn(course, 'attribution'), title);
+    for (const [, items] of course.groups) {
+      for (const entry of items) {
+        assert.equal(entry.length, 2, title + ' requires just a chapter ID and navigation label');
+        assert.match(entry[0], /^[a-z][a-z0-9-]*$/);
+        assert.ok(entry[1].trim());
+      }
+    }
+    assert.ok(files.includes('assets/' + course.illustration), title);
+    if (course.style) assert.ok(files.includes('assets/' + course.style), title);
+    if (Object.keys(course.demos ?? {}).length) assert.ok(files.includes('assets/' + course.script), title);
+    const ids = course.groups.flatMap(([, items]) => items.map(([id]) => id));
+    assert.equal(new Set(ids).size, ids.length, title);
+  }
+});
+
+test('Idea embeds and runnable snippets keep markup inside the intended frame', () => {
+  assert.throws(() => embed('Demo', 'http://example.org/'), /HTTPS/);
+  const remote = embed('A & B', 'https://example.org/?a=1&b=2');
+  assert.match(remote, /title="A &amp; B"/);
+  assert.match(remote, /a=1&amp;b=2/);
+  const snippet = example('Counter', '<script>document.body.append(42)</script>');
+  assert.doesNotMatch(snippet, /<script>/);
+  assert.match(snippet, /sandbox="allow-scripts" hidden/);
 });
 
 test('local file links in HANDOVER.md resolve', t => {
@@ -69,12 +101,17 @@ test('the search index covers every page, index-only topic and course chapter on
   t.diagnostic(`${pages.length} pages, ${destinations.length - pages.length} topics and ${chapters.length} chapters`);
 });
 
-for (const { title, source, chapters, demos } of courses) {
+for (const { title, path, source, chapters, demos } of courses) {
   test(title + ' has one numbered file per chapter and unambiguous demo targets', () => {
     const numbered = readdirSync(source).filter(name => /^\d+\.md$/.test(name));
     assert.deepEqual(numbered.sort(), chapters.map(c => c.number + '.md').sort());
     assert.equal(new Set(Object.values(demos)).size, Object.keys(demos).length, 'Repeated demo key');
     const topics = chapters.flatMap(c => c.markdown.match(/^### .+$/gm) ?? []);
+    const oldCredit = /course material\s*[-–—]|study notes (?:for|based on) (?:HKUST|COMP\d|MATH\d)|the source for this course|\blecture (?:notes?|\d+)|class="credit"/i;
+    for (const chapter of chapters) assert.doesNotMatch(chapter.markdown, oldCredit, title + ' ' + chapter.number);
+    for (const file of [path, path.replace('index.html', title + '.md')]) {
+      assert.doesNotMatch(readFileSync(join(root, file), 'utf8'), oldCredit, file);
+    }
     for (const heading of Object.keys(demos)) {
       assert.equal(topics.filter(line => line === '### ' + heading).length, 1, heading);
     }

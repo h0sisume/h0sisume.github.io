@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 460" fill="none">
+  <defs>
+    <pattern id="stripes" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 7H10" stroke="#a576ff" stroke-width="6"/>
+    </pattern>
+    <linearGradient id="orbit">
+      <stop stop-color="#b18eff" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#cfa8ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M21 387 553 182" stroke="url(#orbit)" stroke-opacity=".63"/>
+  <g transform="translate(362 255) rotate(-21)">
+    <path d="M-77 0a77 77 0 0 1 154 0" fill="#9459f0"/>
+    <path d="M-77 0a77 77 0 0 0 154 0" fill="url(#stripes)"/>
+  </g>
+  <circle cx="199" cy="318.4" r="5" fill="#e6d4ff"/>
+  <path d="M253 161Q254 177 267 178Q254 179 253 195Q252 179 239 178Q252 177 253 161" fill="#e0ccff"/>
+  <circle cx="455" cy="367" r="3" fill="#9871ce"/>
+  <circle cx="107" cy="207" r="2.5" fill="#d4bcff"/>
+</svg>

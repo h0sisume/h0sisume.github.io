@@ -1,26 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" role="img" aria-labelledby="title desc">
-  <title id="title">Linear algebra diagram</title>
-  <desc id="desc">A matrix grid transforms blue vectors into violet vectors on a coordinate plane.</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1d1537"/><stop offset="1" stop-color="#33205a"/></linearGradient>
-    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#73c6ff" stroke-width="1.4"/></marker>
-    <marker id="arrow-pink" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#d9a7ff" stroke-width="1.4"/></marker>
-  </defs>
-  <rect width="390" height="236" rx="22" fill="url(#bg)"/>
-  <g opacity=".18" stroke="#c8b4ff" stroke-width="1">
-    <path d="M40 28H350M40 58H350M40 88H350M40 118H350M40 148H350M40 178H350M40 208H350"/>
-    <path d="M40 18V218M70 18V218M100 18V218M130 18V218M160 18V218M190 18V218M220 18V218M250 18V218M280 18V218M310 18V218M340 18V218"/>
-  </g>
-  <g transform="translate(46 30)">
-    <rect width="92" height="62" rx="8" fill="#100d27" stroke="#8664c7" stroke-width="1.5"/>
-    <path d="M30 0V62M61 0V62M0 31H92" stroke="#8664c7" opacity=".75"/>
-    <g fill="#e5d5ff" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle"><text x="15" y="22">a</text><text x="46" y="22">b</text><text x="76" y="22">c</text><text x="15" y="53">d</text><text x="46" y="53">e</text><text x="76" y="53">f</text></g>
-  </g>
-  <path d="M150 60 C174 60 181 73 197 84" fill="none" stroke="#73c6ff" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
-  <text x="174" y="52" fill="#c8b4ff" font-family="ui-monospace,monospace" font-size="12">A·x</text>
-  <g stroke="#73c6ff" stroke-width="2.5" marker-end="url(#arrow-blue)" fill="none"><path d="M196 181L260 125"/><path d="M196 181L231 77"/></g>
-  <g stroke="#d9a7ff" stroke-width="2.5" marker-end="url(#arrow-pink)" fill="none"><path d="M196 181L296 96"/><path d="M196 181L267 190"/></g>
-  <circle cx="196" cy="181" r="3.5" fill="#fff"/>
-  <text x="284" y="83" fill="#d9a7ff" font-family="ui-monospace,monospace" font-size="12">span</text>
-  <text x="54" y="198" fill="#9c8ac7" font-family="ui-monospace,monospace" font-size="11">kernel · image · basis</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>A unit square transformed into a parallelogram</title>
+  <path d="M93 193V46h147v147z" stroke="#8358bf" stroke-width="5" stroke-dasharray="11 9"/>
+  <path d="M93 193 161 75 311 45 243 163z" fill="#5b30a8"/>
+  <path d="M161 75 311 45 243 163M127 134 277 104M168 178 236 60" stroke="#a677f4" stroke-width="5"/>
+  <path d="M93 193 149 96M93 193 220 167.6" stroke="#f4ecff" stroke-width="9"/>
+  <path d="M161 75 157 111 132 97zM243 163 214 184 208 155z" fill="#f4ecff"/>
+  <circle cx="93" cy="193" r="11" fill="#f4ecff"/>
 </svg>

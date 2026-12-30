@@ -1,0 +1,50 @@
+/* COMP2211 and COMP2611 use short labels and a shared row of controls. */
+.lab .controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.lab .controls :is(select, input) { flex: 1; width: auto; margin: 0; min-width: 0; }
+.lab input[type="range"] { accent-color: var(--lavender); padding: 0; cursor: pointer; }
+.lab output { min-height: 3.3em; }
+.lab :is(select, input, button) { min-height: 44px; }
+
+.lab .cells svg {
+  flex: none;
+  width: min(100%, 370px);
+  margin: auto;
+  display: block;
+  background: #100c1e;
+  fill: var(--ink);
+  border: 1px solid var(--paper-line);
+  font: 15px var(--mono);
+  text-anchor: middle;
+}
+.ai-grid path { stroke: #493960; fill: none; }
+.neighbours .ai-grid text { fill: var(--muted); font-size: 14px; }
+.pruning .ai-grid path { stroke: #9474c1; stroke-width: 2; }
+.pruning text { paint-order: stroke; stroke: #100c1e; stroke-width: 9; stroke-linejoin: round; }
+.pruning text:first-of-type { fill: #80e2d3; }
+
+.sobel .cells { max-width: 396px; margin-inline: auto; gap: 16px; }
+.ai-matrix, .carry .cells > div { display: grid; gap: 3px; }
+.ai-matrix { margin-top: 6px; grid-template-columns: repeat(3, 1fr); }
+.ai-matrix span { aspect-ratio: 1; display: grid; place-items: center; background: #30204a; }
+
+.carry .cells { display: grid; max-width: 430px; margin-inline: auto; }
+.carry .cells > div { grid-template-columns: 1.3fr repeat(5, 1fr); align-items: center; }
+.carry .cells span { padding: 6px 0; }
+.carry .cells span:nth-child(n+3) { background: #30204a; }
+.carry .cells > div:last-child { border-top: 1px solid #837096; padding-top: 8px; }
+.carry .cells > div:last-child span:nth-child(2) { color: #ffd18a; border: 1px dashed; }
+.carry .cells > div:last-child span:nth-child(n+3) { color: #170d25; background: var(--lavender); }
+@media (max-width: 580px) {
+  .lab output { min-height: 4.95em; }
+  .lab .cells svg { font-size: 17px; }
+  .sobel .cells { gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .sobel .cells > div { flex: 1 1 118px; max-width: 185px; }
+  .lab .controls label { flex-basis: 100%; flex-wrap: wrap; }
+  .lab .controls :is(select, input) { flex-basis: 100px; }
+}

@@ -1,194 +1,264 @@
-# HOSISUME project handover
+# HOSISUME · Handover for the next development session
 
-## 1. Project overview
+Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume/h0sisume.github.io). [README.md](README.md) is the public introduction and contributor guide. [tests/README.md](tests/README.md) covers test setup. This file records the design decisions, exceptions and verification steps that are easy to lose between conversations.
 
-[HOSISUME](https://github.com/h0sisume/h0sisume.github.io) is h0sisume’s personal static site. The goal is a small homepage with a growing, searchable reference library. Academy contains one introductory Python course, two C++ courses, two computer-architecture courses, one artificial-intelligence course, three calculus courses, one linear-algebra course and one probability course. Other branches intentionally include empty states.
+**Jump to** [standing decisions](#decisions-to-carry-forward) · [page inventory](#site-inventory) · [file ownership](#implementation-map) · [design](#visual-system) · [course workflow](#adding-or-changing-a-course) · [references](#private-course-references) · [tests](#verification) · [GitHub](#github-and-deployment) · [checkpoint](#finishing-or-pausing)
 
-**Current site structure.** The site has 31 pages and eleven Markdown downloads. The global search index contains those 31 pages, 229 course chapters and 16 Utilities entries. Paths in this document are relative to the repository root. See [README.md](README.md) for authoring instructions and [tests/README.md](tests/README.md) for the test environment.
+## Start here
 
-The public site is hosted on [GitHub Pages](https://h0sisume.github.io/). The [Site tests workflow](.github/workflows/site-tests.yml) checks pushes and pull requests. Pages deployment is separate.
+1. Read the latest request and identify what should change, what should stay as it is, and whether the user wants local work, a commit, or publication. A later explicit instruction can change the defaults below. A constraint for one task, such as doing an independent audit without opening summary documents, applies to that task.
+2. From the repository root, check `git status --short --branch`, `git rev-parse --short HEAD` and the relevant diffs. Inspect untracked paths too. Preserve work already in progress. A large set of modified course files and new assets may be one pending implementation.
+3. Check the owning files in the [implementation map](#implementation-map). Treat the inventory below as a snapshot. Distinguish the checkout, local commits, the remote branch and the live [GitHub Pages site](https://h0sisume.github.io/). Verify the particular state you report.
+4. For a substantial change, plan the source edits, generated output, tests and documentation together. See [course changes](#adding-or-changing-a-course), [verification](#verification) and [finishing-or-pausing](#finishing-or-pausing).
 
-**Handoff.** The last recorded verified baseline is `d2a935a`. GitHub Site tests run `52343522552` and Pages deployment run `52343519779` both passed for that commit, including 134 Edge and Chromium browser tests. Commit `27e2e9c` introduced the Utilities indexes, and `2d6e105` introduced the Edge and Chromium workflow. Keep the current 16 Utilities entries in order, with no separate technology pages. The latest push did not require account selection. Check the current branch and working tree before editing.
+At the time of this rewrite, the visual refresh, new course material, credit removal and expanded tests were local changes on `main` based on `790694d`. That commit identifies the original reference export. Verify the current checkout before relying on this snapshot.
 
-## 2. Architecture and local workflow
+**Pending follow-up** — The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside the repository and flag the MATH2023 license wording when preparing publication.
 
-Run from the repository root with Node.js 18+ and Pandoc 3 on `PATH`. The site build needs no npm packages, application server or database. For the full browser suite, use Node.js 24, Pandoc 3.1.11.1, Microsoft Edge and Playwright’s bundled Chromium. A local Edge-only run uses the installed Edge channel and does not require a Chromium download. Install the test dependencies under `tests/` as described in the testing guide.
+## Decisions to carry forward
+
+| When | How to proceed |
+| --- | --- |
+| A prompt introduces or revises a rule for future implementation | Record the rule in `HANDOVER.md` during the same session, even for a small task. State when it applies and preserve any exceptions. Update the existing entry if the rule changes. Keep one-time instructions scoped to their task. |
+| Any site change | Keep the site static and publishable from the repository root on GitHub Pages. Support opening a local copy directly. Preserve the five sections in Japanese vowel order, the existing personal identity, offline reading and ordinary links. |
+| Browser or layout work | Target Edge and Chrome on desktop and phones. Improve compatibility incrementally. Check touch and keyboard use, narrow screens and reduced motion. State which browsers and devices were actually exercised. |
+| Adding or expanding a course | Write original explanations. Include several worked examples and several interactive demos where learners are likely to get stuck. Keep intentional overlap with other courses. Record provenance privately and keep it out of course pages, downloads and manifests. |
+| Working from existing notes | Start with the local course and examples when extending them. Consult original files if the task needs them. A new course based on supplied materials or a source audit may require them from the outset. |
+| UI and icon work | Follow the [visual system](#visual-system). Favour conceptual, minimal, geometric graphic design. Preserve the sparse purple and black composition and give each course one recognisable visual idea. |
+| Main implementation | Update the relevant tests, [README.md](README.md) and this handover in the same work. Update the testing guide when commands or coverage change. A small fix can defer unrelated documentation or broad test work. Still verify the affected behaviour. |
+| Test development | Prefer fast, deterministic checks of behaviour, rendering, accessibility and file integrity. A content audit is separate. Avoid repeated expensive page loads, arbitrary sleeps and tests tied to every sentence. |
+| Complex work | The owner welcomes optional multi-agent work and useful, reliable skills when available. Check that the current session allows them. Split independent tasks by file ownership, integrate centrally and verify the combined result. |
+| Installing tools on the owner’s PC | Reuse installed tools. Keep additional tools, downloads and browser caches in `D:\-A-Program\CodexTools`. Prefer the installed Edge. Avoid adding a browser unless genuinely necessary. The project’s locked test dependencies belong under `tests/`. |
+| Repeated local test failure | If local testing stays blocked after diagnosis, the owner allows a direct push for workflow verification. Follow [GitHub and deployment](#github-and-deployment). Ordinary successful local work does not call for an automatic push. |
+| Long sessions or limited context | Finish work in verifiable units. Keep a short accurate checkpoint, reserve time for integration and record what remains before the session runs out. |
+
+## Site inventory
+
+The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organise university learning, little projects, technology stacks, related links and personal collections. Keep that order in navigation and in [the content tree](_src/content.mjs). Empty states are intentional. Use fixtures for testing instead of inventing personal content.
+
+| Area | HTML pages | Current content and routes |
+| --- | ---: | --- |
+| [Home](index.html) | 1 | Giraffe portrait, orbit, HOSISUME heading and “Welcome to my little universe!” with the shared navigation, search and GitHub profile. |
+| [Academy](academy/index.html) | 15 | The landing page, three subject directories and 11 substantive course readers. [COMP](academy/comp/index.html) has six courses, [MATH](academy/math/index.html) has five and [Others](academy/others/index.html) is empty. |
+| [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
+| [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
+| [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
+| [Otaku](otaku/index.html) | 6 | Directory and five empty lists under `anime/`, `manga/`, `game/`, `music/` and `others/`. Search, minimum rating, sorting and reset are implemented. |
+
+The site has **31 HTML pages, 11 Markdown downloads, 229 chapters, 809 topic headings and 46 interactive demos**. The global index has **276 destinations** (31 pages + 16 Utilities rows + 229 chapters). The 809 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
+
+### Academy
+
+Each course code links to its authoring manifest. The columns count numbered files, `###` topics and demo mappings. All eleven courses have substantive text, worked material, interactive demonstrations and downloads.
+
+| Course | Chapters | Topics | Demos | Scope and interactive examples |
+| --- | ---: | ---: | ---: | --- |
+| [COMP1021](_src/comp1021/index.mjs) | 12 | 43 | 5 | Python basics, dictionaries, turtle graphics, files, states and classes. Colour cycles, RGB bounds, record parsing, state transitions and nested loops. |
+| [COMP2011](_src/comp2011/index.mjs) | 17 | 78 | 4 | C++ types, control flow, recursion, memory, data structures and debugging. Byte values, binary search, pointers and a circular queue. |
+| [COMP2012](_src/comp2012/index.mjs) | 19 | 103 | 5 | Object lifetime, inheritance, modern C++, templates, STL, trees, hashing and build tools. Construction order, dispatch, BST operations, collisions and incremental builds. |
+| [COMP2211](_src/comp2211/index.mjs) | 14 | 50 | 4 | Learning, evaluation, probability, neural networks, vision, game search and responsible AI. Nearest-neighbour voting, K-means, Sobel filters and alpha-beta pruning. |
+| [COMP2611](_src/comp2611/index.mjs) | 22 | 41 | 4 | Digital logic, number representations, MIPS, datapaths, pipelines and memory. Overflow, byte order, load stalls and cache conflicts. |
+| [COMP2711](_src/comp2711/index.mjs) | 19 | 56 | 4 | Logic, sets, number theory, analysis of algorithms, proofs, counting, probability and graphs. Implication, Pascal’s triangle, inclusion-exclusion and breadth-first search. |
+| [MATH1013](_src/math1013/index.mjs) | 22 | 105 | 4 | Calculus IB, from proof and limits to derivatives, applications and antiderivatives. Epsilon-delta bounds, secants, Newton iteration and curve sketching. |
+| [MATH1014](_src/math1014/index.mjs) | 32 | 132 | 4 | Calculus II, integration, curves, series and approximation. Quadrature, a limaçon, Taylor polynomials and Fourier harmonics. |
+| [MATH2023](_src/math2023/index.mjs) | 24 | 95 | 4 | Multivariable calculus, gradients, multiple integrals, vector fields and boundary theorems. Level sets, directional derivatives, changing integration order and circulation. |
+| [MATH2121](_src/math2121/index.mjs) | 24 | 52 | 4 | Linear systems, vector spaces, projections, decompositions and spectral theory. Rank, least squares, oriented area and eigenvectors. |
+| [MATH2421](_src/math2421/index.mjs) | 24 | 54 | 4 | Probability models, distributions, expectation, inequalities and limit laws. Bayes’ rule, waiting times, dice sums and concentration of sample means. |
+
+The latest course expansion added 27 worked topics and 20 demos across COMP2211, COMP2611, COMP2711, MATH2121 and MATH2421. Existing chapter and topic destinations were preserved. Four or five demos per current course illustrate the intended depth. Choose future examples according to the material.
+
+### Utilities and the other sections
+
+Keep these rows in their current order until the owner requests a change.
+
+| Category | Ordered entries |
+| --- | --- |
+| [Front End](utilities/front-end/index.html) | HTML&CSS, JavaScript, React, Next.js, Vue.js |
+| [Back End](utilities/back-end/index.html) | Next.js, Spring, Node.js |
+| [Database](utilities/database/index.html) | PostgreSQL, Redis, Prisma |
+| [Other](utilities/others/index.html) | TypeScript, Vercel, Git, Docker, Android |
+
+- `topic(title, icon)` sets `indexOnly: true`. The two Next.js entries intentionally share `#next-js` under different paths. The singular **Other** retains the plural `others/` slug. To turn a row into a page, replace it in place with a regular page object, consider old fragment links, rebuild, and update the row, route and search expectations in [site.spec.mjs](tests/site.spec.mjs).
+- For Idea, supply trusted `html`. The order of ordinary sibling pages controls previous and next links. `embed()` accepts HTTPS URLs that the provider permits framing. `example()` shows escaped source and starts a sandboxed frame on request. Preserve the body initialisation for snippets beginning with `<script>`.
+- For Extension, edit the appropriate `groups[].links` with `title`, `href` and optionally `icon`. Publish only contact information the owner intends to make public.
+- For Otaku, the third argument to `collection(title, icon, works)` is an ordered list. Each work needs `title` and can include `year`, `rating` out of 10 and `href`. Preserve input order on reset, numeric title sorting and missing dates or ratings after known values when sorting by that field.
+
+## Implementation map
+
+### Stack and file ownership
+
+The site ships static HTML5, CSS, hand-written JavaScript, SVG, WOFF2 fonts and native MathML. There is no application server, client framework, database, bundler or runtime package install. External links and any future remote embeds need a connection. The local site and course materials are self-contained.
+
+| Location | Responsibility |
+| --- | --- |
+| [`_src/content.mjs`](_src/content.mjs) | Authored `profile` and ordered `home` tree, section helpers and course imports. This is the starting point for navigation, titles, new pages and registration. |
+| [`_src/build.mjs`](_src/build.mjs) | Walks the tree, derives paths, roots and ancestors, rejects invalid slugs or duplicate destinations, renders pages and writes the global index. |
+| [`_src/layout.mjs`](_src/layout.mjs) | Document shell, Home, skip link, navigation, active section, search dialog and conditional asset loading. |
+| [`_src/sections.mjs`](_src/sections.mjs) | Breadcrumbs, course routing, directories, reading pages, adjacent links, link groups and collections. |
+| [`_src/icons.mjs`](_src/icons.mjs) and [`_src/blocks.mjs`](_src/blocks.mjs) | Inline interface icons, HTML escaping, external embeds and runnable snippets. |
+| `_src/<lowercase-code>/` | One folder per course listed above. `index.mjs` exports the manifest. `01.md`, `02.md`, … supply the ordered chapters. |
+| [`_src/course.mjs`](_src/course.mjs) | `prepareCourse()` validates and renders chapters and assembles the download. `courseView()` creates the header, sidebar, articles, permalinks and back-to-top links. |
+| [`assets/site.js`](assets/site.js), [`course.js`](assets/course.js), [`collection.js`](assets/collection.js) | Menu, global search and snippet runner, course search and demo helpers, and collection filtering and sorting respectively. |
+| [`assets/`](assets/) and [`assets/fonts/`](assets/fonts/) | Hand-authored CSS, scripts, SVGs, avatar and local fonts with their OFL license files. [`page-index.js`](assets/page-index.js) is generated. |
+| `index.html`, `academy/`, `idea/`, `utilities/`, `extension/`, `otaku/` | Generated output tracked in Git. The page hierarchy mirrors the tree above. Each course folder contains `index.html` and `<CODE>.md`, e.g. [COMP2711 HTML](academy/comp/comp2711/index.html) and [Markdown](academy/comp/comp2711/COMP2711.md). |
+| [`.nojekyll`](.nojekyll) and [`.gitattributes`](.gitattributes) | Let Pages serve Markdown directly. Enforce LF for generated HTML, course downloads and the search index across platforms. |
+| [`tests/`](tests/) and [`.github/workflows/`](.github/workflows/) | Isolated test package, fixtures, browser and build checks, and the Site tests workflow. The local `tests/node_modules/`, `tests/test-results/` and `tests/playwright-report/` directories are ignored. |
+
+### Build flow
+
+Run `node _src/build.mjs` at the root after changing `_src/`. A child normally becomes a lowercase hyphenated directory with its own `index.html`. Set a stable explicit `slug` before renaming a title or using a non-Latin title. An index-only child receives a fragment on its parent. Relative paths keep both `file:` and static hosting viable. The builder never deletes stale output. Check old paths after moves and review removals individually. Edit sources, rebuild and include all affected generated files together. Direct edits to served CSS, SVG or hand-written browser JS take effect without rebuilding.
+
+The Node.js ES modules use built-ins and invoke Pandoc for each chapter. Conversion runs in batches of four within a course, preserving manifest order and normalising newlines. Pandoc reads GitHub-flavoured Markdown and emits HTML5 sections with a chapter ID prefix. The renderer rewrites its section and table markup, preserves literal tabs and normalises selected MathML operator tags across Pandoc packages. Changes to Pandoc output can break these transformations. Compare actual HTML, topic IDs, demo placement, table wrappers, code and formulas before changing the parser or its version.
+
+### Search and progressive enhancement
+
+The static document contains the reading text, links, chapter list, downloads and examples. Keep them useful without scripts. The deferred scripts add the following behaviour.
+
+- `page-index.js` loads before `site.js`. Global search opens with `/` and matches words in page titles, subtitles and section names. Chapter and Utilities fragment results appear after typing. Check keyboard navigation, focus return and Escape.
+- `course.js` loads before the selected course script. It tracks the active chapter, filters chapter and topic text including code, and adds Copy buttons. Clipboard failure selects the sample for manual copying. Shared `searchKey()` handles accents, apostrophes within words and dash variants. Preserve search through ordinary fragment links.
+- The course demos simulate ideas in JavaScript. They do not run Python or C++ on the visitor’s computer. Keep Idea’s explicit **Run example** behaviour separate.
+
+### Coding conventions
+
+Follow nearby code. Use small ES modules for authoring and tests, focused functions, two-space indentation, single-quoted JavaScript strings where practical, semicolons in code and template literals for HTML. Keep browser scripts dependency-free and scoped, usually in immediately invoked functions. Use named shared helpers where different courses need the same behaviour. Reuse CSS variables and existing page-specific stylesheets. Escape dynamic values with `escapeHTML()` or assign `textContent`. Only compile trusted Markdown and HTML because raw markup can pass through.
+
+## Visual system
+
+- **Art direction.** Conceptual, minimal and geometric, with a constructivist influence. Use a few strong shapes, generous empty space, crisp edges and restrained stars. [orbit-west.svg](assets/orbit-west.svg) and [orbit-east.svg](assets/orbit-east.svg) sit over dark gradients. Keep the centre clear for the portrait and heading. Interior pages reduce the background opacity. `night.webp` and `night-portrait.webp` are unused legacy landscapes.
+- **Identity.** Preserve [mark.svg](assets/mark.svg), [avatar.jpg](assets/avatar.jpg), the orbit and sparse greeting. [site.css](assets/site.css) owns the dark theme, header, search and focus states. [home.css](assets/home.css) owns the portrait, cursor and subtle twinkle. Respect reduced-motion settings.
+- **Type and colour.** Use local Host Grotesk for text and headings, IBM Plex Mono for code, numbers and secondary labels, and STIX Two Math for formulas. The base is `#090613`, surfaces `#100d1b`, text `#faf9ff`, muted text `#cdc6da`, lavender `#c7a2ff` and violet `#b589ff`. Reuse the tokens in `:root`. Keep thin borders, visible focus and readable contrast.
+- **Course illustrations.** Use local SVGs with `viewBox="0 0 390 236"` and a descriptive `<title>`. Choose one idea readable at phone size, e.g. [a neural network](assets/ai.svg), [a transformed square](assets/linear-algebra.svg) or [a distribution](assets/probability.svg). Keep the whole silhouette visible, with few colours and no tiny annotations. The reader header treats the image as decorative alongside the course title. Directory icons come from `_src/icons.mjs`.
+- **Layout.** [sections.css](assets/sections.css) styles breadcrumbs, bordered directory rows, articles and collection controls. [course.css](assets/course.css) owns the two-column reader, sidebar and shared labs. [math.css](assets/math.css) handles formulas and plots. Let long code, tables and equations scroll locally. Avoid horizontal scrolling of the page.
+- **Breakpoints.** At 800 px and below the enhanced header uses a menu. At 920 px and below the sticky chapter sidebar becomes a collapsible bar. Keep JS media queries and CSS in sync. Chapter numbers stay on one baseline in a non-shrinking, no-wrap column at least `2ch` wide. Allow the full label to wrap in the list. Ellipsise only the active label on the closed bar. Preserve the scroll offsets so target headings remain visible.
+
+## Adding or changing a course
+
+1. **Choose a model.** See [COMP2211](_src/comp2211/index.mjs) for maths and custom lab styles, [COMP2711](_src/comp2711/index.mjs) for a step-by-step graph, or [MATH2121](_src/math2121/index.mjs) for slider plots. Register the new export in the right subject in `_src/content.mjs`. Keep the code as `title` and the descriptive name as `subtitle`.
+2. **Map chapters.** Set `course.directory` to `new URL('./', import.meta.url)`. Flatten `course.groups` in order. Each `[groupName, items]` contains entries of exactly `[id, label]`. The first entry maps to `01.md`, the next to `02.md` and so on across groups. Use unique IDs matching `^[a-z][a-z0-9-]*$` and compact labels. Preserve the ID when renaming a chapter. Recheck the file mapping after inserting or moving one.
+3. **Write for independent reading.** Begin each file with exactly one `##` title immediately followed by an introductory paragraph. Use plain-text `###` headings for searchable topics. Pandoc derives their fragments from the chapter ID and heading. Renaming a heading can break existing links even if the chapter ID survives. Compare old and new anchors when reorganising material.
+4. **Explain hard steps.** Cover core ideas, reasoning, syntax, assumptions, pitfalls and appropriate proofs. Distinguish exercise conventions from general language or mathematical rules. Give concrete inputs, intermediate steps, a result and an interpretation. Consolidate repetition within a course where useful. Preserve overlapping material across courses so each remains self-contained.
+5. **Preserve notation.** Use GitHub-style tables and fenced samples such as `python`, `cpp`, `bash` and `makefile`. Keep Python indentation, literal escapes and real tabs in Make recipes. For formulas use `math: true`, `$...$` and `$$...$$`. Use `\vert` for absolute values inside tables. Pandoc emits MathML with TeX annotations and fails on math warnings. Put dollar-prefixed code such as MIPS registers inside code spans. The downloadable notes retain the TeX.
+6. **Add several demos.** Pair each with an independently understandable static example. Set `illustration`, `script` and any optional `style` to filenames in `assets/`. Map each exact, unique topic heading to a stable demo key in `course.demos`. Choose a key that is unique across the shared test scenario map. Check the rendered heading if markup or punctuation prevents a match. A missing target fails the build.
+7. **Test and document.** Add the interaction under the same key in the demo scenarios. Verify the course directory, global and in-course search, anchors, download, phone layout, examples without JS and interactive results. Rebuild, check the inventory and update both root documents for a substantial change.
+
+### Choosing demo helpers
+
+| Helper in [course.js](assets/course.js) | Use and examples |
+| --- | --- |
+| `mountCourseDemo(id, title, body)` | Creates a named group, cells, live output and controls. Use for custom sequences such as the [BFS queue](assets/comp2711.js). Handle stepping, boundaries and reset explicitly. |
+| `mountExperiment(id, title, hint, controls, draw)` | Adds inputs and selects with a shared redraw and reset path. See [COMP2211](assets/comp2211.js) and [COMP2611](assets/comp2611.js). |
+| `mountSliderPlot(id, title, hint, sliders, draw)` | Supplies numeric slider values. Draw into the cells and return a readable result. See [MATH2121](assets/math2121.js) and [MATH2421](assets/math2421.js). |
+
+Keep controls labelled and operable with keyboard and touch. Show the numerical or textual result in the live output so colour is never the sole cue. Test a meaningful change, an edge case and reset where applicable. Course scripts normally use the lowercase code. **COMP2011 uses [demos.js](assets/demos.js)**. [comp-labs.css](assets/comp-labs.css) is shared by COMP2211 and COMP2611. [comp2711.css](assets/comp2711.css) handles the discrete maths diagrams.
+
+### Private course references
+
+The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
+
+- Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them.
+- The existing JSON archive is named `course-sources-790694d.json`. It records 11 courses and 229 chapter references exported from the earlier revision. On the owner's PC the following PowerShell lookup locates the file without storing a personal session identifier in this repository.
+
+```powershell
+Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790694d.json" -File
+```
+
+- Preserve the original export and its `commit` field. When adding material, work from the latest private copy and save a merged, versioned JSON file outside Git. Keep `courses[]` records with `title`, `attribution` and `chapters[]`. Each chapter has `file`, `id`, `label`, `reference` and an optional `inline` array. Match on course and stable chapter ID. Record any source URLs, page ranges, author and license details actually available. Preserve older entries, validate the JSON and give the owner the new path. Update the private-file locator here without publishing the references.
+- If the archive is inaccessible in a fresh session, check for a newer location from the owner. A checkout with history can recover the initial credits from the manifests, numbered chapters and downloads at `790694d` using `git show`. Keep any new entries separately for merging if necessary. Never invent missing sources.
+- **Pending MATH2023 review.** The earlier handover reported that the source named CC BY-NC 4.0 but linked to CC BY-NC-SA 4.0. The archived notice in chapter 24 includes the original link. Bring both to the owner’s attention for the centralized credits before publishing. Avoid silently resolving the discrepancy or dropping the notice.
+
+### Details worth preserving during edits
+
+- [COMP1021 chapter 04](_src/comp1021/04.md) distinguishes a four-year shortcut from the full Gregorian rule. [Chapter 09](_src/comp1021/09.md) validates a saved puzzle before moving pieces. The turtle programs require desktop Python with Tk.
+- [COMP2211 chapter 10](_src/comp2211/10.md) specifies whether gamma is the exponent or its reciprocal.
+- [MATH1014 chapter 05](_src/math1014/05.md) counts total subintervals. Seven meets the sharper bound in the Gaussian example, but Simpson’s rule needs an even count, so it uses eight.
+- [MATH2023 chapter 18](_src/math2023/18.md) splits the height range wherever the squared radius would be negative. [Chapter 24](_src/math2023/24.md) distinguishes the normal on a replacement disk from the outward normal on a closing disk.
+
+## Verification
+
+### Tools and commands
+
+Use the repository root. The Windows checkout used Node.js **24.24.0**, npm **11.21.3** and Pandoc **3.1.11.1**. CI uses Node **24** and the same Pandoc version. The [test package](tests/package.json) pins **@playwright/test 1.62.1** through its [lockfile](tests/package-lock.json). The build and Node’s built-in test runner need no npm installation.
 
 ```sh
-git status -sb
 node --version
 pandoc --version
 node _src/build.mjs
+npm --prefix tests run test:build
+git diff --check
 git status --short
-git diff --stat
-npm --prefix tests test
-python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-Serve the repository root. Check `http://127.0.0.1:3000/academy/comp/` and `http://127.0.0.1:3000/academy/math/` and follow their course links. The loopback address is local to the serving machine.
+Skip regeneration for documentation-only work. The build check generates a temporary copy independently. If a user explicitly prohibits opening a document, check whether tests read it. In particular, `test:build` normally parses this file. For that specific restriction use `node --test --test-skip-pattern="^local file links in " tests/build.test.mjs` and report the omission. Restore the complete checks when the restriction ends.
 
-| Component | Responsibility |
+On a fresh checkout use `npm --prefix tests ci` for the locked browser package. Prefer the installed Edge channel locally. A focused run can select a course or feature with the test title.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep="COMP2711"
+npm --prefix tests run test:browser -- --project=edge --fully-parallel --workers=2
+```
+
+For both projects, reuse the existing Playwright cache on this PC if present. Set this variable for the current PowerShell process. On another machine use that machine’s existing cache. A missing shell alone does not require a new desktop browser.
+
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH = 'D:\-A-Program\CodexTools\ms-playwright'
+npm --prefix tests run test:browser -- --project=edge --project=chromium --fully-parallel --workers=2
+```
+
+`npm --prefix tests test` runs the build checks followed by both configured browsers. The [Playwright config](tests/playwright.config.mjs) uses the installed Microsoft Edge channel and Playwright Chromium. The Chromium project uses the Desktop Chrome device profile. Report Chromium and emulated touch accurately. Branded Google Chrome and physical phones require separate verification.
+
+### What is covered
+
+| File | Checks |
 | --- | --- |
-| [`_src/content.mjs`](_src/content.mjs) | Exports `profile` and the `home` tree. Child order sets navigation and directory order. Imports the course manifests. |
-| [`_src/build.mjs`](_src/build.mjs) | Walks the tree, derives lowercase paths, rejects invalid slugs and duplicate paths, then writes each `index.html`, combined course downloads and `assets/page-index.js`. |
-| `_src/layout.mjs`, `_src/sections.mjs`, `_src/icons.mjs` | Shared header, Home, search dialog, breadcrumbs, directories, adjacent reading links, collections, contact groups, course routing and inline icons. |
-| `_src/blocks.mjs` | Escapes values. `embed()` requires HTTPS and a provider that allows framing. `example()` shows source and runs HTML on demand in an iframe with `sandbox="allow-scripts"`. |
-| [`_src/course.mjs`](_src/course.mjs) | `prepareCourse()` renders GitHub-flavored Markdown with Pandoc and assembles the download. `courseView()` renders the chapter index, permalinks, notes, credits and download link. |
-| `assets/site.js`, `assets/collection.js` | Mobile navigation, site search, example runner and collection controls. Global search (`/`) matches titles, subtitles and section labels. Both searches normalize accents, apostrophes within words and dashes. Course chapters and Utilities entries appear once a query is entered. |
-| `assets/course.js` | Tracks the current chapter, searches full chapter introductions including code and each topic, adds copy controls and defines `mountCourseDemo()` before the course script loads. |
-| `assets/site.css`, `home.css`, `sections.css`, `course.css` | Shared theme and page styles under `assets/`. Navigation switches at 800 px. The sticky chapter sidebar becomes a collapsible bar at 920 px and below. |
+| [site.mjs](tests/site.mjs) | Derives page, destination, course and chapter expectations from authoring files independently of the generated pages. |
+| [build.test.mjs](tests/build.test.mjs) | Script syntax, byte-for-byte clean build, stale or missing output, `.nojekyll`, local CSS resources, manifests, source-credit regressions, embed and snippet markup, handover file links, global index, chapter numbering and unique demo targets. |
+| [browser.mjs](tests/browser.mjs) | Serves the checkout on a temporary loopback port, blocks off-site requests on the fixture page and surfaces script and local HTTP failures. No running server or original PDFs are required. |
+| [site.spec.mjs](tests/site.spec.mjs) | All pages, local links and fragments, IDs, images, headings, named controls, active navigation, searches, Utilities rows, exact downloads, clipboard behaviour, sidebar layout and static reading. Compares Python text, C++ block counts, Make tabs and ordered MathML annotations with source. |
+| [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
+| [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs) | One browser test per course with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the two helper modules. |
 
-## 3. Implementation status
+The suite defines **18 build checks and 69 browser tests per project**, including all 46 demos as steps. All 18 build checks passed during this documentation update. The preceding implementation run passed 138 browser tests in about 2.1 minutes with two workers. A clean rebuild took about 18–19 seconds. Timings vary. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
-| Area | Current files and behavior |
-| --- | --- |
-| Home | `index.html` shows `assets/avatar.jpg`, HOSISUME and “Welcome to my little universe!” beneath the shared navigation. |
-| Academy | `academy/index.html` links to COMP, MATH and Others. [COMP](academy/comp/index.html) lists COMP1021, COMP2011, COMP2012, COMP2211, COMP2611 and COMP2711. [MATH](academy/math/index.html) lists MATH1013, MATH1014, MATH2023, MATH2121 and MATH2421. Others has no courses yet. |
-| Idea | `idea/idea-1/` and `idea/idea-2/` are empty reading pages with adjacent links. No embedded projects yet. |
-| Utilities | [Utilities](utilities/index.html) has 16 index-only rows across Front End, Back End, Database and Other. The singular label retains the `utilities/others/` path. Search links to the row on its category page, so Front End and Back End each have their own `#next-js` destination. |
-| Extension | `extension/index.html` has an empty Contact group and one external GitHub profile link. |
-| Otaku | `otaku/` contains Anime, Manga, Game, Music and Others. All lists are empty. Title search, minimum rating, sorting and reset are implemented. Pass an array of `{title, year, rating, href}` objects as the third argument of `collection()`. Only title is required. Ratings are out of 10. |
+### Fast checks while editing
 
-### COMP1021 · Introduction to Computer Science with Python
+Use focused tests first, then the relevant full suites for a main implementation. Reuse a single course load for multiple demo steps and layout widths. Include failure cases and useful expected outcomes without reproducing the implementation in the assertion. Keep test data for unfinished sections out of production. Check an actual page after visual changes.
 
-[Source manifest](_src/comp1021/index.mjs) and `_src/comp1021/01.md` through `12.md` produce [the course](academy/comp/comp1021/index.html) and [COMP1021.md](academy/comp/comp1021/COMP1021.md). **12 chapters, 43 topics, 11 tables and 27 Python blocks.**
+- Exercise 1440 × 900, 390 × 844 and 320 px wide. Include 920 and 921 px for the reader transition. Test both directions, long titles, touch and keyboard. Check the header around 800 px.
+- Try `COMP1021 state diagrams` → `#states`, `MATH1014 Fourier coefficients` → `#fourier` and `MATH2023 Green` → `#green` globally. Inside a course try `tombstone` in COMP2012, `AMAT` in COMP2611 or `shortest route with a queue` in COMP2711. Check the demo, chapter link, download and static text.
+- To refresh counts, run the following from the root. Count topics from actual `###` lines. The destinations array includes Utilities rows. The build adds chapters separately.
 
-The source is a selection of eight Fall 2024 HKUST COMP1021 decks by David Rossiter, Gibson Lam and Leo Tsui. The files contain 156 slides on 55 PDF pages. Deck 04 has one slide per page and the others have up to four. Chapter credits use the printed slide numbers. The original PDFs stay outside Git. Additional lectures from the semester may exist beyond the supplied set.
+```sh
+node --input-type=module -e "
+import { courses, pages, destinations } from './tests/site.mjs';
+const rows = courses.map(c => ({
+  course: c.title,
+  chapters: c.chapters.length,
+  topics: c.chapters.reduce((n, ch) => n + (ch.markdown.match(/^### /gm) ?? []).length, 0),
+  demos: Object.keys(c.demos).length,
+}));
+const sum = key => rows.reduce((n, row) => n + row[key], 0);
+console.table(rows);
+console.log({
+  pages: pages.length, courses: courses.length, chapters: sum('chapters'),
+  topics: sum('topics'), demos: sum('demos'),
+  utilities: destinations.length - pages.length, index: destinations.length + sum('chapters'),
+});
+"
+npm --prefix tests run test:browser -- --list
+```
 
-| Chapters | Material | Lecture decks |
-| --- | --- | --- |
-| 01–04 | IDLE, input and output, types, operators, truth values, precedence and periodic patterns | 04, 62, 15 |
-| 05 | Keys, values, dictionary updates and iteration | 64 |
-| 06–07 | RGB, coordinate bounds, turtle graphics and drag handlers | 54 |
-| 08–09 | Tabs, newlines, text records, saving and restoring puzzle positions | 60 |
-| 10 | States, transitions, guards and a transition table | 70 |
-| 11–12 | Classes, instance methods, aliasing and a chessboard made with nested loops | 74, 15 |
+### GitHub and deployment
 
-`assets/turtle.svg` illustrates the course. The five demonstrations in `assets/comp1021.js` cover a colour cycle, RGB clamping, row parsing, exam transitions and chessboard construction. They simulate the concepts in JavaScript. The Python mixer in chapter 07 and the two consecutive board blocks in chapter 12 use desktop Python with Tk. Chapter 04 distinguishes the lecture’s four-year shortcut from the full Gregorian rule. Chapter 09 validates rows and the piece count before repositioning any turtles.
+[Site tests](.github/workflows/site-tests.yml) runs on branch pushes, pull requests and manual dispatch. Build, Edge and Chromium run concurrently on Ubuntu 24.04. Each browser job uses two workers and the checked-in output. CI reuses Edge when available and installs only the Chromium headless shell for that project. The browser matrix keeps running if one browser fails. Superseded runs for the same branch or pull request are cancelled. Failure artifacts are retained for seven days. The workflow is read-only. GitHub Pages deployment is separate.
 
-### COMP2011 · Programming with C++
+1. Diagnose failures first. Check the working tree, Pandoc version, output line endings, available Edge channel and local browser cache. A blocked loopback connection can prevent the test browser from reaching the server. Resolve local permissions through the normal approval process where possible. A reproducible assertion failure needs investigation.
+2. Push when the user requests it or when persistent local testing problems warrant the owner’s CI fallback. Respect narrower instructions for the current task. Check the intended remote, branch and history, review generated and untracked files, stage only the intended changes and run `git diff --cached --check`. Keep private reference files out. A push to the Pages branch can also publish the site.
+3. This repository uses SHA-256 Git objects. Verify with `git rev-parse --show-object-format`. Keep the compatible checkout v6 action and full verified action pins. Use compatible history and a normal push. If Git appears stuck, check for a GitHub Desktop account chooser. **Promptly remind the owner to select the appropriate account** when selection is needed.
+4. Verify the remote commit and the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. If the owner only asked for a documentation commit or explicitly waived workflow checks, follow that scope.
 
-[Source manifest](_src/comp2011/index.mjs) and `_src/comp2011/01.md` through `17.md` produce [the course](academy/comp/comp2011/index.html) and [COMP2011.md](academy/comp/comp2011/COMP2011.md). **17 chapters, 78 topics, 24 tables and 51 C++ blocks.**
+## Finishing or pausing
 
-The notes cover types and expressions, control flow, streams, functions, scope, compilation, recursion, arrays, structs, pointers, storage, lists, trees, classes, stacks, queues, strings, C++11 and debugging. `assets/cpp.svg` illustrates the course. `assets/demos.js` demonstrates byte values, binary search, pointer tracing and a circular queue.
-
-### COMP2012 · Object-Oriented C++ and Data Structures
-
-[Source manifest](_src/comp2012/index.mjs) and `_src/comp2012/01.md` through `19.md` produce [the course](academy/comp/comp2012/index.html) and [COMP2012.md](academy/comp/comp2012/COMP2012.md). **19 chapters, 103 topics, 34 tables and 61 C++ blocks.**
-
-The notes cover const, lifetime, copying, static members, inheritance, polymorphism, moves, smart pointers, modern C++, callables, templates, operators, STL, search trees, hashing, namespaces, Make, Linux and debugging. `assets/objects.svg` illustrates the course. `assets/comp2012.js` demonstrates construction and destruction, dispatch, BST lookup and deletion, collision policies and incremental builds.
-
-**C++ sources.** The courses draw on 29 supplied PDFs for HKUST COMP2011 (Spring 2025, 686 pages including tutorials and language comparisons) and 19 for COMP2012 (Fall 2026, 707 pages). The manifests preserve source credits. The PDFs and working extracts are outside Git. Check attachment availability before promising a slide-by-slide audit in a new session.
-
-### COMP2211 · Introduction to Artificial Intelligence
-
-[Source manifest](_src/comp2211/index.mjs) and `_src/comp2211/01.md` through `14.md` produce [the course](academy/comp/comp2211/index.html) and [COMP2211.md](academy/comp/comp2211/COMP2211.md). **14 chapters and 44 topics.**
-
-The notes synthesize the supplied Lecture 0 Logistics, Lectures 1-11 and eight supplementary PDFs for HKUST COMP2211. They cover AI foundations and history, supervised and unsupervised learning, evaluation, Bayes and Naive Bayes, KNN, K-means, PCA, perceptrons, MLP backpropagation, neural-network design, image processing, CNNs, PyTorch, minimax and alpha-beta search, and responsible AI. The original PDFs remain outside Git. `assets/ai.svg` illustrates the learned network structure.
-
-The notes deliberately combine repeated supplements with their main lecture. They preserve the central formulas and proofs, including Bayes' rule, the K-means convergence argument, PCA projection, KNN's asymptotic conditions, backpropagation deltas, convolution geometry and alpha-beta bounds. The gamma-correction supplement uses a convention that conflicts with its code, so the page states the power-law transform and calls out the convention explicitly.
-
-### COMP2611 · Computer Organization
-
-[Source manifest](_src/comp2611/index.mjs) and `_src/comp2611/01.md` through `22.md` produce [the course](academy/comp/comp2611/index.html) and [COMP2611.md](academy/comp/comp2611/COMP2611.md). **22 chapters and 35 topics.**
-
-The notes synthesize the supplied Fall 2026 lectures on computer abstraction and ISA, Boolean and sequential logic, integer and IEEE 754 representation, arithmetic circuits, MIPS assembly, instruction encoding, single-cycle datapaths, control, pipelining, hazards, caches and virtual memory. The eight source PDFs are in `D:\-A-Academy\-A-Course\COMP\COMP2611\lecture\` and remain outside Git. `assets/processor.svg` illustrates the register–ALU–memory datapath and pipeline stages.
-
-The page preserves the central formulas and design rules, including radix notation, two’s-complement ranges, IEEE 754 fields and special cases, full-adder equations, ALU control, MIPS branch and jump targets, the five-stage pipeline, AMAT, cache address fields and page translation. The explanations are reorganized and rewritten as a static reference.
-### COMP2711 · Discrete Mathematical Tools for Computer Science
-
-[Source manifest](_src/comp2711/index.mjs) and `_src/comp2711/01.md` through `19.md` produce [the course](academy/comp/comp2711/index.html) and [COMP2711.md](academy/comp/comp2711/COMP2711.md). **19 chapters and 52 topics.**
-
-The notes synthesize Lectures 0-18 on logic, sets and functions, cardinality, modular arithmetic, GCDs, cryptography, algorithm analysis, induction, recursion, counting, probability and graph theory. They preserve the central definitions, formulas, proof strategies and algorithms, including quantifier laws, Cantor diagonalization, Bézout and the Chinese remainder theorem, RSA correctness, asymptotic bounds, structural induction, inclusion-exclusion, Bayes' theorem, expectation and variance, and Euler graph criteria. The source PDFs are in `D:\-A-Academy\-A-Course\COMP\COMP2711\lecture\` and remain outside Git. `assets/discrete.svg` illustrates the connected structures of the course.
-
-### MATH1013 · Calculus IB
-
-[Source manifest](_src/math1013/index.mjs) and `_src/math1013/01.md` through `22.md` produce [the course](academy/math/math1013/index.html) and [MATH1013.md](academy/math/math1013/MATH1013.md). **22 chapters and 105 topics.**
-
-The Fall 2024 notes cover proof, functions, limits, continuity, differentiation and applications through antiderivatives. The sources are lecture notes 0–4 and supplements A–D. The illustration is `assets/calculus.svg`. The graphs in `assets/math1013.js` demonstrate epsilon and delta, secant slopes, Newton iteration and curve sketching.
-
-### MATH1014 · Calculus II
-
-[Source manifest](_src/math1014/index.mjs) and `_src/math1014/01.md` through `32.md` produce [the course](academy/math/math1014/index.html) and [MATH1014.md](academy/math/math1014/MATH1014.md). **32 chapters and 132 topics.** The Spring 2025 L01 sources are nine PDFs totaling 197 pages. Each chapter identifies its lecture section or supplement.
-
-| Chapters | Material | Sources |
-| --- | --- | --- |
-| 01–05 | Definite integrals, Riemann sums, the fundamental theorem and numerical error bounds | Note 5 and Supplement A |
-| 06–12 | Integration methods, improper integrals and Feynman’s trick | Note 6 and Supplement B |
-| 13–20 | Conics, polar coordinates, vectors, curves, lengths, areas and volumes | Note 7 |
-| 21–25 | Series, convergence tests, rearrangements and infinite products | Note 8 §§1–3 and Supplement C |
-| 26–30 | Power series, real exponents, Taylor approximation and Maclaurin expansions | Note 8 §4, Supplement D and Note 9 §§1–2 |
-| 31–32 | Fourier coefficients, convergence at jumps and the Basel problem | Note 9 §3 |
-
-The illustration is `assets/harmonics.svg`. The graphs in `assets/math1014.js` compare numerical integration rules, trace a limaçon, approximate sine and build a square wave. Chapter 05 uses the total number of equal subintervals for all three rules. Simpson’s rule requires an even count, so the sharper Gaussian bound in Supplement A calls for eight subintervals even though seven meets the numerical inequality.
-
-### MATH2023 · Multivariable Calculus
-
-[Source manifest](_src/math2023/index.mjs) and `_src/math2023/01.md` through `24.md` produce [the course](academy/math/math2023/index.html) and [MATH2023.md](academy/math/math2023/MATH2023.md). **24 chapters and 95 topics.** The source is the 76-page `2023_Benz.pdf`, [Multivariable Calculus — A Quick Review](https://github.com/Stupid-Benz/MATH2023/tree/main) by Stupid-Benz and Bailan, HKUST Fall 2025. The manifest maps each chapter to the review’s sections and printed pages.
-
-| Chapters | Material | Review pages |
-| --- | --- | --- |
-| 01–05 | Vectors, lines, planes, quadrics, motion, arc length and area | 7–20 |
-| 06–13 | Limits, differentiability, Jacobians, gradients, tangent planes, extrema, constraints and vector operators | 22–41 |
-| 14–18 | Multiple integrals, changing order, coordinate transformations, surface area and volume | 43–55 |
-| 19–21 | Line integrals, potentials, Green’s theorem and winding numbers | 57–69 |
-| 22–24 | Parametric surfaces, flux, Stokes’ theorem and the divergence theorem | 70–76 |
-
-The illustration is `assets/saddle.svg`. The four diagrams in `assets/math2023.js` show level curves of a saddle, directional derivatives, vertical and horizontal slices of a region, and circulation around a singularity. The static notes explain each calculation independently.
-
-### MATH2121 · Linear Algebra
-
-[Source manifest](_src/math2121/index.mjs) and `_src/math2121/01.md` through `24.md` produce [the course](academy/math/math2121/index.html) and [MATH2121.md](academy/math/math2121/MATH2121.md). **24 chapters and 47 topics.**
-
-The notes synthesize the supplied 241-page lecture note by Min Yan, December 2025. They cover Gaussian elimination, rank and solution spaces, spans and bases, linear transformations and LU decomposition, abstract vector spaces and change of basis, orthogonality and projections, Gram–Schmidt and QR, pseudoinverses and least squares, inner products and Fourier coefficients, complex adjoints, determinants, eigenvalues, diagonalisation, quadratic forms, SVD and the complex spectral theorem. The source PDF is at `D:\-A-Academy\-A-Course\MATH\MATH2121\lecture\lecture.pdf` and remains outside Git. `assets/linear-algebra.svg` illustrates a matrix acting on basis vectors.
-
-The page keeps the course's central equivalences and formulas, including rank–nullity, the four fundamental subspaces, normal equations, Moore–Penrose conditions, determinant volume scaling, Cayley–Hamilton, the symmetric spectral theorem and $A=U\Sigma V^T$. It reorganizes the lecture material into a searchable reference and uses original explanations rather than copying the note.
-### MATH2421 · Probability Theory
-
-[Source manifest](_src/math2421/index.mjs) and `_src/math2421/01.md` through `24.md` produce [the course](academy/math/math2421/index.html) and [MATH2421.md](academy/math/math2421/MATH2421.md). **24 chapters and 48 topics.**
-
-The notes synthesize Lectures 1-8 on combinatorial analysis, probability axioms, conditional probability, Bayes’ theorem, independence, discrete and continuous random variables, joint distributions, transformations, expectation, covariance, conditional expectation, moment generating functions and limit theorems. They preserve the central formulas and models, including multinomial coefficients, stars-and-bars, inclusion-exclusion, common discrete and continuous distributions, convolution, Jacobians, total expectation and variance, MGFs, Markov and Chebyshev inequalities, the weak and strong laws of large numbers and the central limit theorem. The source PDFs are in `D:\-A-Academy\-A-Course\MATH\MATH2421\lecture\` and remain outside Git. `assets/probability.svg` illustrates discrete masses beside a continuous density.
-
-**Source details.** In chapter 18, Example 4.12 requires splitting the height interval wherever the squared radius would be negative. The allowed heights are `[0, π/2] ∪ [3π/2, 5]`. Chapter 24 distinguishes the normal on a replacement disk from the outward normal on a disk closing the same surface. Page 2 of the review names CC BY-NC 4.0 but links to CC BY-NC-SA 4.0. The notes credit both authors and retain the supplied license link. The source PDF and working extracts remain outside Git.
-
-## 4. Verification
-
-- Build checks compare temporary output byte for byte with the working tree and validate scripts, search entries, manifests, demo targets, local CSS assets and the file links in this handover.
-- Utilities checks verify category order, labels, the retained `others/` URL and all 16 search targets. To turn a row into a page later, follow [the Utilities authoring guide](README.md#utilities-indexes) and update the expected directory structure in `tests/site.spec.mjs`.
-- The Edge and bundled Chromium projects use a temporary local HTTP server. Together they check local links and fragments, both searches, navigation at 1440, 390 and 320 px, downloads, code copying, all 26 demos and reading each course without JavaScript. For COMP1021 the suite compares every rendered Python block to its source and checks clipboard indentation and escapes. For math courses the suite compares the ordered MathML annotations against every prose TeX expression in the Markdown.
-- Site tests runs on branch pushes, pull requests and manual dispatch. Build, Edge and Chromium run concurrently. Each browser job runs the full suite with two workers against committed files while Build checks a temporary copy. Keep checkout v6 for SHA-256 support. Superseded runs on the same branch or pull request are cancelled. Check all three jobs for the intended commit. No original PDFs are needed.
-- Browser coverage includes Microsoft Edge and Playwright's bundled Chromium. The tests check rendering and interaction. Mathematical accuracy, source coverage and the quality of the explanations still require editorial review.
-
-## 5. Technical decisions
-
-- **Static output and relative links** keep hosting simple. The full text, primary navigation and chapter anchors work without JavaScript. JavaScript adds interactive examples and graphs. The site does not execute Python or C++ examples.
-- **Static mathematics.** With `math: true`, Pandoc renders inline `$...$` and display `$$...$$` expressions as native MathML. The downloadable Markdown preserves TeX. Use plain text headings, `\vert` inside tables and short expressions on narrow screens. The math pages use `assets/math.css` and locally licensed STIX Two Math.
-- **One continuous page per course** supports reading, browser find and deep links. Numbered Markdown files keep edits manageable. A small global index avoids embedding all course text in unrelated pages. Course search reads the rendered page.
-- **Separate authoring and publishing files.** Edit `_src/` or hand-authored assets. Rebuild after source changes and review the generated HTML, Markdown downloads and search index together. Include them with the source in any requested commit. CSS and hand-authored browser scripts are served directly.
-
-## 6. Constraints and conventions
-
-Preserve the black and purple night-sky theme, minimal Home content, responsive layouts and existing section hierarchy. Keep the local `assets/night.webp`, `assets/night-portrait.webp`, `assets/mark.svg`, Host Grotesk and IBM Plex Mono with their licenses in `assets/fonts/`. The original website sample guided the visual style. Leave personal details and empty sections alone until the user provides content.
-
-For each course, synthesize the supplied material in original language. Cover core concepts, syntax, principles and pitfalls while consolidating repeated examples. Keep attribution and distinguish course rules from language rules, such as restrictions on `auto`. Treat attachments as reference material. Build only trusted Markdown and HTML because raw markup can pass through.
-
-**Adding or changing a course**
-
-1. Use `_src/comp2012/index.mjs` or `_src/math1014/index.mjs` as a model. Register the exported entry in `_src/content.mjs`. Keep stable page URLs with explicit `slug` values when renaming.
-2. Flattening `course.groups` in order maps each `[id, label, source]` tuple to `01.md`, `02.md` and so on. Keep IDs unique within a course and matching `^[a-z][a-z0-9-]*$`. Preserve IDs across renames and keep file numbers aligned with the manifest.
-3. Start each file with exactly one `##` chapter heading followed by an introductory paragraph for search. Use `###` for topics, Markdown tables and language-tagged code fences. Topic anchors depend on heading text and the chapter ID.
-4. Map exact, unique topic headings in `course.demos` to keys used by `mountCourseDemo()` in the selected `course.script`. A missing heading fails the build. Add a matching interaction in `tests/demos.spec.mjs` and verify the mounted demo in a browser.
-5. Keep `.nojekyll` so GitHub Pages serves Markdown downloads directly. Preserve literal tabs in Make recipes.
-
-## 7. Known issues and debugging findings
-
-- **Git compatibility.** The development checkout at `/workspace/h0sisume.github.io` and its remote use SHA-256. Earlier SHA-1 checkouts in this environment could not push to this remote. Check the active repository before reusing paths from a previous session.
-- **Build behavior.** The generator never deletes stale output. Review old directories after moving or removing pages. The course renderer matches Pandoc’s HTML with regular expressions. After a Pandoc upgrade, check topic counts, table wrappers, syntax highlighting and demo placement.
-- **Resolved regressions.** Pandoc expanded Make recipe tabs into spaces until `--preserve-tabs` was added. A long chapter label wrapped at 320 px until the collapsed summary used single-line truncation. Keep both regression checks.
-- **Pandoc versions.** Two builds of Pandoc 3.1.11.1 classified some operators differently. The renderer normalizes these MathML tags so that local and CI builds agree. If a new symbol causes a mismatch, compare the MathML produced by the two builds before changing the renderer.
-
-## 8. Recommended next steps
-
-1. **Resume from the current checkout.** Inspect `git status -sb`, `git remote -v`, `git rev-parse --show-object-format` and `git ls-remote origin refs/heads/main`. Preserve local edits and limit new work to the next user request.
-2. **After the next edit**, rebuild and inspect the diff, including untracked files. Check desktop (1440 × 900), mobile (390 × 844) and narrow (320 px) layouts. Try global searches for `COMP1021 state diagrams` → `#states`, `COMP2012 virtual` → `#dispatch`, `COMP2211 alpha beta` → `#minimax`, `MATH1014 Fourier` → `#fourier` and `MATH2023 Green` → `#green`. Check course search for `tombstone`, a graph, a download and a chapter link without JavaScript.
-3. **If a push is requested**, work from up-to-date, compatible history. If formats still differ, use a clean compatible clone based on current `main` and transfer only the intended changes. Review the staged diff and run `git diff --cached --check`. Push without force and verify the remote commit. Check Pages separately before reporting a live deployment.
+- For major changes, reconcile the inventory, examples, commands, design notes and test descriptions in both root documents with the actual tree. Refresh the checkpoint and remove obsolete advice. Keep public documentation focused on readers.
+- Review source and generated diffs together. Check untracked files, local links and whitespace. Include new assets and helpers when committing. Avoid unrelated cleanup or changing personal content. Never discard prior work simply because the session changed.
+- If context or time is running low, save completed work in the workspace. Leave a brief checkpoint in the conversation or, when in scope, here. Include the goal, active constraints, base and branch, changed paths, whether generated output is current, checks run and results, unresolved issues, next concrete action, and commit or deployment status. Record where the private archive can be found without pasting its contents.
+- At completion, report what changed, what actually passed, any skipped checks or untested environments and whether changes remain local. Do not claim publication from a clean build or a passing test job alone.

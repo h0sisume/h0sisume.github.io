@@ -1,76 +1,92 @@
 # HOSISUME
 
-Open `index.html` or serve this directory with any static web server. The pages, fonts, avatar, and illustrations are local. The main navigation works without JavaScript. JavaScript adds the collapsible menu, page search (press `/`), collection controls, and runnable examples.
+[Visit the website](https://h0sisume.github.io/) · [Browse Academy](https://h0sisume.github.io/academy/) · [Run the tests](tests/README.md)
 
-## Edit the site
+A personal collection of what I learn at university, the things I build, and the media I enjoy. The five sections follow the Japanese vowel order **あ・い・う・え・お** (A, I, U, E, O).
 
-1. Edit the profile and page tree in `_src/content.mjs`.
-2. Run `node _src/build.mjs` from the repository root with Node.js 18 or later and [Pandoc](https://pandoc.org/installing.html) 3 on your PATH. The Markdown renderer was tested with Pandoc 3.1.11.1. No npm install is needed.
-3. Review the generated HTML, Markdown downloads and `assets/page-index.js` along with your source changes. Serve the repository root directly. Visitors need neither build tool.
+| Section | What you can explore |
+| --- | --- |
+| [Academy](https://h0sisume.github.io/academy/) | Computer science and mathematics notes with worked examples, interactive demos and Markdown downloads. |
+| [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
+| [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
+| [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
+| [Otaku](https://h0sisume.github.io/otaku/) | Anime, manga, games, music and other collections. The lists are empty for now. |
 
-By default, each child gets a directory and its own `index.html`. Titles generate lowercase paths automatically. Set `slug` to keep a URL stable across renames or to use a non-Latin title. If a URL changes or you remove a page, remove its old generated directory too. The build never deletes files.
+## Reading the notes
 
-Use `_src/layout.mjs` for the shared header and Home, `_src/sections.mjs` for section layouts, and `_src/icons.mjs` for the icons. The CSS in `assets/` can be edited without a rebuild. The site uses Host Grotesk and IBM Plex Mono under the licenses in `assets/fonts/`.
+Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find a phrase or a line of code. The link icon beside a chapter gives you a bookmarkable address.
 
-## Edit Markdown courses
+The 11 courses contain **229 chapters and 46 interactive demos**. Try changing the order of a graph traversal in COMP2711 or adjusting the slope of a fitted line in MATH2121. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
-[COMP1021](academy/comp/comp1021/index.html), COMP2011, COMP2012, [MATH1013](academy/math/math1013/index.html), [MATH1014](academy/math/math1014/index.html) and [MATH2023](academy/math/math2023/index.html) each have one continuous page. Edit the numbered Markdown files in the matching course directory under `_src/`. Each starts with one `##` chapter title and an introductory paragraph. Use `###` for searchable topics, GitHub-style tables and fenced blocks tagged `python`, `cpp`, `bash` or `makefile`. Keep literal tabs at the start of Makefile recipes. Only build trusted Markdown, as it can contain HTML.
+The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
-For calculus, see the [MATH1013](_src/math1013/index.mjs), [MATH1014](_src/math1014/index.mjs) and [MATH2023](_src/math2023/index.mjs) manifests. With `math: true`, Pandoc converts `$...$` and `$$...$$` to native MathML at build time. Use plain text headings and `\vert` for absolute values inside tables. The Markdown download keeps the TeX source. The pages use local [STIX Two Math](https://github.com/google/fonts/tree/main/ofl/stixtwomath) in WOFF2 format under the [SIL Open Font License](assets/fonts/stix-two-math-OFL.txt). The interactive graphs in `assets/math1013.js`, `assets/math1014.js` and `assets/math2023.js` are optional enhancements.
+| Notes | Course | Chapters | Example to try |
+| --- | --- | ---: | --- |
+| [COMP1021](academy/comp/comp1021/COMP1021.md) | Introduction to Computer Science with Python | 12 | Build a chessboard one square at a time |
+| [COMP2011](academy/comp/comp2011/COMP2011.md) | Programming with C++ | 17 | Trace a circular queue |
+| [COMP2012](academy/comp/comp2012/COMP2012.md) | Object-Oriented C++ and Data Structures | 19 | Compare hash collisions |
+| [COMP2211](academy/comp/comp2211/COMP2211.md) | Introduction to Artificial Intelligence | 14 | Change the number of nearest neighbours |
+| [COMP2611](academy/comp/comp2611/COMP2611.md) | Computer Organization | 22 | Inspect a pipeline stall |
+| [COMP2711](academy/comp/comp2711/COMP2711.md) | Discrete Mathematical Tools for Computer Science | 19 | Find a shortest route with a queue |
+| [MATH1013](academy/math/math1013/MATH1013.md) | Calculus IB | 22 | Move a secant towards a tangent |
+| [MATH1014](academy/math/math1014/MATH1014.md) | Calculus II | 32 | Build a square wave from harmonics |
+| [MATH2023](academy/math/math2023/MATH2023.md) | Multivariable Calculus | 24 | Reverse the order of integration |
+| [MATH2121](academy/math/math2121/MATH2121.md) | Linear Algebra | 24 | Fit a line to three measurements |
+| [MATH2421](academy/math/math2421/MATH2421.md) | Probability Theory | 24 | Explore the distribution of two dice |
 
-Run the [regression tests](tests/README.md) after rebuilding. GitHub Actions also runs them on branch pushes and pull requests.
+## Run locally
 
-The order in each course’s `index.mjs` corresponds to `01.md`, `02.md` and so on. Each entry supplies a stable fragment ID, a compact navigation label and a source credit. Keep the ID when renaming a chapter so saved links still work. Optional demos attach by topic heading through the `demos` mapping. The `script` entry selects the file in `assets/`. COMP1021 uses `comp1021.js`, COMP2011 uses `demos.js` and COMP2012 uses `comp2012.js`. All three use `mountCourseDemo` from `assets/course.js`.
+Open [index.html](index.html) from a local copy or serve the repository root with any static web server. The generated pages, scripts, fonts and illustrations are included. No installation is needed to read the site. Navigation, chapter links, formulas, examples and downloads work with JavaScript disabled. JavaScript adds search, interactive controls and code copying.
 
-To add a similar course, make a new folder with its own manifest and notes, then import the entry into the relevant subject in `_src/content.mjs`. The builder creates the HTML, the combined Markdown download and the global search entries. For COMP2011 both files live in `academy/comp/comp2011/`. The root `.nojekyll` keeps GitHub Pages from processing the download as a page.
+The site targets desktop and mobile browsers, with Edge and Chrome as the main targets. It uses HTML, CSS, JavaScript, SVG and native MathML. GitHub Pages serves the checked-in files directly.
 
-## Utilities indexes
+## Edit and rebuild
 
-Use `topic('React', 'react')` in a category’s list in `_src/content.mjs` to add an index entry with a title and an icon. These entries have `indexOnly: true`. Each renders as a label with a fragment ID on the category page. Search can link directly to that row without generating a separate page. For example, the two Next.js entries share the fragment `#next-js` under different categories.
+Use Node.js 24 and [Pandoc 3.1.11.1](https://pandoc.org/installing.html) on your `PATH` to match the build used in CI. The generator uses Node’s built-in modules. Only the browser tests need npm packages.
 
-To publish a topic as a page later, replace the entry in the same position with a page object such as `{ title: 'React', icon: 'react', html: '…' }` and rebuild. The directory and search links will point to the new page.
+1. Edit the profile, navigation or page list in [`_src/content.mjs`](_src/content.mjs). Change the shared header and Home in [layout.mjs](_src/layout.mjs), section layouts in [sections.mjs](_src/sections.mjs) and interface icons in [icons.mjs](_src/icons.mjs).
+2. From the repository root, run `node _src/build.mjs`. Review the generated `index.html` files, course downloads and [search index](assets/page-index.js) with the source changes. Handwritten CSS, browser scripts and SVGs in [assets](assets/) are served directly.
+3. Open the changed pages and run `npm --prefix tests run test:build`. Include both the sources and the generated files in the same change.
 
-## Add courses and topics with HTML
+Child order controls navigation. Titles normally produce lowercase directory names. Set `slug` to preserve a URL across a rename or to give a non-Latin title a stable path. The builder leaves old output in place, so check for stale files after a move. Keep [`.nojekyll`](.nojekyll) so Pages serves the Markdown downloads directly.
 
-Pass a list of courses to a subject or a list of topics to a skill. A page with children gets a directory. Reading pages get previous and next links in the order you specify.
+### Courses
 
-```js
-subject('COMP', 'terminal', [
-  {
-    title: 'Course title',
-    slug: 'course-code',
-    html: '<p>Course overview</p>',
-    heading: 'Chapters',
-    children: [
-      { title: 'Chapter 1', html: '<p>First chapter</p>' },
-      { title: 'Chapter 2', html: '<p>Second chapter</p>' },
-    ],
-  },
-])
-```
+Start with a manifest such as [COMP2211](_src/comp2211/index.mjs) and a [numbered chapter](_src/comp2211/04.md). For a new course, register its export under the relevant subject in [content.mjs](_src/content.mjs).
 
-Use trusted, author-written HTML for `html`. Images, tables, SVG graphs, and code blocks have responsive styles. Asset URLs in your HTML are relative to the generated page. You can import longer chapters from separate modules.
+- Flatten the groups in order. Each `[id, label]` pair describes one file, starting at `01.md`. Keep the chapter ID stable when editing a label.
+- Start each chapter with one `##` title and an introductory paragraph. Use `###` for searchable topics. Include worked examples for difficult steps. Courses can cover the same concept from different perspectives.
+- Use GitHub-style tables and language-tagged fences. Preserve Python indentation and literal Makefile recipe tabs. With `math: true`, Pandoc renders `$...$` and `$$...$$` as MathML. Use `\vert` inside table cells.
+- Map an exact topic heading to a unique key in `course.demos`. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a corresponding browser scenario. The text should still explain the result on its own.
 
-## Add a project or runnable example
+### Projects, technology lists and collections
 
-Use the same `title` and `html` fields for Idea and Utilities. The optional helpers in `_src/blocks.mjs` accept a title, an embed URL or HTML source, and an optional height in pixels.
-
-```js
-import { embed, example } from './blocks.mjs';
-
-const app = embed('Map', 'https://example.org/embed', 400);
-const demo = example('Calculate a value', '<script>document.body.append(6 * 7)</script>');
-```
-
-Assign the returned string to `html`. Use an HTTPS URL whose provider allows framing. Examples display the source and run in a sandboxed frame when the reader chooses **Run example**.
-
-## Add links and works
-
-- In Extension, add objects with `title` and `href` to either group’s `links` array. A contact link can use `mailto:`. Only add contact information you want to share publicly.
-- In Otaku, pass an array as the third argument of `collection`. Each work requires a title. Optional fields include `year`, `rating` out of 10, and `href`. List order follows the array.
+Use trusted, author-written Markdown and HTML. In Idea, a page can supply `html` and optional `children`. Reading pages get previous and next links in sibling order. [blocks.mjs](_src/blocks.mjs) provides `embed()` for HTTPS providers that allow framing and `example()` for click-to-run snippets.
 
 ```js
-collection('Anime', 'film', [
-  { title: 'Work title', year: 2024, rating: 8.5 },
-])
+import { example } from './blocks.mjs';
+
+const project = {
+  title: 'A small calculation',
+  html: example('Multiply', '<script>document.body.append(6 * 7)</script>'),
+};
 ```
+
+Add the object to Idea’s `children` in `_src/content.mjs`. The example displays its source and runs in a sandboxed frame when the reader selects **Run example**.
+
+- **Utilities** uses `topic('React', 'react')` for a searchable row. To give it a page, replace the row in place with `{ title: 'React', icon: 'react', html: '<p>…</p>' }` and update the corresponding navigation tests.
+- **Extension** takes `{ title, href }` entries in a group’s `links` array. Publish only contact details intended for public use.
+- **Otaku** accepts entries such as `collection('Anime', 'film', [{ title: 'Example', year: 2024, rating: 8.5 }])`. Only `title` is required. Ratings are out of 10, `href` is optional and the array sets the original order.
+
+## Browser tests
+
+With Microsoft Edge installed, run these commands from the repository root. The first installs the locked test dependencies on a fresh checkout.
+
+```sh
+npm --prefix tests ci
+npm --prefix tests run test:browser -- --project=edge --fully-parallel --workers=2
+```
+
+[Site tests](.github/workflows/site-tests.yml) runs build checks, Edge and Chromium on GitHub. Deployment is separate. See the [testing guide](tests/README.md) for the full suite and [HANDOVER.md](HANDOVER.md) for implementation details and continuity between development sessions.
+
+Host Grotesk, IBM Plex Mono and STIX Two Math are served locally. Their license files are in [assets/fonts](assets/fonts/).

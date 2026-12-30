@@ -28,16 +28,16 @@ function visit(node, directory, ancestors) {
   destinations.push(page);
 
   if (node.course) {
-    const { groups, directory: source, demos = {}, attribution } = node.course;
-    const chapters = groups.flatMap(([, items]) => items).map(([id, label, credit], i) => {
+    const { groups, directory: source, demos = {} } = node.course;
+    const chapters = groups.flatMap(([, items]) => items).map(([id, label], i) => {
       const number = String(i + 1).padStart(2, '0');
       const markdown = readFileSync(new URL(number + '.md', source), 'utf8')
         .replace(/\r\n/g, '\n')
         .trim();
       const title = markdown.split('\n')[0].slice(3).trim();
-      return { id, label, credit, number, markdown, title };
+      return { id, label, number, markdown, title };
     });
-    courses.push({ title: node.title, path, source, chapters, demos, attribution, math: node.course.math });
+    courses.push({ title: node.title, subtitle: node.subtitle, path, source, chapters, demos, math: node.course.math });
   }
 
   for (const child of node.children ?? []) {

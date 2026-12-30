@@ -1,11 +1,11 @@
-/* Center the introduction between the navigation and the distant horizon. */
+/* Keep the portrait and greeting in the negative space between the two orbits. */
 .intro {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px var(--edge) calc(var(--bar) + var(--top) + 12svh);
+  padding: 40px var(--edge) calc(var(--bar) + var(--top) + 8svh);
   text-align: center;
 }
 .portrait {
@@ -59,7 +59,7 @@
 }
 @keyframes blink { 72% { opacity: 0; } }
 
-/* A few foreground stars give the distant sky depth. */
+/* Only the small pinpoints change brightness. */
 .sky::before, .sky::after {
   content: "";
   position: absolute;
@@ -69,11 +69,8 @@
   border-radius: 100%;
   color: #d7c0ff;
   animation: twinkle 5s ease-in-out infinite alternate;
-  box-shadow: 8vw 29vh 0 currentColor, 17vw 43vh 2px 1px #c290ff,
-    24vw 32vh 1px currentColor, 14vw 52vh 0 currentColor, 28vw 61vh 1px #e0bcff,
-    31vw 23vh 1px 1px #9578cf, 39vw 19vh 1px currentColor, 62vw 15vh 0 currentColor,
-    75vw 42vh 2px 1px #d19fff, 85vw 21vh 1px #d89fff, 95vw 41vh 1px currentColor,
-    70vw 55vh 0 currentColor, 81vw 59vh 1px currentColor, 91vw 52vh 2px 1px #af75ff;
+  box-shadow: 9vw 29vh, 18vw 44vh, 29vw 33vh, 38vw 22vh, 60vw 18vh,
+    81vw 54vh, 74vw 68vh, 93vw 79vh, 59vw 92vh;
 }
 .sky::after { transform: translate(-4vw, -6vh); animation-delay: -5s; color: #915acd; }
 @keyframes twinkle { from { opacity: .28; } to { opacity: .95; } }
@@ -94,5 +91,4 @@
   .brand { min-height: 48px; }
   .brand img { width: 34px; }
   .intro { padding-block: 16px 25svh; }
-  .sky { background-image: linear-gradient(transparent 45%, #0a041f59 72%, transparent 94%), url("night.webp"); }
 }

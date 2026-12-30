@@ -1,0 +1,4 @@
+# Generated pages must match a fresh build byte for byte on Windows and Linux.
+**/index.html text eol=lf
+academy/**/*.md text eol=lf
+assets/page-index.js text eol=lf

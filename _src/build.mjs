@@ -31,7 +31,7 @@ async function build(page) {
   const output = new URL(page.path, root);
   await mkdir(new URL('.', output), { recursive: true });
   if (page.course) {
-    const { chapters, markdown } = prepareCourse(page);
+    const { chapters, markdown } = await prepareCourse(page);
     page.chapters = chapters;
     const name = /^[a-z0-9-]+$/i.test(page.title) ? page.title : page.path.split('/').at(-2);
     page.download = name + '.md';

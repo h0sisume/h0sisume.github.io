@@ -104,7 +104,7 @@
 <ul>
 <li>A hosted C++ program defines exactly one global <code>main</code>. It returns an integer status to the environment. Zero signals success. Reaching its closing brace also returns zero. The form <code>int main(int argc, char** argv)</code> receives command-line arguments.</li>
 <li><code>#include &lt;iostream&gt;</code> brings in declarations from a standard header. Use quotes for a local header such as <code>"rooms.hpp"</code>. A preprocessor directive normally ends at the newline.</li>
-<li><code>std::</code> qualifies a name in the standard namespace. The course shorthand <code>using namespace std;</code> makes names available without that prefix but can introduce ambiguities.</li>
+<li><code>std::</code> qualifies a name in the standard namespace. The shorthand <code>using namespace std;</code> makes names available without that prefix but can introduce ambiguities.</li>
 <li><code>&gt;&gt;</code> extracts a value from <code>cin</code>. <code>&lt;&lt;</code> inserts values into <code>cout</code> for output or <code>cerr</code> for diagnostics. <code>std::endl</code> adds a newline and flushes the stream. Use <code>'\n'</code> when a flush is unnecessary.</li>
 </ul>
 <p>An <strong>expression</strong> computes a result or has a side effect. Adding <code>;</code> to <code>++rooms</code> makes an expression statement. A declaration like <code>int rooms = 2;</code> also ends with <code>;</code>. Braces group statements into blocks. Whitespace usually just separates tokens, so indent by block and wrap long expressions. Use <code>//</code> to comment to the end of a line or <code>/* ... */</code> across lines. Block comments cannot nest.</p>
@@ -173,7 +173,7 @@
 <p>ASCII assigns 48 to <code>'0'</code>, 65 to <code>'A'</code> and 97 to <code>'a'</code>. After checking <code>'0' &lt;= c &amp;&amp; c &lt;= '9'</code>, compute the digit as <code>c - '0'</code>. Decimal digit codes are consecutive even on non-ASCII systems.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Introduction · C++ Basics I, pp. 1–27 · C++ Basics II, pp. 1–11, 18–22</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="expressions" tabindex="-1">
     <div class="chapter-line">
@@ -266,7 +266,7 @@
 <p><strong>Grouping does not specify when every operand runs.</strong> In C++11, <code>n++ + n</code> has an unsequenced modification and read of the same object. Its behavior is undefined. Split those operations into separate statements.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> C++ Basics I, pp. 28–38 · C++ Basics II, pp. 12–28</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="control" tabindex="-1">
     <div class="chapter-line">
@@ -437,7 +437,7 @@
 <p>Python uses indentation, <code>elif</code> and <code>and/or/not</code>. Translate <code>range(n)</code> to <code>for (int i = 0; i &lt; n; ++i)</code>. Python’s <code>//</code> floors, so <code>-7 // 2</code> gives −4 where C++ <code>-7 / 2</code> gives −3. Python has <code>**</code> for powers. In C++, <code>^</code> means bitwise XOR. Use repeated multiplication for small nonnegative integer powers or <code>std::pow</code> from <code>&lt;cmath&gt;</code> for floating-point results.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Program Flow Control I &amp; II · Examples on C++ Basics and Controls · Tutorial 2 · Java and Python comparisons</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="streams" tabindex="-1">
     <div class="chapter-line">
@@ -509,7 +509,7 @@
 </blockquote>
 </section>
 <section class="topic" id="streams-open-filter-and-close-a-file"><h3>Open, filter and close a file</h3>
-<p>Write down the input contract before the loop. For the tutorial's filter, take one integer per line, preserve the order and emit only positive values. This version buffers one line at a time so it can reject a missing value, an out-of-range integer or extra text. Its memory use depends on the longest line.</p>
+<p>Write down the input contract before the loop. For this filter, take one integer per line, preserve the order and emit only positive values. This version buffers one line at a time so it can reject a missing value, an out-of-range integer or extra text. Its memory use depends on the longest line.</p>
 <div class="sourceCode" id="streams-cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="streams-cb2-1"><a href="#streams-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;fstream&gt;</span></span>
 <span id="streams-cb2-2"><a href="#streams-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
 <span id="streams-cb2-3"><a href="#streams-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;sstream&gt;</span></span>
@@ -552,7 +552,7 @@
 <p>Here <code>capacity</code> is the caller's promise of available space. If the function returns false, some elements may already have been written.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> File I/O · Tutorial 3</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="functions" tabindex="-1">
     <div class="chapter-line">
@@ -651,7 +651,7 @@
 <p>The <code>&lt;cstdlib&gt;</code> functions <code>std::srand(seed)</code> and <code>std::rand()</code> illustrate a library with state. Seed once. Reusing a seed reproduces the sequence on the same implementation, which helps replay a test. Each call to <code>std::rand()</code> returns an integer from zero through <code>RAND_MAX</code>. For a three-way choice, <code>std::rand() % 3</code> produces 0, 1 or 2. The mapping can be biased when the number of possible input values is not divisible by three.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Functions I &amp; III · Java and Python comparisons</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="scope" tabindex="-1">
     <div class="chapter-line">
@@ -706,8 +706,8 @@
 <p>Each <code>.cpp</code> file, after preprocessing its includes, forms a separate <strong>translation unit</strong>. The compiler must see declarations for everything a unit uses. The linker connects uses to definitions across object files. This separation lets teammates work against one agreed interface and reuse compiled code.</p>
 <p>Consider two functions that call each other and count their calls. Both implementation files and the driver include the same header.</p>
 <div class="sourceCode" id="scope-cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="scope-cb2-1"><a href="#scope-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// parity.h</span></span>
-<span id="scope-cb2-2"><a href="#scope-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifndef COMP2011_PARITY_H</span></span>
-<span id="scope-cb2-3"><a href="#scope-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define COMP2011_PARITY_H</span></span>
+<span id="scope-cb2-2"><a href="#scope-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifndef PARITY_H_INCLUDED</span></span>
+<span id="scope-cb2-3"><a href="#scope-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PARITY_H_INCLUDED</span></span>
 <span id="scope-cb2-4"><a href="#scope-cb2-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="scope-cb2-5"><a href="#scope-cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">extern</span> <span class="dt">unsigned</span> calls<span class="op">;</span></span>
 <span id="scope-cb2-6"><a href="#scope-cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> even<span class="op">(</span><span class="dt">unsigned</span> n<span class="op">);</span></span>
@@ -812,7 +812,7 @@
 </table></div>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Scope · Separate Compilation · Tutorial 6</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="recursion" tabindex="-1">
     <div class="chapter-line">
@@ -882,7 +882,7 @@
 <p>Visit north, south, east and west. The number of unmarked reachable cells decreases on each successful visit. A closed barrier blocks the spread. A gap at a corner may still leave the inside isolated because diagonal steps are forbidden. A gap along an edge can connect the regions. The same traversal works for either replacement state as long as it differs from the normal state.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Function II, Recursion · Tutorial 5</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="arrays" tabindex="-1">
     <div class="chapter-line">
@@ -1000,7 +1000,7 @@
 <span id="arrays-cb4-8"><a href="#arrays-cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Array, pp. 1–42</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="records" tabindex="-1">
     <div class="chapter-line">
@@ -1052,7 +1052,7 @@
 <p><code>earlier_id(group[0], group[1]).dept = CSE;</code> changes Kai's department. The call designates the selected record in the array. A return by value would create an independent record and the direct assignment to its scalar member would fail to compile. A reference to an array slot continues to refer to that slot even if sorting changes which student it contains.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Structure, pp. 1–21</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="pointers" tabindex="-1">
     <div class="chapter-line">
@@ -1183,7 +1183,7 @@
 <p>Reading through <code>order</code> yields IDs <strong>7, 15, 42</strong>. The original array still begins with Ada. Each swap exchanges two pointers, and this insertion sort still takes quadratic time in the worst case. Alternatively sort indices <code>{0, 1, 2}</code> by <code>a[index[i]].id</code>. Both approaches allow multiple orderings. Pointers rely on stable object addresses, while indices rely on stable positions.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Pointers &amp; Dynamic Data, pp. 1–34, 94–102</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="storage" tabindex="-1">
     <div class="chapter-line">
@@ -1307,7 +1307,7 @@
 <p>Check the count before indexing. <code>std::atoi</code> from <code>&lt;cstdlib&gt;</code> is compact for trusted input but cannot distinguish malformed input from zero. For dimensions, <code>std::stoi</code> can report conversion errors via exceptions. Check its consumed length against the full string and reject nonpositive or excessive values before allocation.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Pointers &amp; Dynamic Data, pp. 35–49, 71–93</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="lists" tabindex="-1">
     <div class="chapter-line">
@@ -1422,7 +1422,7 @@
 <p>Pass <code>depth + 1</code> to each child, starting at zero. A full traversal visits every node once. Recursive stack space follows tree height, which can grow to the node count in a chain.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Pointers &amp; Dynamic Data, pp. 50–70, 103–107</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="classes" tabindex="-1">
     <div class="chapter-line">
@@ -1507,7 +1507,7 @@
 </blockquote>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> C++ Class, pp. 1–44</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="queues" tabindex="-1">
     <div class="chapter-line">
@@ -1570,7 +1570,7 @@
 </section>
 <section class="topic" id="queues-a-queue-that-reuses-space"><h3>A queue that reuses space</h3>
 <p>A <strong>queue</strong> follows first in, first out (FIFO). Enqueue at the back, inspect the oldest item with <code>front()</code>, then dequeue from the front. This suits work that should be processed in arrival order.</p>
-<p>For a circular buffer, let <code>front</code> be the first occupied index when nonempty and <code>count</code> the number of live items. The lecture code names these fields <code>first</code> and <code>num_items</code>. Start both at zero. The following methods use an integer array called <code>data</code> with <code>front</code>, <code>count</code> and <code>capacity</code> as members. With positive <code>capacity</code>, logical item <code>i</code> occupies physical slot <code>(front + i) % capacity</code> for <code>0 &lt;= i &lt; count</code>.</p>
+<p>For a circular buffer, let <code>front</code> be the first occupied index when nonempty and <code>count</code> the number of live items. Start both at zero. The following methods use an integer array called <code>data</code> with <code>front</code>, <code>count</code> and <code>capacity</code> as members. With positive <code>capacity</code>, logical item <code>i</code> occupies physical slot <code>(front + i) % capacity</code> for <code>0 &lt;= i &lt; count</code>.</p>
 <div class="sourceCode" id="queues-cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="queues-cb2-1"><a href="#queues-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> enqueue<span class="op">(</span><span class="dt">int</span> value<span class="op">)</span> <span class="op">{</span></span>
 <span id="queues-cb2-2"><a href="#queues-cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>count <span class="op">==</span> capacity<span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
 <span id="queues-cb2-3"><a href="#queues-cb2-3" aria-hidden="true" tabindex="-1"></a>    data<span class="op">[(</span>front <span class="op">+</span> count<span class="op">)</span> <span class="op">%</span> capacity<span class="op">]</span> <span class="op">=</span> value<span class="op">;</span></span>
@@ -1621,7 +1621,7 @@
 <p>The next item to leave is 13. The next free slot is <code>(4 + 3) % 5 == 2</code>. At both zero and five items the insertion formula points back to the front. Checking <code>count</code> distinguishes empty from full and prevents overwriting the oldest item.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Data Structures, Stack &amp; Queue</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="strings" tabindex="-1">
     <div class="chapter-line">
@@ -1709,7 +1709,7 @@
 <p>Try replacing <code>"a"</code> by <code>"aa"</code> in <code>"aba"</code>. After the first edit the text is <code>"aaba"</code>. Resuming at index 2 skips the inserted text and finds the original final character at 3. The result is <code>"aabaa"</code>. Deleting a match also works because the next unprocessed character slides into the current position.</p>
 </section>
 <section class="topic" id="strings-a-reversible-word-transform"><h3>A reversible word transform</h3>
-<p>The tutorial combines a one-to-one alphabet substitution with a swap of the fourth and fifth characters in every complete group of five. Read words until the sentinel <code>"_"</code>. Stop before processing that token, and restart the grouping at each new word.</p>
+<p>This exercise combines a one-to-one alphabet substitution with a swap of the fourth and fifth characters in every complete group of five. Read words until the sentinel <code>"_"</code>. Stop before processing that token, and restart the grouping at each new word.</p>
 <div class="sourceCode" id="strings-cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="strings-cb3-1"><a href="#strings-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
 <span id="strings-cb3-2"><a href="#strings-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;utility&gt;</span></span>
 <span id="strings-cb3-3"><a href="#strings-cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1726,7 +1726,7 @@
 <p>For <code>quick</code>, substitution gives <code>qu![k</code>, then swapping gives <code>qu!k[</code>. The operations commute because substitution acts independently on each character and the swaps depend only on position. Swap again and reverse the lookup to decode. The lowercase-only input contract matters. If literal <code>@</code> were allowed, the decoder could not distinguish it from an encoded <code>a</code>.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> C++ String Class · Tutorial 8</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="cpp11" tabindex="-1">
     <div class="chapter-line">
@@ -1805,7 +1805,7 @@
 <span id="cpp11-cb4-13"><a href="#cpp11-cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> b <span class="op">==</span> <span class="dv">4</span> <span class="op">&amp;&amp;</span> c <span class="op">==</span> <span class="dv">11</span><span class="op">)</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cpp11-cb4-14"><a href="#cpp11-cb4-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <blockquote>
-<p><strong>Course convention.</strong> Standard C++11 allows <code>auto</code> to deduce a type from an initializer. The COMP2011 slides prohibit it in coursework, even though they use it to illustrate lambdas. The example above names the callable interface with <code>std::function&lt;int()&gt;</code> from <code>&lt;functional&gt;</code>.</p>
+<p><strong>Type deduction.</strong> In C++11, <code>auto</code> can deduce the unique closure type of a lambda from its initializer. The example above names the callable interface with <code>std::function&lt;int()&gt;</code> from <code>&lt;functional&gt;</code>.</p>
 </blockquote>
 </section>
 <section class="topic" id="cpp11-other-features-to-recognize"><h3>Other features to recognize</h3>
@@ -1849,7 +1849,7 @@
 </table></div>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Some New Features in C++11</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="debugging" tabindex="-1">
     <div class="chapter-line">
@@ -1926,9 +1926,8 @@
 </blockquote>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Tutorial 1, VS Code · Tutorial 4, Linux and SSH · Tutorial 7, Debugging</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
-        <p class="credit">Study notes based on HKUST COMP2011, Spring 2025. Lecture material by Cecia Chan, Cindy Li, Brian Mak and Linping Yuan, with the course tutorials and language comparison sheets.</p>
       </div>
     </div>
   </main>

@@ -142,7 +142,7 @@
 <p><code>import random</code> makes the module available. The dot selects its <code>randint</code> function. Both endpoints are included, so each integer from 1 through 6 is possible. A new call can give the same result again. Saving the result lets several steps use the same roll.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 04 · Beginning to Program Python · slides 1–17</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="operators" tabindex="-1">
     <div class="chapter-line">
@@ -223,7 +223,7 @@
 <p>The first update extends a shared list. The last assignment creates a new list and redirects only <code>tiles</code>. Repetition also reuses the original items. Repeating a list containing a mutable row can make several positions refer to the very same row.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 62 · More on Operators · slides 3–4, 10–13, 16–20 · 64 · Dictionaries · slide 3</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="conditions" tabindex="-1">
     <div class="chapter-line">
@@ -377,7 +377,7 @@
 <p>Suppose a player may enter an empty square or use a bonus, but only during play. <code>playing and empty or bonus</code> would let a bonus bypass the first check. Write <code>playing and (empty or bonus)</code> to enforce the rule. Parentheses also let a long expression continue across lines without a trailing backslash.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 62 · More on Operators · slides 5–9, 14–23</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="patterns" tabindex="-1">
     <div class="chapter-line">
@@ -404,7 +404,7 @@
 <p><code>len</code> counts the entries. The first gold occurs at <code>t = 1</code>, then at 4. At <code>t = 0</code> the index is <code>-1 % 3</code>, which is 2, so the preceding colour is plum. A cycle requires at least one entry.</p>
 </section>
 <section class="topic" id="patterns-when-a-simple-period-has-exceptions"><h3>When a simple period has exceptions</h3>
-<p>For 2000 through 2015 the lecture’s four-year test picks out 2000, 2004, 2008 and 2012. The full Gregorian calendar skips century years unless divisible by 400. A leap year has 366 days and a common year has 365.</p>
+<p>For 2000 through 2015 the four-year test picks out 2000, 2004, 2008 and 2012. The full Gregorian calendar skips century years unless divisible by 400. A leap year has 366 days and a common year has 365.</p>
 <div class="sourceCode" id="patterns-cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="patterns-cb3-1"><a href="#patterns-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>, <span class="dv">2015</span> <span class="op">+</span> <span class="dv">1</span>):</span>
 <span id="patterns-cb3-2"><a href="#patterns-cb3-2" aria-hidden="true" tabindex="-1"></a>    leap <span class="op">=</span> (year <span class="op">%</span> <span class="dv">400</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">or</span></span>
 <span id="patterns-cb3-3"><a href="#patterns-cb3-3" aria-hidden="true" tabindex="-1"></a>            (year <span class="op">%</span> <span class="dv">4</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> year <span class="op">%</span> <span class="dv">100</span> <span class="op">!=</span> <span class="dv">0</span>))</span>
@@ -416,7 +416,7 @@
 <p>The <code>+ 1</code> includes 2015. Test 1900 and 2000 to distinguish the two rules. Both are divisible by four, but only 2000 is divisible by 400.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 15 · Handling Repeating Patterns · slides 1–11</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="dictionaries" tabindex="-1">
     <div class="chapter-line">
@@ -490,7 +490,7 @@
 <p>The first loop builds the counts. The second prints <code>up 3</code> and <code>left 1</code>. To ask whether any move occurred three times, test <code>3 in counts.values()</code>.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 64 · Dictionaries · slides 1–22</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="colours" tabindex="-1">
     <div class="chapter-line">
@@ -565,7 +565,7 @@
 <p>In <code>turtle.setworldcoordinates(0, 0, 4, 255)</code> the arguments specify the lower-left and upper-right corners. Place three handles at <code>x = 1, 2, 3</code>. The vertical range now matches a channel, so a handle’s <code>ycor()</code> gives its level directly. The horizontal axis simply identifies the channel. A unit in each direction need not cover the same number of screen pixels.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 54 · Understanding Colours · slides 1–11, 15–17</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="events" tabindex="-1">
     <div class="chapter-line">
@@ -669,7 +669,7 @@
 <p>All three controls exist before any callback runs. <code>turtle.done()</code> enters the event loop. The starting colour is <code>(128, 128, 128)</code>. Dragging red to the top leaves green and blue unchanged, producing <code>(255, 128, 128)</code>. Clamping the position as well as the colour keeps each handle reachable.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 54 · Understanding Colours · slides 7–17</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="records" tabindex="-1">
     <div class="chapter-line">
@@ -706,7 +706,7 @@
 <p><code>split("\t")</code> returns a list of strings. The two names receive <code>fields[0]</code> and <code>fields[1]</code>. Unpacking requires exactly two fields. An empty or nonnumeric field fails at <code>float</code>. Both failures raise <code>ValueError</code>, at different stages. Calling <code>split()</code> without a separator would merge runs of whitespace and could hide a missing field.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 60 · Text and File Handling · slides 1–10, 16–17, 20–23</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="files" tabindex="-1">
     <div class="chapter-line">
@@ -714,7 +714,7 @@
       <a class="permalink" href="#files" aria-label="Link to chapter 09" title="Link to chapter 09"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5-3 2-2a5.7 5.7 0 0 1 8 8l-2 2m-4 4-2 2a5.7 5.7 0 0 1-8-8l2-2"/></svg></a>
     </div>
     <h2>Saving and restoring a puzzle with text files</h2>
-<p>A saved position is useful only if it can be matched to the right piece. In the lecture’s format, line zero belongs to the first turtle, line one to the second and so on. That ordering is part of the data.</p>
+<p>A saved position is useful only if it can be matched to the right piece. In this format, line zero belongs to the first turtle, line one to the second and so on. That ordering is part of the data.</p>
 <section class="topic" id="files-opening-and-closing-a-text-file"><h3>Opening and closing a text file</h3>
 <p><code>open(filename, mode)</code> returns a file object. Its methods read or write that particular file. The variable holding it can have any name. A relative path starts in the running program’s working directory.</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -773,7 +773,7 @@
 <p>Reversing the two rows is a different kind of error. Both rows still parse and the count matches, but the pieces swap places. If pieces can be reordered, give each one a stable key, store it alongside the coordinates and look it up in a dictionary when loading.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 60 · Text and File Handling · slides 11–25</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="states" tabindex="-1">
     <div class="chapter-line">
@@ -808,7 +808,7 @@
 <tbody>
 <tr class="odd">
 <td>Enrolled</td>
-<td>Attend lectures</td>
+<td>Attend class</td>
 <td>Studying</td>
 </tr>
 <tr class="even">
@@ -849,7 +849,7 @@
 <p>For a maze, try a state <code>(row, column, heading)</code>. A turn changes the heading, a legal forward step changes the position, and arrival at the exit ends the run. If two visits to one cell permit different moves, check whether the state needs more information.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 70 · State Diagrams · slides 1–11</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="classes" tabindex="-1">
     <div class="chapter-line">
@@ -873,7 +873,7 @@
 <span id="classes-cb1-8"><a href="#classes-cb1-8" aria-hidden="true" tabindex="-1"></a>tile <span class="op">=</span> Square(<span class="dv">5</span>)</span>
 <span id="classes-cb1-9"><a href="#classes-cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tile.side)        <span class="co"># 5</span></span>
 <span id="classes-cb1-10"><a href="#classes-cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tile.area())      <span class="co"># 25</span></span></code></pre></div>
-<p>Indent the method definitions inside <code>class</code> and their bodies one level further. Calling <code>Square(5)</code> creates an instance and automatically runs its initializer <code>__init__</code>. The lecture calls this the constructor. More precisely, Python has already created the instance when <code>__init__</code> gives it its starting attributes.</p>
+<p>Indent the method definitions inside <code>class</code> and their bodies one level further. Calling <code>Square(5)</code> creates an instance and automatically runs its initializer <code>__init__</code>. Python has already created the instance when <code>__init__</code> gives it its starting attributes.</p>
 <p><code>side</code> is a local parameter. <code>self.side</code> is stored on this particular instance and survives the call. Merely writing <code>side = side</code> would leave the instance without that attribute.</p>
 </section>
 <section class="topic" id="classes-how-a-method-receives-its-object"><h3>How a method receives its object</h3>
@@ -891,7 +891,7 @@
 <p>Two calls create two squares even when the starting side lengths are equal. Assigning <code>alias = first</code> creates a second name for the same square. The method recomputes the area from current state, so changing the side cannot leave an old area stored by mistake.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 74 · Objects · slides 1–20</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="board" tabindex="-1">
     <div class="chapter-line">
@@ -989,9 +989,8 @@
 <p>There are 32 tiles of each colour. The sum of their areas is <code>64 * 50**2</code>, equal to <code>400**2</code>. Counting the objects, checking a row boundary and comparing areas catch different mistakes in the loops.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> 74 · Objects · slides 21–30 · 15 · Handling Repeating Patterns · slides 3–8</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
-        <p class="credit">Study notes for HKUST COMP1021, Introduction to Computer Science, Fall 2024. Based on eight selected lecture decks by David Rossiter, Gibson Lam and Leo Tsui. References use the original slide numbers.</p>
       </div>
     </div>
   </main>

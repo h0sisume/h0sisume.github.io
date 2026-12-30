@@ -1,0 +1,39 @@
+/* Compact labels and quantities must stay readable in a phone-width chapter. */
+.implication .cells table { table-layout: fixed; font: .92rem/1.5 var(--mono); }
+.implication .cells :is(th, td) { min-width: 0; padding: 9px 1px; text-align: center; }
+.implication .cells th:nth-child(-n+2) { width: 12%; }
+.implication .diff { background: #432c34; color: #ffd7aa; }
+:is(.implication, .breadth) .controls select { width: auto; max-width: 100%; }
+:is(.pascal, .overlap) .controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 200px;
+}
+:is(.pascal, .overlap) input[type="range"] {
+  flex: 1;
+  min-width: 64px;
+  accent-color: var(--lavender);
+  margin: 0;
+  padding: 0;
+}
+:is(.pascal, .breadth) .cells svg { max-width: 400px; width: 100%; margin: auto; }
+:is(.pascal, .breadth) circle { fill: #191426; stroke: #7d669e; }
+:is(.pascal, .breadth) text { fill: var(--ink); font: 16px var(--mono); text-anchor: middle; }
+.breadth text { font-size: 18px; }
+:is(.pascal, .breadth) .parent circle { stroke: #85ecd6; stroke-width: 2.5; }
+:is(.pascal, .breadth) .chosen circle { fill: var(--lavender); stroke: var(--lavender); }
+:is(.pascal, .breadth) .chosen text { fill: #18072d; }
+.breadth line { stroke: #9680b3; stroke-width: 2; }
+.breadth .route { stroke: #85ecd6; stroke-width: 5; }
+.overlap .cells { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 400px; margin-inline: auto; }
+.overlap .cells span { padding-block: 7px; }
+.overlap [data-mark="A"] { background: #2c1e44; color: var(--lavender); }
+.overlap [data-mark="AG"] { background: var(--lavender); color: #18072d; }
+.overlap [data-mark="G"] { background: #113331; color: #85ecd6; }
+.overlap [data-mark="–"] { background: #100c1e; color: var(--quiet); }
+@media (max-width: 420px) {
+  .implication .cells table { font-size: .76rem; }
+  .implication .controls label { display: grid; gap: 6px; }
+  .implication .controls select { margin-left: 0; }
+}

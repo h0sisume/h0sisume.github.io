@@ -1,6 +1,8 @@
 import { expect } from '@playwright/test';
 import { test } from './browser.mjs';
 import { courses } from './site.mjs';
+import { scenarios as compLabs } from './comp-labs.mjs';
+import { scenarios as mathLabs } from './math-labs.mjs';
 
 async function advance(lab, steps, name = 'Next') {
   const button = lab.getByRole('button', { name, exact: true });
@@ -9,6 +11,49 @@ async function advance(lab, steps, name = 'Next') {
 
 // Check the effect of each interaction, including cases where the demo must reset.
 const scenarios = {
+  ...compLabs,
+  ...mathLabs,
+  async implication(lab) {
+    const rule = lab.getByRole('combobox');
+    await expect(lab.locator('.diff')).toHaveCount(2);
+    await rule.selectOption({ label: 'Contrapositive' });
+    await expect(lab.locator('.diff')).toHaveCount(0);
+    await expect(lab.locator('output')).toContainText('All 4 rows agree');
+    await rule.selectOption({ label: 'Inverse' });
+    await expect(lab.locator('output')).toContainText('2 disagreements');
+  },
+  async pascal(lab) {
+    const players = lab.getByRole('slider', { name: 'Players' });
+    const size = lab.getByRole('slider', { name: 'Team size' });
+    await expect(lab.locator('output')).toContainText('6 with Mei + 4 without = 10');
+    await players.fill('2');
+    await expect(size).toHaveValue('2');
+    await expect(lab.locator('.chosen text')).toHaveText('1');
+    await size.press('Home');
+    await expect(lab.locator('output')).toContainText('0 with Mei + 1 without = 1');
+  },
+  async overlap(lab) {
+    const both = lab.getByRole('slider');
+    await both.press('Home');
+    await expect(lab.locator('output')).toContainText('Neither 0');
+    await both.press('End');
+    await expect(lab.locator('output')).toContainText('Neither 8');
+    await expect(lab.locator('[data-mark="AG"]')).toHaveCount(9);
+    await expect(lab.locator('[data-mark]')).toHaveCount(20);
+  },
+  async breadth(lab) {
+    const result = lab.locator('output');
+    await advance(lab, 3);
+    await expect(result).toContainText('Queue: D E');
+    await advance(lab, 1);
+    await expect(result).toContainText('A → B → D → F (3 stops)');
+    await advance(lab, 1, 'Back');
+    await expect(lab.locator('.route')).toHaveCount(0);
+    await lab.getByRole('combobox').selectOption({ label: 'Z to A' });
+    await advance(lab, 6);
+    await expect(result).toContainText('A → C → E → F (3 stops)');
+    await expect(lab.getByRole('button', { name: 'Next' })).toBeDisabled();
+  },
   async cycle(lab) {
     const time = lab.getByRole('slider', { name: 'Time' });
     await time.fill('0');
@@ -221,6 +266,9 @@ const scenarios = {
     await expect(lab.locator('g.hit text')).toHaveText('50');
     await expect(lab.locator('svg text')).toHaveCount(8);
     await expect(lab.locator('output')).toContainText('Relink 55');
+    await advance(lab, 1, 'Reset');
+    await expect(lab.locator('g.hit text')).toHaveText('40');
+    await expect(lab.locator('svg text')).toHaveCount(9);
   },
   async probing(lab) {
     await advance(lab, 4);
@@ -228,6 +276,9 @@ const scenarios = {
     await lab.getByRole('combobox').selectOption('double');
     await advance(lab, 4);
     await expect(lab.locator('.cells b').nth(6)).toHaveText('49');
+    await advance(lab, 1, 'Reset');
+    await expect(lab.getByRole('combobox')).toHaveValue('double');
+    await expect(lab.locator('output')).toContainText('0/8 · All slots are empty');
   },
   async rebuild(lab) {
     await lab.getByRole('combobox').selectOption('bulb.h');
@@ -237,16 +288,30 @@ const scenarios = {
   },
 };
 
+// Each lab has its own controls. Reuse the large document across its scenarios.
 for (const { title, path, demos } of courses) {
-  for (const [heading, key] of Object.entries(demos)) {
-    test(`${title} demo – ${heading}`, async ({ page }) => {
-      await page.goto('/' + path);
-      const topic = page.locator(`[data-demo="${key}"]`);
-      await expect(topic.locator('h3')).toHaveText(heading);
-      const lab = topic.getByRole('group');
-      await expect(lab).toBeVisible();
-      expect(scenarios[key], 'Add a scenario for ' + key).toBeDefined();
-      await scenarios[key](lab);
-    });
-  }
+  test(title + ' interactive examples', async ({ page }) => {
+    await page.goto('/' + path);
+    await expect(page.locator('.lab')).toHaveCount(Object.keys(demos).length);
+    for (const [heading, key] of Object.entries(demos)) {
+      await test.step(heading, async () => {
+        const topic = page.locator(`[data-demo="${key}"]`);
+        await expect(topic.locator('h3')).toHaveText(heading);
+        const lab = topic.getByRole('group');
+        await expect(lab).toBeVisible();
+        await expect(lab).toHaveAccessibleName(/.+/);
+        const output = lab.locator('output[aria-live="polite"]');
+        const initial = await output.textContent();
+        expect(initial).toBeTruthy();
+        expect(scenarios[key], 'Add a scenario for ' + key).toBeDefined();
+        await scenarios[key](lab);
+        const reset = lab.getByRole('button', { name: 'Reset', exact: true });
+        // These traces restart the current choice, verified within their scenarios.
+        if (!['record', 'bst', 'probing'].includes(key) && await reset.count()) {
+          await reset.click();
+          await expect(output).toHaveText(initial);
+        }
+      });
+    }
+  });
 }

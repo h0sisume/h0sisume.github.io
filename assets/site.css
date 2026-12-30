@@ -63,11 +63,28 @@ body {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: center bottom / 100% 100% no-repeat url("night.webp");
+  /* Keep both geometric prints proportional, leaving the centre clear at any ratio. */
+  --west: min(58vw, 92vh);
+  --east: min(40vw, 64vh);
+  --east-top: max(0px, var(--bar) + var(--top) + 16px - var(--east) * .3);
+  background:
+    url("orbit-west.svg") left bottom / var(--west) auto no-repeat,
+    url("orbit-east.svg") right top var(--east-top) / var(--east) auto no-repeat,
+    radial-gradient(ellipse at 4% 104%, #361762, transparent 52%),
+    radial-gradient(ellipse at 95% 18%, #1e103d, transparent 44%),
+    #090613;
   pointer-events: none;
 }
-@media (max-aspect-ratio: 4/5) {
-  .sky { background-image: url("night-portrait.webp"); }
+.inside .sky {
+  /* The course illustration occupies the top right on interior pages. */
+  --east-top: max(300px, 34vh);
+  opacity: .48;
+}
+@media (max-aspect-ratio: 1/1) {
+  .sky {
+    --west: min(104vw, 60vh);
+    --east: min(72vw, 45vh);
+  }
 }
 
 .skip {

@@ -207,10 +207,10 @@
 <span id="const-cb4-3"><a href="#const-cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> total<span class="op">{};</span></span>
 <span id="const-cb4-4"><a href="#const-cb4-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> n <span class="op">:</span> marks<span class="op">)</span> total <span class="op">+=</span> n<span class="op">;</span>   <span class="co">// 21</span></span></code></pre></div>
 <p>Braces initialize scalars, references, arrays and class objects. <code>int n{2.7};</code> rejects narrowing, while <code>int n = 2.7;</code> truncates. <code>char s[]{"hi"};</code> includes the terminating zero. An explicit character list needs its own terminator if used as a C string.</p>
-<p>In a range loop, <code>T</code> copies each element, <code>T&amp;</code> edits it in place and <code>const T&amp;</code> reads without copying. A braced sequence such as <code>{2, 5, 9}</code> also works with <code>&lt;initializer_list&gt;</code>. The course requires explicit variable types even where C++ could deduce them with <code>auto</code>.</p>
+<p>In a range loop, <code>T</code> copies each element, <code>T&amp;</code> edits it in place and <code>const T&amp;</code> reads without copying. A braced sequence such as <code>{2, 5, 9}</code> also works with <code>&lt;initializer_list&gt;</code>. In <code>for (const auto&amp; item : items)</code>, the compiler deduces the element type and the loop reads each item by reference.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Review and const</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="lifetime" tabindex="-1">
     <div class="chapter-line">
@@ -329,7 +329,7 @@
 <p>A delete expression calls the appropriate destructor or destructors and then releases the allocation. A destructor alone performs cleanup. The compiler-generated destructor already destroys class members, but destroying a raw pointer leaves its target untouched. Losing the last handle to an unreleased allocation leaks memory. Prefer direct members or resource-owning types so ordinary destruction performs cleanup automatically.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Constructors and Destructors · Initialization and member order</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="copying" tabindex="-1">
     <div class="chapter-line">
@@ -468,7 +468,7 @@
 <p>In C++11 both forms of elision were optional. With GCC, compare traces using <code>-fno-elide-constructors</code>. It can disable optional NRVO, but the C++17 direct construction rule remains. Returning a reference to <code>local</code> instead would leave a dangling reference when the function ends.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Constructors and Destructors · Copying, assignment and elision</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="static" tabindex="-1">
     <div class="chapter-line">
@@ -576,7 +576,7 @@
 <p>Assuming valid times within a day, <code>Time::fromHHMM(123)</code> means 1 hour 23 minutes, or 83 minutes. <code>Time::fromMinutes(123)</code> means 2 hours 3 minutes. The names make the intended interpretation visible at the call site.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Static Methods and Data · Tutorial 5</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="inheritance" tabindex="-1">
     <div class="chapter-line">
@@ -703,7 +703,7 @@
 <p>If a derived class declares <code>label(int)</code>, unqualified lookup there stops at that name. Even the base’s zero-argument <code>label()</code> is hidden. Write <code>r.Member::label()</code> to select the base function explicitly, or put <code>using Member::label;</code> in the derived class to bring the base candidates into its overload set. A derived data member with the same name as a base field creates separate storage. It does not replace the original.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Inheritance · Substitution, construction and access</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="dispatch" tabindex="-1">
     <div class="chapter-line">
@@ -825,7 +825,7 @@
 <p><code>typeid(p)</code> describes the pointer type. <code>typeid(*p)</code> reports the dynamic object type when the pointed-to class is polymorphic, meaning it has at least one virtual function. In that case a null <code>p</code> causes <code>std::bad_typeid</code>. For non-polymorphic expressions the static type suffices. Compare the <code>std::type_info</code> results directly. The string returned by <code>.name()</code> is implementation-dependent.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Inheritance · Virtual functions, RTTI and abstract classes</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="move" tabindex="-1">
     <div class="chapter-line">
@@ -968,7 +968,7 @@
 </ul>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Move Semantics</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="ownership" tabindex="-1">
     <div class="chapter-line">
@@ -1129,7 +1129,7 @@
 <p><strong>Search tree.</strong> Give the root and each child a <code>unique_ptr&lt;Node&gt;</code>. A separate <code>shared_ptr&lt;T&gt;</code> payload lets <code>find</code> or <code>remove</code> return a value that survives erasure of its node. Preserve the ordering key while it is stored. A comparator of type <code>std::function&lt;int(const T&amp;, const T&amp;)&gt;</code> can report negative, zero or positive for left, equivalent or right. Ignore equivalent insertions. Recursing on a <code>unique_ptr&lt;Node&gt;&amp;</code> lets insertion and removal replace the owning link itself. When replacing a node with one child, first move the old owner into a local, just as in <code>pop_front</code>. For two children, save the removed payload, copy the successor’s shared pointer into the node and erase the successor. Count nodes recursively with <code>1 + size(left) + size(right)</code>, returning zero for an empty subtree.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Tutorial 8 · Smart Pointers in C++</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="modern" tabindex="-1">
     <div class="chapter-line">
@@ -1139,7 +1139,7 @@
     <h2>Modern C++ types and library tools</h2>
 <p>When a function returns an array element, does the caller get a copy or the original slot? In C++14 a single change from <code>auto</code> to <code>decltype(auto)</code> can change the answer. Work out the type of the expression before deciding who may safely change it.</p>
 <blockquote>
-<p><strong>Reading the examples.</strong> The lambda lecture rules out <code>auto</code> for coursework. Tutorials 6 and 7 use it to explain the standard. The examples in this chapter illustrate those language rules. C++17 mode supports all of them.</p>
+<p><strong>Running the examples.</strong> Compile in C++17 mode to try all the type deduction rules in this chapter.</p>
 </blockquote>
 <section class="topic" id="modern-scoped-enumerations"><h3>Scoped enumerations</h3>
 <p>An ordinary <code>enum Colour { Red, Green = 3, Blue };</code> introduces names into its enclosing scope. The values are 0, 3 and 4. Another unscoped <code>Green</code> there conflicts, and a colour can accidentally enter arithmetic via an implicit integral conversion.</p>
@@ -1264,7 +1264,7 @@
 </ul>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Tutorials 6 and 7 · Useful Modern C++ Features</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="callables" tabindex="-1">
     <div class="chapter-line">
@@ -1363,7 +1363,7 @@
 <p>The capture default comes first. It applies to variables that require capture, so an unused local does not automatically become part of the closure. An explicit list must include every local the body needs to capture. Globals and local statics can be accessed directly.</p>
 </section>
 <section class="topic" id="callables-trace-captured-state-across-calls"><h3>Trace captured state across calls</h3>
-<p>A plain function pointer cannot hold captured state. Here <code>std::function&lt;int(int)&gt;</code> stores a callable with the declared interface. It lets us name the variable without writing <code>auto</code>, which the course disallows in submitted code. Each lambda expression has its own unnamed closure type.</p>
+<p>A plain function pointer cannot hold captured state. Here <code>std::function&lt;int(int)&gt;</code> stores a callable with the declared interface. This lets us specify the parameter and return types explicitly. Each lambda expression has its own unnamed closure type.</p>
 <div class="sourceCode" id="callables-cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="callables-cb3-1"><a href="#callables-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;functional&gt;</span></span>
 <span id="callables-cb3-2"><a href="#callables-cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="callables-cb3-3"><a href="#callables-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> trace<span class="op">()</span> <span class="op">{</span></span>
@@ -1433,7 +1433,7 @@
 </blockquote>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Lambda Expressions and Function Pointers · STL</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="templates" tabindex="-1">
     <div class="chapter-line">
@@ -1555,7 +1555,7 @@
 <p>Class template member bodies are generally instantiated on demand. A list can hold an object without a stream insertion operator until code tries to use a member that prints it. Check the operation named by the diagnostic and the actual type substituted there.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Generic Programming, pp. 1–27, 71–77</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="operators" tabindex="-1">
     <div class="chapter-line">
@@ -1677,7 +1677,7 @@
 <p>Prefer the narrowest grant that serves the interface. A friend can bypass every validation rule that ordinary callers must follow.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Generic Programming, pp. 28–70</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="containers" tabindex="-1">
     <div class="chapter-line">
@@ -1844,7 +1844,7 @@
 <p>In <code>([)]</code>, the first closing parenthesis needs <code>(</code> but finds <code>[</code>. Equal counts alone miss this error. The final emptiness test also rejects an unfinished input like <code>(()</code>. Each bracket is pushed or popped at most once, giving linear time and at most linear extra storage.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Standard Template Library, pp. 1–25</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="iterators" tabindex="-1">
     <div class="chapter-line">
@@ -2022,7 +2022,7 @@
 </table></div>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Standard Template Library, pp. 26–54</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="trees" tabindex="-1">
     <div class="chapter-line">
@@ -2159,7 +2159,7 @@
 <p>Search, insertion, deletion and either extreme take <code>O(h + 1)</code> time. Random insertion order of distinct keys gives expected logarithmic search time. Sorted insertion creates a chain and building it costs quadratic time. A balanced variant such as an AVL tree maintains logarithmic height even under adversarial insertion orders.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Trees, Binary Trees, and Binary Search Trees</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="hashing" tabindex="-1">
     <div class="chapter-line">
@@ -2325,7 +2325,7 @@
 <p>Allocate a fresh table, often near twice the capacity when growing, and reinsert only active entries using the new modulus. Copying old positions would break lookup. A rebuild at the same capacity can clear accumulated tombstones. With well-distributed hashes, rebuilding a reasonably loaded table costs expected linear time. Geometric growth spreads these costs over many insertions, giving expected amortized constant time per insertion for fixed-size keys.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Hashing</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="namespaces" tabindex="-1">
     <div class="chapter-line">
@@ -2409,7 +2409,7 @@
 <p>This also explains why a stream operator defined alongside a class can be found in <code>std::cout &lt;&lt; track</code>. A related generic idiom is <code>using std::swap; swap(a, b);</code>. The declaration supplies a fallback and lookup can find a swap specialized for the argument types in their own namespace.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Namespace · Tutorial 4</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="make" tabindex="-1">
     <div class="chapter-line">
@@ -2540,7 +2540,7 @@
 <p>The build-time library path and the loader's runtime search path are separate. A successful link can still be followed by a missing-library error at launch.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Separate Compilation and Makefile · Tutorial 1</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="debugging" tabindex="-1">
     <div class="chapter-line">
@@ -2548,7 +2548,7 @@
       <a class="permalink" href="#debugging" aria-label="Link to chapter 19" title="Link to chapter 19"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 15 6-6m-5-3 2-2a5.7 5.7 0 0 1 8 8l-2 2m-4 4-2 2a5.7 5.7 0 0 1-8-8l2-2"/></svg></a>
     </div>
     <h2>Linux and debugging</h2>
-<p>The prime generator from the tutorial stops after its first line. Fixing the loop gets it moving, yet it still calls 121 prime. Treat a hang, an incorrect answer and an invalid memory access as separate observations. Each needs a test that can expose its cause.</p>
+<p>A faulty prime generator stops after its first line. Fixing the loop gets it moving, yet it still calls 121 prime. Treat a hang, an incorrect answer and an invalid memory access as separate observations. Each needs a test that can expose its cause.</p>
 <section class="topic" id="debugging-know-which-machine-owns-the-files"><h3>Know which machine owns the files</h3>
 <p>The lab uses AlmaLinux, a Linux distribution. Windows normally has drive letters, backslashes and <code>.exe</code> files. Linux paths use <code>/</code> and start from a single root. A leading dot hides a file in ordinary directory listings. Executability depends on permissions. Case matters on typical Linux filesystems.</p>
 <div class="table-wrap" tabindex="0"><table>
@@ -2585,7 +2585,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>For an assigned server, substitute your own account and host in <code>ssh user@host</code>. Verify the server fingerprint against the lab's trusted instructions before accepting a new key. A shell opened by SSH runs commands on the remote machine.</p>
+<p>For an assigned server, substitute your own account and host in <code>ssh user@host</code>. Verify the server fingerprint against a trusted copy from the server administrator before accepting a new key. A shell opened by SSH runs commands on the remote machine.</p>
 <ul>
 <li>Run <code>scp -r project user@host:course/</code> locally to upload a folder to an existing remote directory. For a download, reverse the direction, for example <code>scp user@host:course/result.txt .</code>. A file transfer copies data once.</li>
 <li>In VS Code use <strong>Remote – SSH → Connect to Host</strong>, check the remote indicator and open the remote folder. The first connection installs the editor's server component. Close the remote connection when finished. If storage is limited, its uninstall command removes that component for later reinstallation.</li>
@@ -2594,7 +2594,7 @@
 <p>If <code>prime</code> gives “command not found”, use <code>./prime</code> to bypass the command search path. If that fails, check <code>pwd</code>, <code>ls -l</code> and the latest build output. For a trusted executable you own that lacks its execute bit, <code>chmod +x prime</code> grants it. A file built for a different operating system may need recompilation.</p>
 </section>
 <section class="topic" id="debugging-connect-the-build-task-to-the-debugger"><h3>Connect the build task to the debugger</h3>
-<p>A single source file may work with the editor's quick debug command. A multi-file program needs the executable linked from <strong>all</strong> its sources. For the tutorial project those include the driver, the primality test and the generator class.</p>
+<p>A single source file may work with the editor's quick debug command. A multi-file program needs the executable linked from <strong>all</strong> its sources. For this project, include the driver, the primality test and the generator class.</p>
 <ol type="1">
 <li>Check the debugger on the machine doing the work. Try <code>which gdb</code> and <code>gdb --help</code> on Linux, <code>where.exe gdb</code> on Windows or <code>which lldb</code> on macOS.</li>
 <li>In <code>.vscode/tasks.json</code> give the compilation task a label, a working directory and a command such as <code>make debug</code> if the project defines that target. Compile with <code>-g</code> for line information and <code>-O0</code> for easy stepping.</li>
@@ -2649,7 +2649,7 @@
 <span id="debugging-cb2-2"><a href="#debugging-cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-fsanitize</span><span class="op">=</span>address,leak,undefined <span class="dt">\</span></span>
 <span id="debugging-cb2-3"><a href="#debugging-cb2-3" aria-hidden="true" tabindex="-1"></a>    main.cpp prime.cpp primeGenerator.cpp <span class="at">-o</span> checked</span>
 <span id="debugging-cb2-4"><a href="#debugging-cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">./checked</span></span></code></pre></div>
-<p>The tutorial's <code>make leak</code> is a project-specific shortcut. Inspect its recipe. AddressSanitizer checks accesses such as out-of-bounds reads and use after free. LeakSanitizer looks for unreachable allocations. UndefinedBehaviorSanitizer detects selected errors such as signed integer overflow.</p>
+<p>A target such as <code>make leak</code> is a project-specific shortcut. Inspect its recipe. AddressSanitizer checks accesses such as out-of-bounds reads and use after free. LeakSanitizer looks for unreachable allocations. UndefinedBehaviorSanitizer detects selected errors such as signed integer overflow.</p>
 <ul>
 <li>For a <strong>heap-buffer-overflow</strong>, locate the first frame in your code, identify the bad read or write, then compare its index with the allocation size. In a generator holding <code>count</code> primes, <code>printEntry(count)</code> would be one entry too far for a zero-based interface.</li>
 <li>For a <strong>leak</strong>, find the allocation trace, then identify the owner and the missing cleanup path. If a constructor allocates an array, inspect destruction and copying. A <code>std::vector&lt;int&gt;</code> member can manage that storage directly.</li>
@@ -2658,9 +2658,8 @@
 <p>An independent Linux check is <code>valgrind --leak-check=full ./prime</code> with an ordinary debug build. On macOS, <code>leaks --atExit -- ./prime</code> is another option. Use separate runs and uninstrumented binaries for these alternatives. Tool availability depends on the platform.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Tutorial 2 · Linux and CS Lab 2 Machines · Tutorial 3 · Debugging with VS Code</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
-        <p class="credit">Study notes based on HKUST COMP2012, Object-Oriented Programming and Data Structures, Fall 2026. Lectures by Cecia Chan and Brian Mak. Tutorials by Tsz Ho Li, Lok Sang Poon, Xiaoxiao Jiang, Jian Lin, Xiaochen Ma, Yu Hang Chow, Tsz Tou Chui and Maxime Mulder.</p>
       </div>
     </div>
   </main>

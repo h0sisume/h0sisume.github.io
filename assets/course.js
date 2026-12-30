@@ -161,3 +161,32 @@ function mountCourseDemo(id, title, body) {
     controls: lab.querySelector('.controls'),
   };
 }
+
+// Live controls share a reset path, including sliders whose upper bound can change.
+function mountExperiment(id, title, hint, controls, draw) {
+  const ui = mountCourseDemo(id, title, `<p>${hint}</p>`);
+  if (!ui) return;
+  ui.controls.innerHTML = controls + '<button type="button">Reset</button>';
+  const fields = [...ui.controls.querySelectorAll('input, select')];
+  const defaults = fields.map(field => ({ value: field.value, max: field.max }));
+  const render = () => draw(ui, ...fields);
+  ui.controls.addEventListener('input', render);
+  ui.controls.querySelector('button').onclick = () => {
+    fields.forEach((field, i) => {
+      if (field.type === 'range') field.max = defaults[i].max;
+      field.value = defaults[i].value;
+    });
+    render();
+  };
+  render();
+}
+
+function mountSliderPlot(id, title, hint, sliders, draw) {
+  const controls = sliders.map(([name, min, max, value, step = 1]) =>
+    `<label>${name}<input type="range" min="${min}" max="${max}" value="${value}" step="${step}"></label>`
+  ).join('');
+  mountExperiment(id, title, hint, controls, (ui, ...fields) => {
+    ui.lab.classList.add('plot');
+    ui.output.textContent = draw(ui, ...fields.map(field => field.valueAsNumber));
+  });
+}

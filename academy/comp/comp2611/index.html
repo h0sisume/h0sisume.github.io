@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="../../../assets/sections.css">
   <link rel="stylesheet" href="../../../assets/course.css">
   <link rel="stylesheet" href="../../../assets/math.css">
+  <link rel="stylesheet" href="../../../assets/comp-labs.css">
   <script defer src="../../../assets/course.js"></script>
+  <script defer src="../../../assets/comp2611.js"></script>
   <script defer src="../../../assets/page-index.js"></script>
   <script defer src="../../../assets/site.js"></script>
 </head>
@@ -95,10 +97,9 @@
 <section class="topic" id="organization-the-machine-below-a-program"><h3>The machine below a program</h3>
 <p>The five broad components are input, output, memory, a processor datapath and processor control. The datapath contains registers, ALUs, multiplexers and memories. Control interprets the current instruction and commands those elements. Compilers translate high-level languages, operating systems manage I/O, memory and scheduling, and the ISA defines the boundary visible to both.</p>
 <p>Computer classes trade cost, performance, capacity, reliability and power differently. Moore’s-law-style technology improvements make new applications feasible, but architecture still follows the common-case-fast principle and uses abstraction to manage complexity.</p>
-<p><em>Course material — Introduction · pp. 1–30</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Introduction · pp. 1–30</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="logic" tabindex="-1">
     <div class="chapter-line">
@@ -115,10 +116,9 @@
 <p>A one-bit half adder has sum and carry</p>
 <p><span class="formula block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>=</mo><mi>A</mi><mo>⋅</mo><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">S=A\oplus B,\qquad C=A\cdot B.</annotation></semantics></math></span></p>
 <p>The sum is true for exactly one true input, while the carry is true when both inputs are true. Larger arithmetic circuits are built by composing this idea with gates and storage.</p>
-<p><em>Course material — Digital Logic · pp. 1–20</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Digital Logic · pp. 1–20</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="combinational" tabindex="-1">
     <div class="chapter-line">
@@ -135,10 +135,9 @@
 </section>
 <section class="topic" id="combinational-k-maps-and-simplification"><h3>K-maps and simplification</h3>
 <p>Karnaugh maps arrange minterms in Gray-code order. Group adjacent 1-cells in powers of two, including wraparound edges. Larger groups remove more variables and produce simpler, cheaper circuits. The best grouping can be non-unique while still yielding equivalent minimal expressions.</p>
-<p><em>Course material — Digital Logic · pp. 21–39</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Digital Logic · pp. 21–39</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="sequential" tabindex="-1">
     <div class="chapter-line">
@@ -153,10 +152,9 @@
 </section>
 <section class="topic" id="sequential-timing-and-state-transitions"><h3>Timing and state transitions</h3>
 <p>A shared periodic clock coordinates when state elements accept values and when combinational logic is allowed to settle. Clock period, rising and falling edges, setup time and propagation delay determine safe operation. The processor is therefore a repeated transition from one registered state to the next, with combinational datapath logic between storage elements.</p>
-<p><em>Course material — Digital Logic · pp. 40–59</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Digital Logic · pp. 40–59</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="integers" tabindex="-1">
     <div class="chapter-line">
@@ -172,12 +170,45 @@
 <p>Sign extension copies the sign bit into newly added high positions and preserves a signed value. Zero extension fills new positions with zero and is appropriate for unsigned values and logical bit patterns. Overflow occurs when an exact result lies outside the representable range. Hardware keeps only the low <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math></span> bits, so software or an exception mechanism must handle the lost information.</p>
 <p>For signed addition, overflow occurs when equal-sign operands produce a result with the opposite sign. For signed subtraction <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x-y</annotation></semantics></math></span>, overflow occurs when <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math></span> have different signs and the result’s sign differs from <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math></span>.</p>
 </section>
+<section class="topic" id="integers-separating-carry-from-signed-overflow" data-demo="carry"><h3>Separating carry from signed overflow</h3>
+<p>Consider a four-bit adder. Unsigned operands range from <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span> to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math></span>, while the same bits interpreted in two's complement range from <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math></span> to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math></span>. The circuit keeps the low four bits and reports the carry out separately.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Input patterns</th>
+<th>Stored bits</th>
+<th>Unsigned sum</th>
+<th>Signed sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0111 + 0001</code></td>
+<td><code>1000</code></td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">7+1=8</annotation></semantics></math></span> fits</td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">7+1=8</annotation></semantics></math></span> overflows to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">-8</annotation></semantics></math></span></td>
+</tr>
+<tr class="even">
+<td><code>1111 + 0001</code></td>
+<td><code>0000</code></td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">15+1=16</annotation></semantics></math></span> carries</td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-1+1=0</annotation></semantics></math></span> fits</td>
+</tr>
+<tr class="odd">
+<td><code>1000 + 1000</code></td>
+<td><code>0000</code></td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">8+8=16</annotation></semantics></math></span> carries</td>
+<td><span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn><mo>−</mo><mn>8</mn><mo>=</mo><mo>−</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">-8-8=-16</annotation></semantics></math></span> overflows to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In the first row, a carry travels into the sign bit and stops there. In the second, a carry enters the sign bit and another leaves it. <strong>Signed overflow</strong> is the exclusive OR of those two carries. Only the carry leaving the sign bit determines unsigned overflow.</p>
+</section>
 <section class="topic" id="integers-byte-oriented-data"><h3>Byte-oriented data</h3>
 <p>Characters are commonly stored as unsigned bytes using ASCII. A word stored in memory occupies consecutive byte addresses. Endianness determines whether the most significant or least significant byte receives the lowest address, while the word’s numerical value remains the same after a correct load.</p>
-<p><em>Course material — Data Representation · pp. 1–15</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Data Representation · pp. 1–15</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="floating-point" tabindex="-1">
     <div class="chapter-line">
@@ -188,15 +219,23 @@
 <p>Floating point represents a normalized binary number as</p>
 <p><span class="formula block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>s</mi></msup><msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mi>.</mi><mi>f</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msub><mo>×</mo><msup><mn>2</mn><mrow><mi>e</mi><mo>−</mo><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">(-1)^s(1.f)_2\times2^{e-\mathrm{bias}}.</annotation></semantics></math></span></p>
 <p>Single precision uses 32 bits split into sign <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></span>, exponent <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math></span> and fraction <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>23</mn><annotation encoding="application/x-tex">23</annotation></semantics></math></span>, with bias <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>127</mn><annotation encoding="application/x-tex">127</annotation></semantics></math></span>. It provides about seven decimal digits and a normalized scale near <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>38</mn></mrow></msup><annotation encoding="application/x-tex">10^{-38}</annotation></semantics></math></span> to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>38</mn></msup><annotation encoding="application/x-tex">10^{38}</annotation></semantics></math></span>. Double precision uses <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>11</mn><mo>+</mo><mn>52</mn></mrow><annotation encoding="application/x-tex">1+11+52</annotation></semantics></math></span> bits, bias <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1023</mn><annotation encoding="application/x-tex">1023</annotation></semantics></math></span>, about sixteen digits, and a scale near <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mo>−</mo><mn>308</mn></mrow></msup><annotation encoding="application/x-tex">10^{-308}</annotation></semantics></math></span> to <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>308</mn></msup><annotation encoding="application/x-tex">10^{308}</annotation></semantics></math></span>.</p>
+<section class="topic" id="floating-point-encoding-a-negative-fraction"><h3>Encoding a negative fraction</h3>
+<p>Encode <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6.5</mn></mrow><annotation encoding="application/x-tex">-6.5</annotation></semantics></math></span> in single precision. The magnitude <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6.5</mn><annotation encoding="application/x-tex">6.5</annotation></semantics></math></span> is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mn>110.1</mn><mn>2</mn></msub><annotation encoding="application/x-tex">110.1_2</annotation></semantics></math></span> because the last bit contributes one half. Normalising gives <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1.101</mn><mn>2</mn></msub><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1.101_2\times 2^2</annotation></semantics></math></span>.</p>
+<ol type="1">
+<li>The sign is <code>1</code>.</li>
+<li>The stored exponent is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>127</mn><mo>=</mo><mn>129</mn></mrow><annotation encoding="application/x-tex">2+127=129</annotation></semantics></math></span>, or <code>10000001</code> in binary.</li>
+<li>Drop the leading one. Store <code>101</code> followed by twenty zero bits.</li>
+</ol>
+<p>Joining the fields gives <code>1 10000001 10100000000000000000000</code>, or <code>0xC0D00000</code>. As a check, decoding the fraction restores <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo>=</mo><mn>1.625</mn></mrow><annotation encoding="application/x-tex">1+1/2+1/8=1.625</annotation></semantics></math></span>. Multiplying by <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mn>2</mn></msup><annotation encoding="application/x-tex">2^2</annotation></semantics></math></span> and applying the sign gives <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>6.5</mn></mrow><annotation encoding="application/x-tex">-6.5</annotation></semantics></math></span> exactly.</p>
+</section>
 <section class="topic" id="floating-point-special-encodings"><h3>Special encodings</h3>
 <p>The leading normalized <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math></span> is implicit, so the fraction field stores only the part after the binary point. An exponent of all zeros represents zero or a subnormal number, where the hidden bit is zero. An all-ones exponent represents infinity when the fraction is zero and NaN when the fraction is nonzero. Subnormals extend the range near zero gradually.</p>
 </section>
 <section class="topic" id="floating-point-accuracy-and-exceptions"><h3>Accuracy and exceptions</h3>
 <p>Floating point has finite precision, so rounding is unavoidable. Alignment, normalization and rounding can overflow an exponent or underflow toward zero. Guard, round and sticky bits preserve extra information during intermediate operations. IEEE 754 standardizes layouts, exceptional values and rounding modes so numerical programs are portable.</p>
-<p><em>Course material — Data Representation · pp. 16–38</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Data Representation · pp. 16–38</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="alu" tabindex="-1">
     <div class="chapter-line">
@@ -210,10 +249,9 @@
 <section class="topic" id="alu-alu-operations"><h3>ALU operations</h3>
 <p>A MIPS ALU selects AND, OR, addition, subtraction or set-on-less-than. Subtraction inverts the second input and sets the least-significant carry-in to one. SLT uses the sign of the subtraction result. A zero detector supports equality branches. Typical ALU control codes are AND <code>0000</code>, OR <code>0001</code>, ADD <code>0010</code>, SUB <code>0110</code> and SLT <code>0111</code>.</p>
 <p>Signed <code>add</code>, <code>addi</code> and <code>sub</code> trap on overflow. <code>addu</code>, <code>addiu</code> and <code>subu</code> perform the same bit operations while ignoring overflow. Signed and unsigned comparisons interpret the same bit pattern differently, so MIPS provides <code>slt</code> and <code>sltu</code> forms.</p>
-<p><em>Course material — Arithmetic · pp. 1–28</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Arithmetic · pp. 1–28</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="multiply-divide" tabindex="-1">
     <div class="chapter-line">
@@ -227,10 +265,9 @@
 <p>Restoring division repeatedly shifts the partial remainder, subtracts the divisor, and restores when the subtraction becomes negative. The invariant is</p>
 <p><span class="formula block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">dividend</mtext><mo>=</mo><mtext mathvariant="normal">quotient</mtext><mo>×</mo><mtext mathvariant="normal">divisor</mtext><mo>+</mo><mtext mathvariant="normal">remainder</mtext><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{dividend}=\text{quotient}\times\text{divisor}+\text{remainder}.</annotation></semantics></math></span></p>
 <p>For signed division, the quotient sign is the XOR of operand signs and a nonzero remainder has the dividend’s sign. MIPS <code>div</code> and <code>divu</code> place the quotient in <code>Lo</code> and the remainder in <code>Hi</code>.</p>
-<p><em>Course material — Arithmetic · pp. 29–59</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Arithmetic · pp. 29–59</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="fp-arithmetic" tabindex="-1">
     <div class="chapter-line">
@@ -242,10 +279,9 @@
 <section class="topic" id="fp-arithmetic-mips-floating-point-support"><h3>MIPS floating-point support</h3>
 <p>MIPS uses coprocessor 1 registers <code>$f0</code>, <code>$f1</code>, and so on. <code>lwc1</code> and <code>swc1</code> transfer single-precision values. The suffix <code>.s</code> selects single precision and <code>.d</code> selects double precision, as in <code>add.s</code>, <code>sub.s</code>, <code>mul.s</code> and <code>div.s</code>. Comparisons such as <code>c.eq.s</code> set a floating-point condition and <code>bc1t</code> or <code>bc1f</code> branches on it.</p>
 <p>Extra guard, round and sticky bits improve rounding decisions. Floating-point units are often multi-cycle or pipelined because alignment, significand arithmetic and normalization are more expensive than an integer add.</p>
-<p><em>Course material — Arithmetic · pp. 60–81</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Arithmetic · pp. 60–81</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="isa" tabindex="-1">
     <div class="chapter-line">
@@ -257,10 +293,9 @@
 <section class="topic" id="isa-register-file"><h3>Register file</h3>
 <p>MIPS has 32 general-purpose 32-bit registers. <code>$zero</code> is hard-wired to zero. <code>$a0–$a3</code> carry arguments, <code>$v0–$v1</code> carry results, <code>$t0–$t9</code> are caller-saved temporaries, and <code>$s0–$s7</code> are callee-saved registers. <code>$sp</code>, <code>$fp</code>, <code>$gp</code> and <code>$ra</code> support stack frames, global data and returns. The program counter <code>$pc</code> points to the current instruction.</p>
 <p>The stored-program model keeps instructions and data in addressable memory. A processor fetches an instruction, decodes it, operates on registers or memory, and updates the PC.</p>
-<p><em>Course material — MIPS · pp. 1–24</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 1–24</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="data-processing" tabindex="-1">
     <div class="chapter-line">
@@ -272,10 +307,9 @@
 <p>Immediate instructions sign-extend a 16-bit constant for <code>addi</code>, <code>addiu</code> and <code>slti</code>. Logical immediates are zero-extended. <code>slt</code> writes one when a signed comparison is true, while <code>sltu</code> performs an unsigned comparison. Pseudoinstructions such as <code>move</code> are assembler conveniences expanded into real instructions.</p>
 <section class="topic" id="data-processing-constants-and-discipline"><h3>Constants and discipline</h3>
 <p>A 16-bit immediate cannot hold every 32-bit constant. <code>lui</code> places a 16-bit value in the upper half of a register, and <code>ori</code> supplies the lower half. MIPS’s regular three-register form makes dependencies visible to a compiler and keeps the hardware datapath uniform.</p>
-<p><em>Course material — MIPS · pp. 25–43</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 25–43</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="memory-instructions" tabindex="-1">
     <div class="chapter-line">
@@ -289,10 +323,45 @@
 <section class="topic" id="memory-instructions-arrays-and-directives"><h3>Arrays and directives</h3>
 <p>A word array element at index <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></span> uses byte offset <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>i</mi></mrow><annotation encoding="application/x-tex">4i</annotation></semantics></math></span>. MIPS words are aligned on four-byte boundaries. <code>.data</code> begins static data and <code>.text</code> begins instructions. <code>.word</code>, <code>.byte</code>, <code>.ascii</code>, <code>.asciiz</code> and <code>.align</code> lay out objects. Labels name addresses, <code>la</code> obtains a label address, and <code>.globl</code> exports an entry symbol.</p>
 <p>A memory layout commonly places text at low addresses, static data above it, a growing heap, and a stack that grows toward lower addresses. Endianness affects the byte order in memory, so byte loads can inspect the representation one byte at a time.</p>
-<p><em>Course material — MIPS · pp. 44–62</em></p>
+</section>
+<section class="topic" id="memory-instructions-reading-one-byte-from-a-word" data-demo="byteorder"><h3>Reading one byte from a word</h3>
+<p>Let <code>$s0</code> contain <code>0x1000</code>. A word store at that address writes <code>0x8123AB45</code>. The four bytes occupy the following addresses, listed in increasing address order.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Address</th>
+<th>Little-endian</th>
+<th>Big-endian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>0x1000</code></td>
+<td><code>45</code></td>
+<td><code>81</code></td>
+</tr>
+<tr class="even">
+<td><code>0x1001</code></td>
+<td><code>AB</code></td>
+<td><code>23</code></td>
+</tr>
+<tr class="odd">
+<td><code>0x1002</code></td>
+<td><code>23</code></td>
+<td><code>AB</code></td>
+</tr>
+<tr class="even">
+<td><code>0x1003</code></td>
+<td><code>81</code></td>
+<td><code>45</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>On a little-endian machine, <code>lbu $t0,1($s0)</code> reads <code>0xAB</code> and fills the upper 24 bits with zeros. Its value is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>171</mn><annotation encoding="application/x-tex">171</annotation></semantics></math></span>. The signed load <code>lb $t1,1($s0)</code> sees the same high bit set and copies it into all 24 upper positions. The result is <code>0xFFFFFFAB</code>, or <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>171</mn><mo>−</mo><mn>256</mn><mo>=</mo><mo>−</mo><mn>85</mn></mrow><annotation encoding="application/x-tex">171-256=-85</annotation></semantics></math></span>.</p>
+<p>On a big-endian machine, offset one selects <code>0x23</code>, so both loads give <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>35</mn><annotation encoding="application/x-tex">35</annotation></semantics></math></span>. On either machine <code>lw $t2,0($s0)</code> recovers the whole original word when the load and store use the same byte order.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 44–62</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="control-flow" tabindex="-1">
     <div class="chapter-line">
@@ -306,10 +375,9 @@
 <p><code>j</code> uses a pseudo-direct target formed from the upper four bits of <code>PC+4</code>, the 26-bit instruction field and two zero bits. <code>jr</code> jumps to the address in a register. These instructions make loops, conditionals and switch-like control flow possible without changing the sequential PC rule.</p>
 <section class="topic" id="control-flow-basic-blocks"><h3>Basic blocks</h3>
 <p>A basic block has one entry and one exit, with no branch into its middle and no branch out except at the end. Compilers use blocks to analyze dependencies and schedule instructions.</p>
-<p><em>Course material — MIPS · pp. 63–78</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 63–78</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="procedures" tabindex="-1">
     <div class="chapter-line">
@@ -321,10 +389,9 @@
 <section class="topic" id="procedures-caller-and-callee-responsibilities"><h3>Caller and callee responsibilities</h3>
 <p>Caller-saved registers may be destroyed by a call, so the caller saves values it still needs. Callee-saved <code>$s</code> registers must be restored before returning. A nested procedure must also preserve <code>$ra</code> because its own <code>jal</code> overwrites it.</p>
 <p>The stack pointer <code>$sp</code> marks the current frame. A typical frame subtracts its size from <code>$sp</code>, stores <code>$ra</code> and saved registers with <code>sw</code>, uses the frame, reloads them with <code>lw</code>, and adds the size back before <code>jr $ra</code>. The stack grows toward lower addresses. This convention gives independently compiled procedures a common interface.</p>
-<p><em>Course material — MIPS · pp. 79–93</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 79–93</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="encoding" tabindex="-1">
     <div class="chapter-line">
@@ -336,10 +403,9 @@
 <section class="topic" id="encoding-encoding-and-decoding"><h3>Encoding and decoding</h3>
 <p>The opcode selects the broad instruction class. R-format opcode zero delegates the exact operation to <code>funct</code>. For example, <code>add</code> has <code>funct=100000</code>, <code>sub=100010</code>, <code>and=100100</code>, <code>or=100101</code> and <code>slt=101010</code>. A decoder uses fixed field positions to read registers before the ALU operation is selected.</p>
 <p>MIPS combines immediate, register, base/displacement, PC-relative and pseudo-direct addressing. The PC-relative and jump formulas preserve alignment by shifting instruction addresses two bits. Fixed formats and aligned words are key reasons the ISA pipelines cleanly.</p>
-<p><em>Course material — MIPS · pp. 94–103</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> MIPS · pp. 94–103</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="single-cycle" tabindex="-1">
     <div class="chapter-line">
@@ -354,10 +420,9 @@
 </section>
 <section class="topic" id="single-cycle-instruction-classes"><h3>Instruction classes</h3>
 <p>R-format instructions read two registers, execute an ALU function and write <code>rd</code>. <code>lw</code> computes a base-plus-offset address, reads memory and writes <code>rt</code>. <code>sw</code> computes the same address and writes the second register to memory. <code>beq</code> reads two registers and selects a target when the ALU reports equality.</p>
-<p><em>Course material — Processor Part 1 · pp. 1–24</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Processor Part 1 · pp. 1–24</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="control-unit" tabindex="-1">
     <div class="chapter-line">
@@ -372,10 +437,9 @@
 <section class="topic" id="control-unit-main-control-table"><h3>Main control table</h3>
 <p>For R-format, <code>RegDst=1</code>, <code>ALUSrc=0</code>, <code>MemToReg=0</code>, <code>RegWrite=1</code>, both memory enables are zero, <code>Branch=0</code> and <code>ALUOp=10</code>. For <code>lw</code>, the destination is <code>rt</code>, the second ALU input is the immediate, memory is read, and memory data is written back. For <code>sw</code>, memory write is enabled and no register is written. For <code>beq</code>, the ALU subtracts, <code>Branch=1</code>, and <code>PCSrc=Branch\land Zero</code>.</p>
 <p>The load instruction has the longest single-cycle path, from instruction memory through the register file, ALU and data memory back to the register file. That critical path fixes the clock period even for shorter instructions and motivates pipelining.</p>
-<p><em>Course material — Processor Part 1 · pp. 25–39</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Processor Part 1 · pp. 25–39</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="pipeline" tabindex="-1">
     <div class="chapter-line">
@@ -390,10 +454,9 @@
 </section>
 <section class="topic" id="pipeline-stage-responsibilities"><h3>Stage responsibilities</h3>
 <p>IF fetches and increments the PC. ID decodes and reads registers. EX performs the ALU operation or address calculation. MEM accesses data memory. WB selects an ALU or memory result and writes the destination register. The write-register number for a load must travel through the pipeline registers to WB.</p>
-<p><em>Course material — Processor Part 2 · pp. 1–30</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Processor Part 2 · pp. 1–30</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="hazards" tabindex="-1">
     <div class="chapter-line">
@@ -408,12 +471,42 @@
 <section class="topic" id="hazards-data-hazards"><h3>Data hazards</h3>
 <p>A dependent instruction may need a value before the producer writes it back. Forwarding or bypassing sends an ALU result directly from a later pipeline stage to the consumer. A load-use hazard remains because a loaded value is not available until after MEM, so the following dependent instruction needs one stall unless scheduling places an independent instruction between them. Compiler scheduling can reduce bubbles.</p>
 </section>
+<section class="topic" id="hazards-scheduling-around-a-load" data-demo="pipeline"><h3>Scheduling around a load</h3>
+<p>Consider these three instructions on a five-stage pipeline with forwarding, separate instruction and data memories, and single-cycle memory hits.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Instruction</th>
+<th>Dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td><code>lw $t0,0($s0)</code></td>
+<td>Loads a word</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td><code>addu $t1,$t0,$s1</code></td>
+<td>Needs A's result</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td><code>xor $t2,$s2,$s3</code></td>
+<td>Independent of A and B</td>
+</tr>
+</tbody>
+</table></div>
+<p>In order A, B, C the load starts in cycle 1 and reaches MEM in cycle 4. B would need the loaded operand at the <strong>start</strong> of cycle 4, but the memory produces it at the <strong>end</strong> of that cycle. Hold B in ID for another cycle, keep C in IF and send a bubble through EX. B can use the forwarded word in cycle 5. C now finishes in cycle 8.</p>
+<p>If reordering is safe, choose A, C, B. C uses EX in cycle 4 and B reaches EX in cycle 5 without waiting. All three instructions finish in <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">5+3-1=7</annotation></semantics></math></span> cycles. The load takes exactly as long in either order. The saved cycle comes from filling the otherwise idle execution slot.</p>
+</section>
 <section class="topic" id="hazards-control-hazards"><h3>Control hazards</h3>
 <p>A branch makes the next PC unknown. The processor can stall until comparison and target calculation finish, move branch hardware earlier into ID, or predict. Static not-taken prediction fetches the sequential instruction and flushes it when the branch is taken. A delay slot can also be filled with an independent instruction.</p>
-<p><em>Course material — Processor Part 2 · pp. 31–45</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Processor Part 2 · pp. 31–45</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="technology" tabindex="-1">
     <div class="chapter-line">
@@ -425,10 +518,9 @@
 <section class="topic" id="technology-access-and-locality"><h3>Access and locality</h3>
 <p>Disk access includes queueing, seek, rotational latency, transfer and controller time. The processor–memory gap makes locality essential. Temporal locality means recently used data is likely to be used again. Spatial locality means nearby addresses are likely to be used soon. Blocks transfer neighboring bytes together so a future access can hit.</p>
 <p>The hierarchy is typically registers, several cache levels, DRAM and secondary storage. Each level holds recently used blocks from the next slower level and hides most of its latency when the workload has locality.</p>
-<p><em>Course material — Memory · pp. 1–21</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Memory · pp. 1–21</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="cache" tabindex="-1">
     <div class="chapter-line">
@@ -442,12 +534,57 @@
 <section class="topic" id="cache-address-mapping"><h3>Address mapping</h3>
 <p>A direct-mapped cache places block <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> in line <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mi>N</mi></mrow></mrow><annotation encoding="application/x-tex">b\bmod N</annotation></semantics></math></span>. A set-associative cache maps a block to one set and searches several ways. A fully associative cache can place it anywhere. An address is divided into a byte offset, line or set index, and tag. Each line needs a valid bit. Associativity reduces conflict misses but increases lookup cost. Replacement may choose an invalid line, a random line or the least-recently-used line.</p>
 </section>
+<section class="topic" id="cache-tracking-a-conflict-miss" data-demo="cachelines"><h3>Tracking a conflict miss</h3>
+<p>Start with an empty 16-byte cache containing four lines of four bytes each. For byte address <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, the block number is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mi>a</mi><mi>/</mi><mn>4</mn><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor a/4\rfloor</annotation></semantics></math></span> and the byte offset is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mspace width="0.222em"></mspace><mo>mod</mo><mspace width="0.222em"></mspace><mn>4</mn></mrow></mrow><annotation encoding="application/x-tex">a\bmod 4</annotation></semantics></math></span>. A direct-mapped cache uses the next two bits for the line and all higher bits for the tag.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Read address</th>
+<th>Block</th>
+<th>Line</th>
+<th>Tag</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Miss, fill bytes 0–3</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Hit in the same line</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>Miss, evict block 0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>Miss, evict block 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both blocks compete for line zero even though the other three lines are empty. The last read is a <strong>conflict miss</strong>. With two sets of two ways each, both blocks map to set zero and can coexist. The last read becomes a hit.</p>
+<p>For these four reads, suppose a hit takes one cycle and a miss adds twenty cycles in either design. The direct-mapped average is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>20</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">1+(3/4)20=16</annotation></semantics></math></span> cycles. The two-way average is <span class="formula inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>20</mn><mo>=</mo><mn>11</mn></mrow><annotation encoding="application/x-tex">1+(2/4)20=11</annotation></semantics></math></span> cycles. This comparison assumes equal hit times and describes only this short trace.</p>
+</section>
 <section class="topic" id="cache-writes-and-misses"><h3>Writes and misses</h3>
 <p>Write-through updates memory on every write and commonly uses a write buffer. Write-back changes only the cache line, marks it dirty, and writes it to memory on replacement. A write-allocate policy fetches a missing line before writing it. Instruction misses fetch the block and restart the stalled instruction.</p>
-<p><em>Course material — Memory · pp. 22–56</em></p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Memory · pp. 22–56</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
 <article class="chapter" id="virtual-memory" tabindex="-1">
     <div class="chapter-line">
@@ -459,12 +596,15 @@
 <section class="topic" id="virtual-memory-page-tables-and-tlbs"><h3>Page tables and TLBs</h3>
 <p>A virtual address splits into a virtual page number and a page offset. The offset is unchanged by translation. A page table maps the virtual page number to a physical page number and records validity and protection. A small translation lookaside buffer (TLB) caches recent translations, often using associative lookup.</p>
 <p>With 4 KiB pages, a 32-bit virtual address has a 12-bit offset and a 20-bit virtual page number. A missing or invalid translation causes a page fault. The operating system selects or creates a physical frame, reads the page from disk if necessary, updates the page table and TLB, and restarts the instruction. Page faults are extremely expensive, which makes locality and replacement policies important at this level too.</p>
-<p><em>Course material — Memory · pp. 57–69</em></p>
+</section>
+<section class="topic" id="virtual-memory-translating-an-address-across-a-page-boundary"><h3>Translating an address across a page boundary</h3>
+<p>With 4 KiB pages, the last three hexadecimal digits give the byte offset. Suppose virtual page <code>0x00012</code> maps to frame <code>0x000A5</code> and the next virtual page <code>0x00013</code> maps to frame <code>0x00020</code>.</p>
+<p>The address <code>0x00012FFF</code> has offset <code>0xFFF</code>. Replacing its page number gives physical address <code>0x000A5FFF</code>. The next virtual byte is <code>0x00013000</code>, with offset zero. Its physical address is <code>0x00020000</code>. Adjacent virtual bytes can be far apart in physical memory.</p>
+<p>A TLB miss on that second page requires a translation lookup. If the page table already holds a valid, permitted mapping to the resident frame, the lookup can refill the TLB without a page fault.</p>
 </section>
 
-    <footer><span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg> Memory · pp. 57–69</span><a href="#main">Back to top ↑</a></footer>
+    <footer><a href="#main">Back to top ↑</a></footer>
   </article>
-        <p class="credit">Study notes for HKUST COMP2611, Computer Organization. Based on the supplied Fall 2026 lecture notes. The explanations, tables and examples have been reorganized and rewritten as a connected reference.</p>
       </div>
     </div>
   </main>

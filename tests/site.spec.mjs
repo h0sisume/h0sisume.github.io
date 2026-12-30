@@ -29,7 +29,18 @@ test('every page has unique IDs and valid local links, assets and fragments', as
       ids: Array.from(document.querySelectorAll('[id]'), el => el.id),
       refs: Array.from(document.querySelectorAll('[href], [src]'), el =>
         el.getAttribute('href') ?? el.getAttribute('src')),
+      brokenImages: [...document.images].filter(image => !image.naturalWidth || !image.naturalHeight)
+        .map(image => image.getAttribute('src')),
+      headings: document.querySelectorAll('main h1').length,
+      current: document.querySelectorAll('#navigation [aria-current]').length,
+      unnamed: [...document.querySelectorAll('button,input,select,textarea')]
+        .filter(el => !(el.getAttribute('aria-label') || el.labels?.length || el.textContent.trim()))
+        .map(el => el.outerHTML),
     }));
+    expect(result.brokenImages, path).toEqual([]);
+    expect(result.headings, path).toBe(1);
+    expect(result.current, path).toBe(1);
+    expect(result.unnamed, path).toEqual([]);
     const unique = new Set();
     const duplicates = [];
     for (const id of result.ids) {
@@ -57,11 +68,12 @@ test('every page has unique IDs and valid local links, assets and fragments', as
 test.describe('reading without JavaScript', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 700 } });
 
-  for (const { path, title, chapters, attribution, math } of courses) {
+  for (const { path, title, chapters, math } of courses) {
     test(title + ' renders its chapters, topics, tables and examples', async ({ page }) => {
       await page.goto('/' + path);
       await expect(page.locator('#navigation')).toBeVisible();
-      await expect(page.locator('.credit')).toHaveText(attribution);
+      await expect(page.locator('.credit, .lab, .sample-bar')).toHaveCount(0);
+      await expect(page.locator('.chapter footer a[href="#main"]')).toHaveCount(chapters.length);
       if (title === 'COMP1021') {
         const examples = chapters.flatMap(chapter => pythonBlocks(chapter.markdown));
         expect(examples.length).toBeGreaterThan(0);
@@ -360,7 +372,7 @@ test('global search opens the right chapter, course search finds body text and c
 });
 
 for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
-  test(`navigation and course layout at ${width} × ${height}`, async ({ page }) => {
+  test(`navigation at ${width} × ${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     if (width <= 800) {
@@ -375,42 +387,65 @@ for (const [width, height] of [[1440, 900], [390, 844], [320, 700]]) {
     for (const course of courses.filter(course => course.path.startsWith('academy/comp/'))) {
       expect(listed).toContain(course.path);
     }
-    for (const { path, title, chapters } of courses) {
-      await page.goto('/' + path);
-      await page.evaluate(() => document.fonts.ready);
-      const contents = page.locator('.contents');
-      await expect(contents).toHaveJSProperty('open', width > 920);
-      if (width <= 920) {
-        const longest = chapters.reduce((a, b) => a.label.length > b.label.length ? a : b);
-        await contents.locator('summary').click();
-        await contents.locator(`a[href="#${longest.id}"]`).click();
-        await expect(contents).toHaveJSProperty('open', false);
-        const label = contents.locator('summary span');
-        await expect(label).toBeVisible();
-        await expect(label).toHaveText(longest.label);
-        await expect(label).toHaveCSS('white-space', 'nowrap');
-        await expect(label).toHaveCSS('text-overflow', 'ellipsis');
-      }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), title).toBeLessThanOrEqual(width);
+  });
+}
+
+// Load each course once for all layout widths. Exercise both directions across
+// the 920px breakpoint while the document and its active chapter stay in place.
+for (const { title, path, chapters } of courses) {
+  test(title + ' reader fits small phones, tablets and desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/' + path);
+    const contents = page.locator('.contents');
+    const longest = chapters.reduce((a, b) => a.label.length > b.label.length ? a : b);
+    for (const width of [390, 921, 920, 1440, 320]) {
+      await test.step(width + 'px', async () => {
+        await page.setViewportSize({ width, height: width < 400 ? 760 : 900 });
+        await expect(contents).toHaveJSProperty('open', width > 920);
+        if (width <= 920) await contents.locator('summary').click();
+        const problems = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const failures = [];
+          for (const number of document.querySelectorAll('.chapter-list a > span')) {
+            const range = document.createRange();
+            range.selectNodeContents(number);
+            if (range.getClientRects().length !== 1 || number.scrollWidth > number.clientWidth + 1)
+              failures.push('Wrapped or clipped chapter number ' + number.textContent);
+          }
+          // Long code, tables and equations intentionally have local scroll containers.
+          for (const el of document.querySelectorAll('html, .chapter-list, .lab, .lab .controls, .lab .cells')) {
+            if (el.scrollWidth > el.clientWidth + 1)
+              failures.push('Overflow in ' + (el.closest('.lab')?.className || el.className || el.tagName));
+          }
+          return failures;
+        });
+        expect(problems).toEqual([]);
+        if (width <= 920) {
+          await contents.locator(`a[href="#${longest.id}"]`).click();
+          await expect(contents).toHaveJSProperty('open', false);
+          const label = contents.locator('summary span');
+          await expect(label).toBeVisible();
+          await expect(label).toHaveText(longest.label);
+          await expect(label).toHaveCSS('white-space', 'nowrap');
+          await expect(label).toHaveCSS('text-overflow', 'ellipsis');
+          await expect(page.locator('article:target h2')).toBeInViewport();
+        }
+      });
     }
   });
 }
 
-for (const { path, title, chapters, attribution } of courses) {
-  test(title + ' downloads the complete Markdown with chapter credits', async ({ page }) => {
+for (const { path, title, subtitle, chapters } of courses) {
+  test(title + ' downloads exactly the numbered notes', async ({ page }) => {
     await page.goto('/' + path);
     const pending = page.waitForEvent('download');
     await page.locator('a[download]').click();
     const download = await pending;
     const saved = readFileSync(await download.path(), 'utf8');
     expect(saved).toEqual(readFileSync(join(root, dirname(path), download.suggestedFilename()), 'utf8'));
-    expect(saved).toContain(attribution);
-    const sections = saved.split(/^## /m).slice(1);
-    expect(sections).toHaveLength(chapters.length);
-    for (const [i, chapter] of chapters.entries()) {
-      expect(normalizeNewlines(sections[i])).toContain(chapter.number + ' · ' + chapter.markdown.slice(3));
-      expect(sections[i]).toContain(chapter.credit);
-    }
+    expect(download.suggestedFilename()).toBe(title + '.md');
+    const blocks = chapters.map(c => '## ' + c.number + ' · ' + c.markdown.slice(3));
+    expect(normalizeNewlines(saved)).toBe(['# ' + title + ' · ' + subtitle, ...blocks].join('\n\n') + '\n');
   });
 }
 

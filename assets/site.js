@@ -38,7 +38,9 @@ function searchKey(value) {
     const frame = example.querySelector('iframe');
     button.hidden = false;
     button.addEventListener('click', () => {
-      frame.srcdoc = example.querySelector('code').textContent;
+      const source = example.querySelector('code').textContent;
+      // A leading script would run in <head>, before document.body exists.
+      frame.srcdoc = /^\s*<script\b/i.test(source) ? '<!doctype html><body>' + source : source;
       frame.hidden = false;
     });
   }
