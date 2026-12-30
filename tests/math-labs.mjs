@@ -3,6 +3,66 @@ import { expect } from '@playwright/test';
 const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 
 export const scenarios = {
+  async ellipseContact(lab) {
+    const angle = slider(lab, 'Parameter t (°)');
+    const out = lab.locator('output');
+    await angle.press('Home');
+    await expect(out).toContainText('Radius = 0.5 · κ = 2 · Centre = (1.5, 0)');
+    await angle.fill('90');
+    await expect(out).toContainText('Radius = 4 · κ = 0.25 · Centre = (0, -3)');
+  },
+
+  async stereoRay(lab) {
+    const radius = slider(lab, 'Plane radius r');
+    const out = lab.locator('output');
+    await expect(out).toContainText('(0.8, 0.6) · Length scale = 0.4');
+    await radius.press('Home');
+    await expect(out).toContainText('(0, -1) · Length scale = 2');
+    await radius.fill('1');
+    await expect(out).toContainText('(1, 0) · Length scale = 1');
+  },
+
+  async saddleCut(lab) {
+    const bend = slider(lab, 'Normal curvature');
+    const out = lab.locator('output');
+    await expect(out).toContainText('Normal curvature = 0.5 · θ = 45°');
+    await bend.press('Home');
+    await expect(out).toContainText('θ = 90° · Bends down');
+    await bend.fill('0');
+    await expect(out).toContainText('θ = 54.7356° · Straight · K = −2');
+    await bend.press('End');
+    await expect(out).toContainText('θ = 0° · Bends up');
+  },
+
+  async torusBend(lab) {
+    const angle = slider(lab, 'Profile t (°)');
+    const out = lab.locator('output');
+    await expect(out).toContainText('K = 0 · Area factor = 3');
+    await angle.press('Home');
+    await expect(out).toContainText('K = 0.25 · Area factor = 4 · K × area factor = 1');
+    await angle.fill('180');
+    await expect(out).toContainText('K = -0.5 · Area factor = 2 · K × area factor = -1');
+  },
+
+  async latitudeTurn(lab) {
+    const angle = slider(lab, 'Colatitude φ (°)');
+    const out = lab.locator('output');
+    await expect(out).toContainText('Geodesic curvature = 0.5774 · Boundary turn = 3.1416 rad');
+    await angle.fill('90');
+    await expect(out).toContainText('Geodesic curvature = 0 · Boundary turn = 0 rad');
+    await angle.fill('120');
+    await expect(out).toContainText('Geodesic curvature = -0.5774 · Boundary turn = -3.1416 rad');
+  },
+
+  async sphereExcess(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Angle sum = 270° · Excess = 1.5708 rad · Area = 1.5708');
+    await slider(lab, 'Radius R').press('ArrowRight');
+    await expect(out).toContainText('Excess = 1.5708 rad · Area = 6.2832 · K = 0.25');
+    await slider(lab, 'Polar angle α (°)').press('Home');
+    await expect(out).toContainText('Angle sum = 195° · Excess = 0.2618 rad · Area = 1.0472');
+  },
+
   async rootBracket(lab) {
     const step = slider(lab, 'Step n');
     const out = lab.locator('output');

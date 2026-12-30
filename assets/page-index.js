@@ -111,6 +111,12 @@ const pageIndex = [
     "path": "academy/math/math3312/index.html"
   },
   {
+    "title": "MATH4223",
+    "subtitle": "Differential Geometry",
+    "section": "Academy / MATH",
+    "path": "academy/math/math4223/index.html"
+  },
+  {
     "title": "Others",
     "section": "Academy",
     "path": "academy/others/index.html"
@@ -2464,6 +2470,222 @@ const pageIndex = [
     "title": "Parallel computation, dependencies and scaling",
     "section": "MATH3312",
     "path": "academy/math/math3312/index.html#parallel",
+    "chapter": true
+  },
+  {
+    "title": "How much of a curve depends on the clock?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#arc-length",
+    "chapter": true
+  },
+  {
+    "title": "Curvature measures the change of heading",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#curvature",
+    "chapter": true
+  },
+  {
+    "title": "A moving frame for space curves",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#frenet",
+    "chapter": true
+  },
+  {
+    "title": "When do curvature and torsion determine a curve?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#space-curves",
+    "chapter": true
+  },
+  {
+    "title": "Which way does a plane curve turn?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#plane-curves",
+    "chapter": true
+  },
+  {
+    "title": "Counting turns on a closed curve",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#turning",
+    "chapter": true
+  },
+  {
+    "title": "Why a circle encloses the most area",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#isoperimetric",
+    "chapter": true
+  },
+  {
+    "title": "When is a parametrized piece a surface?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#charts",
+    "chapter": true
+  },
+  {
+    "title": "How many maps does a sphere need?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#sphere",
+    "chapter": true
+  },
+  {
+    "title": "Reading a surface from an equation",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#levels",
+    "chapter": true
+  },
+  {
+    "title": "Why the tangent plane survives a change of chart",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#tangent",
+    "chapter": true
+  },
+  {
+    "title": "Calculus with a surface as domain",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#maps",
+    "chapter": true
+  },
+  {
+    "title": "The linear map carried by a smooth map",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#pushforward",
+    "chapter": true
+  },
+  {
+    "title": "One normal direction in any dimension",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#hypersurfaces",
+    "chapter": true
+  },
+  {
+    "title": "Measuring with the first fundamental form",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#metric",
+    "chapter": true
+  },
+  {
+    "title": "Dual coordinates and the metric tensor",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#dual",
+    "chapter": true
+  },
+  {
+    "title": "Area, isometry and angle preservation",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#area",
+    "chapter": true
+  },
+  {
+    "title": "How a surface bends along a tangent",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#second-form",
+    "chapter": true
+  },
+  {
+    "title": "Principal directions and the shape operator",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#principal",
+    "chapter": true
+  },
+  {
+    "title": "Reading curvature from a height function",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#graphs",
+    "chapter": true
+  },
+  {
+    "title": "Revolving a profile",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#revolution",
+    "chapter": true
+  },
+  {
+    "title": "How much of the unit sphere do the normals cover?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#gauss-map",
+    "chapter": true
+  },
+  {
+    "title": "Differentiating a field of tangent vectors",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#connection",
+    "chapter": true
+  },
+  {
+    "title": "Computing the connection from the metric",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#christoffel",
+    "chapter": true
+  },
+  {
+    "title": "Why Gauss curvature is intrinsic",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#gauss-codazzi",
+    "chapter": true
+  },
+  {
+    "title": "The determinant in higher dimensions",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#kronecker",
+    "chapter": true
+  },
+  {
+    "title": "Tensors, changing bases and commutators",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#tensor",
+    "chapter": true
+  },
+  {
+    "title": "Curvature as a failure of derivatives to commute",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#riemann",
+    "chapter": true
+  },
+  {
+    "title": "Which paths are stationary for length?",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#variation",
+    "chapter": true
+  },
+  {
+    "title": "Finding geodesics by symmetry",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#geodesics",
+    "chapter": true
+  },
+  {
+    "title": "Splitting the bend of a path",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#geodesic-curvature",
+    "chapter": true
+  },
+  {
+    "title": "Differential forms and oriented integration",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#forms",
+    "chapter": true
+  },
+  {
+    "title": "How an orthonormal frame rotates",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#frames",
+    "chapter": true
+  },
+  {
+    "title": "Cartan’s equations turn rotation into curvature",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#cartan",
+    "chapter": true
+  },
+  {
+    "title": "Local Gauss–Bonnet and angle excess",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#angle-excess",
+    "chapter": true
+  },
+  {
+    "title": "Global Gauss–Bonnet and the Euler characteristic",
+    "section": "MATH4223",
+    "path": "academy/math/math4223/index.html#euler",
     "chapter": true
   }
 ];

@@ -151,6 +151,17 @@ The shared tests also compare the full Markdown and ordered MathML annotations.
 npm --prefix tests run test:browser -- --project=edge --grep=MATH3312
 ```
 
+MATH4223 checks open Differential Geometry from MATH, find global Gauss–Bonnet
+with a hyphen in site search and follow reader results to the spherical
+triangle and asymptotic directions. Six scenarios in `math-labs.mjs` check
+osculating circles, stereographic projection, a straight saddle section,
+the two rims of a torus, signed turning at different latitudes and the
+angle excess and area of a spherical triangle.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=MATH4223
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests

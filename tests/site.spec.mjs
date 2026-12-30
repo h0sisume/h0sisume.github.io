@@ -359,6 +359,26 @@ test('MATH3312 opens from MATH and searches for solvers and interpolation', asyn
   await expect(page.locator('article:target')).toHaveId('arnoldi');
 });
 
+test('MATH4223 opens from MATH and searches for curvature and topology', async ({ page }) => {
+  await page.goto('/academy/math/');
+  await page.locator('.directory').getByRole('link', { name: /MATH4223 Differential Geometry/ }).click();
+  await expect(page).toHaveURL(/\/academy\/math\/math4223\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('MATH4223');
+  const query = await openSearchWithShortcut(page);
+  await query.fill('differential geometry');
+  await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('MATH4223');
+  await query.fill('math4223 global gauss-bonnet');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('euler');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('two right angles');
+  await page.locator('.matches a[href^="#angle-excess-a-triangle"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Measure a spherical triangle');
+  await notes.fill('asymptotic directions');
+  await page.locator('.matches a[href="#principal"]').click();
+  await expect(page.locator('article:target')).toHaveId('principal');
+});
+
 test('COMP3111 opens from COMP and finds software engineering examples and metrics', async ({ page }) => {
   await page.goto('/academy/comp/');
   await page.locator('.directory').getByRole('link', { name: /COMP3111 Software Engineering/ }).click();

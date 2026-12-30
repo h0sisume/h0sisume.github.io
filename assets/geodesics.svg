@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Two meridians and the equator bound a spherical triangle</title>
+  <circle cx="195" cy="118" r="101" fill="#29154d" stroke="#aa7dec" stroke-width="3"/>
+  <path d="M94 118a101 42 0 0 0 202 0a101 101 0 0 1-202 0" fill="#54348e"/>
+  <g stroke="#a26ded" stroke-width="2">
+    <path d="M94 118a101 42 0 0 1 202 0M195 26C155 10 124 38 124 88S155 194 195 210C235 194 266 138 266 88S235 10 195 26" stroke-dasharray="5 6"/>
+    <path d="M124 148C124 199 155 226 195 210C235 226 266 199 266 148M195 26V210"/>
+    <path d="M94 118a101 42 0 0 0 202 0" stroke-width="4"/>
+  </g>
+  <path d="M195 26C155 42 124 97 124 148Q195 173 266 148C266 97 235 42 195 26Z" fill="#8e50e6" stroke="#f5edff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M124 130l16 5v18M266 130l-16 5v18M176 38q19 16 38 0" stroke="#e0ccff" stroke-width="3"/>
+  <g fill="#110a20" stroke="#f5edff" stroke-width="4">
+    <circle cx="195" cy="26" r="7"/><circle cx="124" cy="148" r="7"/><circle cx="266" cy="148" r="7"/>
+  </g>
+</svg>
