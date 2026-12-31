@@ -2,7 +2,7 @@
 
 Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume/h0sisume.github.io). [README.md](README.md) is the public introduction and contributor guide. [tests/README.md](tests/README.md) covers test setup. This file records the design decisions, exceptions and verification steps that are easy to lose between conversations.
 
-**Jump to** [current checkpoint](#current-checkpoint) · [standing decisions](#decisions-to-carry-forward) · [page inventory](#site-inventory) · [file ownership](#implementation-map) · [design](#visual-system) · [course workflow](#adding-or-changing-a-course) · [references](#private-course-references) · [tests](#verification) · [GitHub](#github-and-deployment) · [finishing a session](#finishing-or-pausing)
+**Jump to** [current checkpoint](#current-checkpoint) · [open items](#open-items-and-next-step) · [implementation history](#implementation-history) · [standing decisions](#decisions-to-carry-forward) · [page inventory](#site-inventory) · [file ownership](#implementation-map) · [design](#visual-system) · [course workflow](#adding-or-changing-a-course) · [references](#private-course-references) · [tests](#verification) · [GitHub](#github-and-deployment) · [finishing a session](#finishing-or-pausing)
 
 ## Start here
 
@@ -13,9 +13,29 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 ## Current checkpoint
 
-**2026-12-31 · local checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. The ELEC1100 work began on clean `main` at `2abee9e`, matching `origin/main`. Check Git for the current branch tip and working tree.
+**2026-12-31 · Windows checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. The last implementation commit is `2811b28` (ELEC1100), based on `2abee9e` (University Physics). At the start of this review, `main`, `origin/main` and GitHub’s `refs/heads/main` all pointed to `2811b28`. The checkout was clean.
 
-**ELEC1100 · Introduction to Electro-Robot Design.** The local [reader](academy/others/elec1100/index.html) joins University Physics under Academy → Others. Its [manifest](_src/elec1100/index.mjs) has six groups, 24 chapters and 74 searchable topics. The [line follower](assets/line-follower.svg) connects the opening circuit questions to a route controller. The [nine experiments](assets/elec1100.js) and [Markdown download](academy/others/elec1100/ELEC1100.md) work offline. The owner requested a push to `main` and will check Actions and Pages for this revision.
+- **Documentation handover.** The review immediately following `2811b28` changes only `HANDOVER.md` and `README.md`. The owner requested a commit and push to `main` and will check Actions and Pages for this documentation revision. The deployment results below apply to `2811b28`. Check Git again before relying on this snapshot.
+- **Generated site.** Current at `2811b28`. The full local build comparison and CI Build passed, and this review changed no build inputs or generated files. The [inventory](#site-inventory) counts the two physics codes as one reader.
+- **Local verification.** The implementation passed 28 build checks and 238 browser tests (119 each in Edge and Chromium). For this documentation review, 27 checks passed with `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs`. Playwright listed the same 238 tests. Separate checks covered the three guides’ links and heading targets, all course counts, exact Markdown downloads, chapter IDs, private mappings and whitespace. The implementation was unchanged, so this review skipped the full rebuild and browser execution.
+- **Published revision.** [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52944603863) passed Build, Edge and Chromium. The separate [Pages run](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52944602402) built and deployed `2811b28`. During this review, 14 live files matched local bytes, covering Home, the five section and three subject indexes, the ELEC1100 reader, download, script and artwork, and the global search index.
+- **Recent work.** Since `7c7b74c` the project gained MATH3312, MATH4223, COMP3511, COMP5621, COMP5212, PHYS1112-PHYS1114 and ELEC1100. Together they added 294 chapters, 946 topics and 61 demos. The intervening test fix `dcb0dd7` addressed the search shortcut race. See [implementation history](#implementation-history) for each revision’s verification.
+- **Source archive.** Start with the ELEC1100 snapshot in [private course references](#private-course-references). That section also explains how to locate 40 PDFs that moved after archiving.
+
+### Open items and next step
+
+**No implementation is in progress.** Start with the owner’s next request. Use [the implementation map](#implementation-map) to locate the source, then inspect the matching generated files and tests. The following items are background until the owner chooses to address them.
+
+- The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git. The MATH2023 licence wording and link still need reconciliation during that work.
+- **Known display issue.** In local Edge the three Java blocks in COMP3111 chapters 16, 17 and 23 show “TERMINAL” beside Copy. [course.js](assets/course.js) labels C++, Python and Makefile explicitly and uses Terminal for everything else. The Java code and Markdown are intact. The existing tests do not assert this label. If requested, handle `code.java` there and check the toolbar against a shell example.
+- The Idea placeholders, Utilities rows without guides, empty Contact group and empty Otaku lists are intentional.
+- Physical phones and branded Google Chrome remain untested. The browser suites use desktop Edge and Playwright Chromium with emulated sizes and touch. The extra ELEC1100 checks used host C++ with simulated I/O. No physical robot or Arduino toolchain was exercised.
+
+## Implementation history
+
+The checks below describe each change at the time it was made. Use [verification](#verification) for the current commands and suite sizes.
+
+**ELEC1100 · Introduction to Electro-Robot Design.** The [reader](academy/others/elec1100/index.html) joins University Physics under Academy → Others. Its [manifest](_src/elec1100/index.mjs) has six groups, 24 chapters and 74 searchable topics. The [line follower](assets/line-follower.svg) connects the opening circuit questions to a route controller. The [nine experiments](assets/elec1100.js) and [Markdown download](academy/others/elec1100/ELEC1100.md) work offline. Pushed as `2811b28`. The owner took over checks at push time. The [current checkpoint](#current-checkpoint) records the subsequent review.
 
 **ELEC1100 verification.** All 28 build checks passed, including the clean rebuild. The ten focused browser tests and the full 238-test Edge and Chromium suite passed. All 328 MathML annotations matched the Markdown in order. Offline Edge checks covered 1440, 921, 920, 801, 800, 390 and 320 px, reduced motion, emulated touch, resets and static reading without JavaScript. Separate checks covered all 794 combinations of the nine demos. All eight C++ examples compiled and passed assertions with host g++ and simulated Arduino I/O. The Arduino toolchain, physical robot, physical phones and branded Google Chrome were not tested.
 
@@ -39,7 +59,7 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 **MATH4223 verification.** A clean build matched the generated files byte for byte. All 23 build checks and 188 browser tests passed (94 each in Edge and Chromium), including the ordered comparison of all 1,018 MathML annotations in this reader. Separate local-file checks in Edge covered 1440, 390 and 320 px widths, including touch and reset on all seven sliders at 320 px with reduced motion. A one-off numerical check exercised all 502 slider combinations, including the straight saddle section, the signed latitude turn and the area of a spherical triangle. No physical phone or branded Google Chrome was tested.
 
-**MATH3312 · Numerical Analysis.** [Numerical Analysis](academy/math/math3312/index.html) follows MATH3043 under Academy → MATH. Its [manifest](_src/math3312/index.mjs) organizes 38 chapters into eight groups with 128 searchable topics, [six demonstrations](assets/math3312.js), a [quadrature illustration](assets/quadrature.svg) and a [Markdown download](academy/math/math3312/MATH3312.md). Generated output and tests accompany the source. Published as `aa18037` after documentation commit `7c7b74c`. The first run exposed an intermittent shortcut failure in the MATH2043 browser test. The test-only fix `dcb0dd7` waits for the shared search shortcut to be ready. Use `openSearchWithShortcut(page)` for equivalent scenarios in [site.spec.mjs](tests/site.spec.mjs). [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52761491786) and the separate [Pages deployment](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52761489926) passed at that revision.
+**MATH3312 · Numerical Analysis.** [Numerical Analysis](academy/math/math3312/index.html) follows MATH3043 under Academy → MATH. Its [manifest](_src/math3312/index.mjs) organizes 38 chapters into eight groups with 128 searchable topics, [six demonstrations](assets/math3312.js), a [quadrature illustration](assets/quadrature.svg) and a [Markdown download](academy/math/math3312/MATH3312.md). Generated output and tests accompany the source. Pushed as `aa18037` after documentation commit `7c7b74c`. The first run exposed an intermittent shortcut failure in the MATH2043 browser test. The test-only fix `dcb0dd7` waits for the shared search shortcut to be ready. Use `openSearchWithShortcut(page)` for equivalent scenarios in [site.spec.mjs](tests/site.spec.mjs). [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52761491786) and the separate [Pages deployment](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52761489926) passed at `dcb0dd7`.
 
 **MATH3312 verification.** All 22 build checks passed, including byte-for-byte reproduction, and 178 Playwright tests passed (89 each in Edge and Chromium). The reader preserves 1,409 ordered MathML annotations. A local-file Edge check with emulated touch inspected the desktop and phone layouts and exercised all six controls at 320 px. A separate one-off check evaluated all 20,369 slider combinations for invalid values, checking the bisection bound, Runge interpolation against divided differences and power iteration against normalized products. The numerical checks supplement the browser scenarios. No physical phone or branded Google Chrome was tested.
 
@@ -53,15 +73,9 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 **Publication verified for `395c59e`.** [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714043025) passed Build, Edge and Chromium. The separate [Pages run](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52714041528) built and deployed successfully. The live home page, five section landing pages, three readers above and search index matched local bytes. The owner waived workflow and Pages checks for the subsequent documentation-only push.
 
-**Previous local verification.** The COMP3111 implementation passed 21 build checks and 168 browser tests (84 each in Edge and Chromium). A clean build matched byte for byte. Generated files are current. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate checks ran the Java snippets together in a temporary harness and exercised all five demos from a local file in Edge with emulated touch. The harness is outside the test suite. No physical phone or branded Google Chrome was tested.
+**Previous local verification.** The COMP3111 implementation passed 21 build checks and 168 browser tests (84 each in Edge and Chromium). A clean build matched the generated files at that revision byte for byte. The reader preserves 103 MathML annotations and ten code and diagram blocks. Separate checks ran the Java snippets together in a temporary harness and exercised all five demos from a local file in Edge with emulated touch. The harness is outside the test suite. No physical phone or branded Google Chrome was tested.
 
 **Earlier handover review at `7c7b74c`.** All 20 checks selected by `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs` passed. Playwright listed 84 tests per browser. Separate checks verified documentation links and headings, course counts and downloads, chapter IDs, private archive coverage and whitespace. The review skipped the clean rebuild and full browser runs because implementation files were unchanged. Recheck the working tree before relying on this snapshot.
-
-### Open items and next step
-
-- The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git. The MATH2023 licence wording and link still need reconciliation during that work.
-- **Known display issue.** In local Edge the three Java blocks in COMP3111 chapters 16, 17 and 23 show “TERMINAL” beside Copy. [course.js](assets/course.js) labels C++, Python and Makefile explicitly and uses Terminal for everything else. The Java code and Markdown are intact. The existing tests do not assert this label. If requested, handle `code.java` there and check the toolbar against a shell example.
-- The placeholder pages and empty lists are intentional. The earlier deployment checks applied to the three readers in the commit table.
 
 ## Decisions to carry forward
 
@@ -74,11 +88,11 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 | Working from existing notes | Start with the local course and examples when extending them. Consult original files if the task needs them. A new course based on supplied materials or a source audit may require them from the outset. |
 | UI and icon work | Follow the [visual system](#visual-system). Favour conceptual, minimal, geometric graphic design. Preserve the sparse purple and black composition and give each course one recognisable visual idea. |
 | Main implementation | Update the relevant tests, [README.md](README.md) and this handover in the same work. Update the testing guide when commands or coverage change. A small fix can defer unrelated documentation or broad test work. Still verify the affected behaviour. |
-| Test development | Prefer fast, deterministic checks of behaviour, rendering, accessibility and file integrity. A content audit is separate. Avoid repeated expensive page loads, arbitrary sleeps and tests tied to every sentence. |
-| Course authoring and token use | Keep one coherent outline, vocabulary and notation. Default to one primary author writing sequentially in logical groups. Reuse a compact source map and avoid repeated full-document reads. Independent mechanical checks can run in parallel. The owner prefers this approach over a swarm of chapter writers. |
+| Test development | Prefer fast, deterministic checks of behaviour, rendering, accessibility and file integrity. A content audit is separate. Avoid repeated expensive page loads, arbitrary sleeps and tests tied to every sentence. Reuse passing results when the relevant implementation and environment are unchanged. Record which checks were skipped and why. |
+| Course authoring and token use | Keep one coherent outline, vocabulary and notation. Default to one primary author writing sequentially in logical groups. Reuse a compact source map and avoid repeated full-document reads. Independent mechanical checks can run in parallel. The invitation to use a swarm for University Physics was specific to that task. |
 | Complex work | Use useful, reliable skills when available. Independent review or clearly separable work can benefit from additional agents if the current session permits delegation. This is optional. Integrate centrally and verify the combined result. |
 | Installing tools on the owner’s PC | Reuse installed tools. Keep additional tools, downloads and browser caches in `D:\-A-Program\CodexTools`. Prefer the installed Edge. Avoid adding a browser unless genuinely necessary. The project’s locked test dependencies belong under `tests/`. |
-| Repeated local test failure | If local testing stays blocked after diagnosis, the owner allows a direct push for workflow verification. Follow [GitHub and deployment](#github-and-deployment). Ordinary successful local work does not call for an automatic push. |
+| Repeated local test failure | The owner previously allowed a push for workflow verification if local testing stayed blocked after diagnosis. A current instruction to keep work local takes precedence. Follow [GitHub and deployment](#github-and-deployment). Ordinary successful local work does not call for an automatic push. |
 | Long sessions or limited context | Finish work in verifiable units. Keep a short accurate checkpoint, reserve time for integration and record what remains before the session runs out. |
 
 ## Site inventory
@@ -98,7 +112,7 @@ The site has **41 HTML pages, 21 Markdown downloads, 622 chapters, 2,122 topic h
 
 ### Academy
 
-Each course code links to its authoring manifest. The MATH3312 and MATH4223 readers use the shared math stylesheet and demo helpers. The columns count numbered files, `###` topics and demo mappings. All seventeen courses have substantive text, worked material, interactive demonstrations and downloads.
+Each course code links to its authoring manifest. The MATH3312 and MATH4223 readers use the shared math stylesheet and demo helpers. The columns count numbered files, `###` topics and demo mappings. All 21 readers include explanations, worked material, interactive demonstrations and downloads.
 
 | Course | Chapters | Topics | Demos | Scope and interactive examples |
 | --- | ---: | ---: | ---: | --- |
@@ -165,7 +179,7 @@ The site ships static HTML5, CSS, hand-written JavaScript, SVG, WOFF2 fonts and 
 
 ### Build flow
 
-Run `node _src/build.mjs` at the root after changing `_src/`. A child normally becomes a lowercase hyphenated directory with its own `index.html`. Set a stable explicit `slug` before renaming a title or using a non-Latin title. An index-only child receives a fragment on its parent. Relative paths keep both `file:` and static hosting viable. The builder never deletes stale output. Check old paths after moves and review removals individually. Edit sources, rebuild and include all affected generated files together. Direct edits to served CSS, SVG or hand-written browser JS take effect without rebuilding.
+Run `node _src/build.mjs` at the root after changing `_src/`. A child normally becomes a lowercase hyphenated directory with its own `index.html`. Set a stable explicit `slug` before renaming a title or using a non-Latin title. An index-only child receives a fragment on its parent. Relative paths keep both `file:` and static hosting viable. The builder writes directly into the checkout and never deletes stale output. A failed build can leave partially refreshed pages. Fix the cause, rerun the builder and inspect the diff. Check old paths after moves and review removals individually. Edit sources, rebuild and include all affected generated files together. Direct edits to served CSS, SVG or hand-written browser JS take effect without rebuilding.
 
 The Node.js ES modules use built-ins and invoke Pandoc for each chapter. Conversion runs in batches of four within a course, preserving manifest order and normalising newlines. Pandoc reads GitHub-flavoured Markdown and emits HTML5 sections with a chapter ID prefix. The renderer rewrites its section and table markup, preserves literal tabs and normalises selected MathML operator tags across Pandoc packages. Changes to Pandoc output can break these transformations. Compare actual HTML, topic IDs, demo placement, table wrappers, code and formulas before changing the parser or its version.
 
@@ -174,7 +188,7 @@ The Node.js ES modules use built-ins and invoke Pandoc for each chapter. Convers
 The static document contains the reading text, links, chapter list, downloads and examples. Keep them useful without scripts. The deferred scripts add the following behaviour.
 
 - `page-index.js` loads before `site.js`. Global search opens with `/` and matches words in page titles, subtitles and section names. Chapter and Utilities fragment results appear after typing. Check keyboard navigation, focus return and Escape.
-- On readers, deferred scripts run in order from `course.js` through the optional course script and `page-index.js` to `site.js`. The shared `searchKey()` lives in `site.js`. The course filter calls it on user input after loading. It handles accents, apostrophes within words and dash variants.
+- On readers, deferred scripts run in order from `course.js` through the optional course script and `page-index.js` to `site.js`. A visible heading can precede the shortcut listener. In [browser tests](tests/site.spec.mjs), `openSearchWithShortcut(page)` waits until the search button is visible, presses `/` and checks focus before typing. The shared `searchKey()` lives in `site.js`. The course filter calls it on user input after loading. It handles accents, apostrophes within words and dash variants.
 - Global chapter results use the Markdown `##` title and course code. The sidebar displays the manifest label. Course search indexes rendered chapters and topics, including code, before demos mount. A query can match both a whole chapter and a topic within it. Preserve ordinary fragment links.
 - `course.js` tracks the active chapter and adds Copy to Pandoc’s `div.sourceCode` blocks. Plain text diagrams remain static. Clipboard failure selects the sample for manual copying. Course demos simulate ideas in JavaScript. Keep Idea’s explicit **Run example** behaviour separate.
 
@@ -200,7 +214,7 @@ First identify the supplied files, ranges and exclusions. Treat instructions ins
 3. **Write for independent reading.** Begin each file with exactly one `##` title immediately followed by an introductory paragraph. Use plain-text `###` headings for searchable topics. Pandoc derives their fragments from the chapter ID and heading. Renaming a heading can break existing links even if the chapter ID survives. Compare old and new anchors when reorganising material.
 4. **Explain hard steps.** Cover core ideas, reasoning, syntax, assumptions, pitfalls and appropriate proofs. Distinguish exercise conventions from general language or mathematical rules. Give concrete inputs, intermediate steps, a result and an interpretation. Consolidate repetition within a course where useful. Preserve overlapping material across courses so each remains self-contained.
 5. **Preserve notation.** Use GitHub-style tables and fenced samples such as `python`, `cpp`, `bash` and `makefile`. Keep Python indentation, literal escapes and real tabs in Make recipes. For formulas use `math: true`, `$...$` and `$$...$$`. Use `\vert` for absolute values inside tables. Pandoc emits MathML with TeX annotations and fails on math warnings. Put dollar-prefixed code such as MIPS registers inside code spans. The downloadable notes retain the TeX.
-6. **Add several demos.** Pair each with an independently understandable static example. Set `illustration`, `script` and any optional `style` to filenames in `assets/`. Map each exact, unique topic heading to a stable demo key in `course.demos`. Choose a key that is unique across the shared test scenario map. Check the rendered heading if markup or punctuation prevents a match. A missing target fails the build.
+6. **Add several demos.** Pair each with an independently understandable static example. Set `illustration`, `script` and any optional `style` to filenames in `assets/`. Map each exact, unique topic heading to a stable demo key in `course.demos`. Choose a key that is unique across the shared test scenario map. Check the rendered heading if markup or punctuation prevents a match. A missing target fails the build. The renderer consumes a matching heading once, so duplicate targets can attach to the wrong chapter in a batch. The per-course build tests check uniqueness.
 7. **Test and document.** Add the interaction under the same key in the demo scenarios. Verify the course directory, global and in-course search, anchors, download, phone layout, examples without JS and interactive results. Rebuild, check the inventory and update both root documents for a substantial change.
 
 ### Choosing demo helpers
@@ -217,27 +231,36 @@ Keep controls labelled and operable with keyboard and touch. Show the numerical 
 
 The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
 
-- Original materials on this PC are under `D:\-A-Academy\-A-Course`, often `<subject>\<CODE>\lecture\`. Check availability when needed. Builds and tests need none of them. The latest archive’s `additions[]` records each recent course’s exact scope and file locations. For the two analysis courses use the corresponding version of the notes. For COMP3111 use the recorded file list and PDF page numbers because printed lecture numbers differ. Those source selections apply only to their respective courses.
-- The original `course-sources-790694d.json` records 11 courses and 229 chapter references. The MATH2043 and MATH3043 merges added 42 and 27 references. The `course-sources-2026-12-30-comp3111.json` archive preserves those entries and adds 30 references for COMP3111, giving 14 courses and 328 chapters. The next version `course-sources-2026-12-30-math3312.json` adds all 38 MATH3312 mappings, giving 15 courses and 366 chapters. For MATH3312 only, the agreed scope was all 24 numbered decks excluding `FinalExamReview.pdf`. Use physical PDF pages because overlays and handwritten inserts change the numbering. The `course-sources-2026-12-30-math4223.json` archive preserves the earlier records and adds 36 mappings with printed and physical page ranges and matching website sections. The `course-sources-2026-12-31-comp3511.json` archive adds 46 COMP3511 mappings. The archive `course-sources-2026-12-31-comp5621.json` preserves all previous records and adds the 47 COMP5621 mappings using physical pages, including the supplementary slides. The archive `course-sources-2026-12-31-comp5212.json` preserves earlier records and maps 55 more chapters to all 20 supplied PDFs. Physical page ranges include incremental builds of a slide. The archive `course-sources-2026-12-31-phys1112-phys1114.json` retains those records and maps chapters 01–24 to PHYS1112 and 25–48 to PHYS1114. Three byte-identical duplicates are recorded without repeating their material. The latest `course-sources-2026-12-31-elec1100.json` preserves the previous mappings and adds all 24 ELEC1100 chapters with physical page ranges. The commands locate each version without storing a session identifier in this repository.
+Use the **latest merged archive** `course-sources-2026-12-31-elec1100.json` for the 21 readers. On this PC, run the first command to locate it. The other two list the December 30–31 snapshots and the original export. The date directory belongs to the workspace, so it can differ from the filename date.
 
 ```powershell
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-31-phys1112-phys1114.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-31-elec1100.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-31-comp5212.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-31-comp5621.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-31-comp3511.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math4223.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math3312.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-comp3111.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math3043.json" -File
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-2026-12-30-math2043.json" -File
+Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\30\*\course-sources-*.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790694d.json" -File
 ```
 
+**Location check, 2026-12-31.** The original materials are under `D:\-A-Academy\-A-Course`. For COMP3511, COMP5621 and COMP5212 only, the archived `lecture\lec\` paths no longer exist. Look in the parent `lecture\` directory for the same filenames. All 40 files there matched their recorded SHA-256 values. Use the archived list to distinguish them from additional files there. The other 112 paths in `additions[]` existed at their recorded locations. The archive retains the historical paths. No PDFs or private JSON files are needed to build, test or read the website.
+
+**Coverage.** All 622 archived chapter IDs, source paths and labels matched this checkout. The initial `course-sources-790694d.json` has 11 courses and 229 chapters. Later snapshots are cumulative. Each row below describes the scope of that addition only. Read `additions[]` for details, including exclusions, versions and supplementary sources. The first two additions use `file` and the others use `files[]`.
+
+| Private snapshot suffix after `course-sources-` | Added chapters | Scope and verification history |
+| --- | ---: | --- |
+| `2026-12-30-math2043.json` | 42 | One file, no checksum recorded. |
+| `2026-12-30-math3043.json` | 27 | One file, checksum previously verified. |
+| `2026-12-30-comp3111.json` | 30 | 20 verified PDFs. Use physical page numbers when printed lecture numbers differ. |
+| `2026-12-30-math3312.json` | 38 | 24 verified numbered decks. `FinalExamReview.pdf` was excluded for this course. Use physical pages for overlays and handwritten inserts. |
+| `2026-12-30-math4223.json` | 36 | Chapters 1–4 of the supplied book and the matching course website. The mapping records printed and physical pages. The PDF checksum was verified. |
+| `2026-12-31-comp3511.json` | 46 | 14 verified files. See the location change above. |
+| `2026-12-31-comp5621.json` | 47 | Six verified files including the supplementary slides. See the location change above. |
+| `2026-12-31-comp5212.json` | 55 | 20 verified PDFs including incremental slide builds. See the location change above. |
+| `2026-12-31-phys1112-phys1114.json` | 48 | Chapters 01–24 cover PHYS1112 and 25–48 cover PHYS1114. All 51 PDF hashes were verified. Three files duplicate other files byte for byte. |
+| `2026-12-31-elec1100.json` | 24 | All 14 supplied decks, numbered 02–15, were verified. No lecture 01 was supplied. |
+
+The checksums above reflect checks during each addition or a later review. This handover rechecked the 40 relocated files and did not repeat the remaining PDF audits.
+
 - Preserve the original export and its `commit` field. When adding material, work from the latest private copy and save a merged, versioned JSON file outside Git. Keep `courses[]` records with `title`, `attribution` and `chapters[]`. Each chapter has `file`, `id`, `label`, `reference` and an optional `inline` array. Match on course and stable chapter ID. Record any source URLs, page ranges, author and license details actually available. Preserve older entries, validate the JSON and give the owner the new path. Update the private-file locator here without publishing the references.
-- All 622 archived chapter IDs and paths matched the manifests. The 14 ELEC1100 PDF hashes were verified. All 51 physics PDFs matched their recorded SHA-256 hashes, covering 48 distinct files. The previous addition verified all 20 COMP5212 files. Earlier checks covered the six COMP5621 files. The previous addition verified all 14 COMP3511 files. The MATH4223 PDF checksum and chapter references were checked against the supplied materials. All 24 MATH3312 file hashes were verified during the preceding addition. At the previous review the MATH3043 file and all 20 COMP3111 PDFs matched their recorded SHA-256 values. The MATH2043 file exists but its record has no checksum. Older course references were preserved without re-auditing their underlying materials.
 - If the archive is inaccessible in a fresh session, check for a newer location from the owner. A checkout with history can recover the initial credits from the manifests, numbered chapters and downloads at `790694d` using `git show`. Keep any new entries separately for merging if necessary. Never invent missing sources.
-- **Pending MATH2023 review.** The earlier handover reported that the source named CC BY-NC 4.0 but linked to CC BY-NC-SA 4.0. The archived notice in chapter 24 includes the original link. Bring both to the owner’s attention for the centralized credits before publishing. Avoid silently resolving the discrepancy or dropping the notice.
+- **Pending MATH2023 review.** The earlier handover reported CC BY-NC 4.0 in the source wording. The archived chapter 24 notice links to CC BY-NC-SA 4.0. This review confirmed the archived link only. Bring both to the owner’s attention for the centralized credits before publishing. Avoid silently resolving the discrepancy or dropping the notice.
 
 ### Details worth preserving during edits
 
@@ -260,7 +283,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 
 ### Tools and commands
 
-Use the repository root. The Windows checkout used Node.js **24.24.0**, npm **11.21.3** and Pandoc **3.1.11.1**. CI uses Node **24** and the same Pandoc version. The [test package](tests/package.json) pins **@playwright/test 1.62.1** through its [lockfile](tests/package-lock.json). The build and Node’s built-in test runner need no npm installation.
+Use the repository root. The Windows checkout used Node.js **24.24.0**, npm **11.21.3** and Pandoc **3.1.11.1**. CI uses Node **24** and the same Pandoc version. The [test package](tests/package.json) pins **@playwright/test 1.62.1** and its [lockfile](tests/package-lock.json) fixes the dependency tree. The build and Node’s built-in test runner need no npm installation.
 
 ```sh
 node --version
@@ -271,7 +294,7 @@ git diff --check
 git status --short
 ```
 
-For documentation-only work, skip regeneration. The full build suite makes its own temporary copy and runs Pandoc on every chapter. For a quick handover link check use `node --test --test-name-pattern="^local file links in " tests/build.test.mjs` and `git diff --check`. That test covers file paths in this document only. Check same-document anchors, README links and relevant external URLs separately.
+For documentation-only work, skip regeneration. The full build suite copies `_src/` to a temporary directory and runs Pandoc on every chapter. The clean-build subprocess has a 120-second timeout. If it times out, inspect elapsed time and machine load separately from byte differences. For a quick handover link check use `node --test --test-name-pattern="^local file links in " tests/build.test.mjs` and `git diff --check`. That test covers file paths in this document only. Check same-document anchors, README links and relevant external URLs separately. For a broader review, `node --test --test-skip-pattern="^a clean build" tests/build.test.mjs` skips the temporary rebuild, including the stale-file and `.nojekyll` checks. The `--list` command below enumerates Playwright tests without opening browsers.
 
 If a user explicitly prohibits opening a document, check whether tests read it. In particular, `test:build` normally parses this file. For that specific restriction use `node --test --test-skip-pattern="^local file links in " tests/build.test.mjs` and report the omission. Restore the complete checks when the restriction ends.
 
@@ -282,7 +305,7 @@ npm --prefix tests run test:browser -- --project=edge --grep="COMP2711"
 npm --prefix tests run test:browser -- --project=edge --fully-parallel --workers=2
 ```
 
-For both projects, reuse the existing Playwright cache on this PC if present. Set this variable for the current PowerShell process. On another machine use that machine’s existing cache. A missing shell alone does not require a new desktop browser.
+For both projects, reuse the existing Playwright cache on this PC if present. Set this variable for the current PowerShell process. On another machine use that machine’s existing cache. If the matching shell is missing, see the [test setup](tests/README.md#full-suite) for the shell-only installation.
 
 ```powershell
 $env:PLAYWRIGHT_BROWSERS_PATH = 'D:\-A-Program\CodexTools\ms-playwright'
@@ -298,7 +321,7 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [site.mjs](tests/site.mjs) | Derives page, destination, course and chapter expectations from authoring files independently of the generated pages. |
 | [build.test.mjs](tests/build.test.mjs) | Script syntax, byte-for-byte clean build, stale or missing output, `.nojekyll`, local CSS resources, manifests, source-credit regressions, embed and snippet markup, handover file links, global index, chapter numbering and unique demo targets. |
 | [browser.mjs](tests/browser.mjs) | Serves the checkout on a temporary loopback port, blocks off-site requests on the fixture page and surfaces script and local HTTP failures. No running server or original PDFs are required. |
-| [site.spec.mjs](tests/site.spec.mjs) | All pages, local links and fragments, IDs, images, headings, named controls, active navigation, searches, Utilities rows, exact downloads, clipboard behaviour, sidebar layout and static reading. Compares Python text, C++ block counts, Make tabs and ordered MathML annotations with source. |
+| [site.spec.mjs](tests/site.spec.mjs) | All pages, local links and fragments, IDs, images, headings, named controls, active navigation, searches, Utilities rows, exact downloads, clipboard behaviour, sidebar layout and static reading. Compares Python text in COMP1021 and COMP5621, C++ block counts, Make tabs and ordered MathML annotations with source. The suite does not compile or run the course code samples. |
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs), [physics-labs.mjs](tests/physics-labs.mjs) | One browser test per course with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the three helper modules. |
 
@@ -337,7 +360,7 @@ npm --prefix tests run test:browser -- --list
 [Site tests](.github/workflows/site-tests.yml) runs on branch pushes, pull requests and manual dispatch. Build, Edge and Chromium run concurrently on Ubuntu 24.04. Each browser job uses two workers and the checked-in output. CI reuses Edge when available and installs only the Chromium headless shell for that project. The browser matrix keeps running if one browser fails. Superseded runs for the same branch or pull request are cancelled. Failure artifacts are retained for seven days. The workflow is read-only. GitHub Pages deployment is separate.
 
 1. Diagnose failures first. Check the working tree, Pandoc version, output line endings, available Edge channel and local browser cache. A blocked loopback connection can prevent the test browser from reaching the server. Resolve local permissions through the normal approval process where possible. A reproducible assertion failure needs investigation.
-2. Push when the user requests it or when persistent local testing problems warrant the owner’s CI fallback. Respect narrower instructions for the current task. Check the intended remote, branch and history, review generated and untracked files, stage only the intended changes and run `git diff --cached --check`. Keep private reference files out. A push to the Pages branch can also publish the site.
+2. Push only within the current authorization. The earlier CI fallback applies only to persistent local testing problems after diagnosis and cannot override an instruction to wait for explicit permission. Check the intended remote, branch and history, review generated and untracked files, stage only the intended changes and run `git diff --cached --check`. Keep private reference files out. A push to the Pages branch can also publish the site.
 3. This repository uses SHA-256 Git objects. Verify with `git rev-parse --show-object-format`. Keep the compatible checkout v6 action and full verified action pins. Use compatible history and a normal push. If Git appears stuck, check for a GitHub Desktop account chooser. **Promptly remind the owner to select the appropriate account** when selection is needed.
 4. Verify the remote commit after a push. Unless the owner takes over verification for that push, check the Build, Edge and Chromium jobs for the intended revision. Check Pages separately before reporting a live deployment. For the MATH2043, MATH3043, COMP3111, MATH3312, MATH4223, COMP3511, COMP5621, COMP5212, PHYS1112-PHYS1114 and ELEC1100 pushes the owner chose to monitor Actions and Pages. That choice was specific to those pushes. For a commit-only request, leave the commit local.
 

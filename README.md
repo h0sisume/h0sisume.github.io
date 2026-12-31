@@ -14,9 +14,11 @@ A personal collection of what I learn at university, the things I build, and the
 
 ## Reading the notes
 
-Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find words in the text or code. Results can point to a whole chapter or a topic within it. The link icon beside a chapter gives you a bookmarkable address.
+Each course reader is one continuous page. Under **Academy → Others**, PHYS1112 and PHYS1114 share the University Physics reader. Searching either code finds it.
 
-The 21 courses contain **622 chapters and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find words in the text or code. Results can point to a whole chapter or a topic within it. The link icon beside a chapter gives you a bookmarkable address.
+
+The 21 readers contain **622 chapters, 2,122 searchable topics and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -46,7 +48,7 @@ The course codes below open the Markdown files in this repository. The interacti
 
 ## Run locally
 
-Open [index.html](index.html) from a local copy or serve the repository root with any static web server. The generated pages, scripts, fonts and illustrations are included. No installation is needed to read the site. Navigation, chapter links, formulas, examples and downloads work with JavaScript disabled. JavaScript adds search, interactive controls and code copying.
+Open [index.html](index.html) from a local copy or serve the repository root with any static web server. The generated pages, scripts, fonts and illustrations are included. No installation is needed to read the site. Navigation, chapter links, formulas, written examples and downloads work with JavaScript disabled. JavaScript adds search, interactive controls and code copying.
 
 The site targets desktop and mobile browsers, with Edge and Chrome as the main targets. It uses HTML, CSS, JavaScript, SVG and native MathML. GitHub Pages serves the checked-in files directly.
 
@@ -56,7 +58,7 @@ Use Node.js 24 and [Pandoc](https://pandoc.org/installing.html) **3.1.11.1** on 
 
 1. Edit the profile, navigation or page list in [`_src/content.mjs`](_src/content.mjs). Change the shared header and Home in [layout.mjs](_src/layout.mjs), section layouts in [sections.mjs](_src/sections.mjs) and interface icons in [icons.mjs](_src/icons.mjs).
 2. After editing `_src/`, run `node _src/build.mjs` from the repository root. Review the generated `index.html` files, course downloads and [search index](assets/page-index.js) with the source changes. Handwritten CSS, browser scripts and SVGs in [assets](assets/) are served directly. Changes confined to those assets or documentation need no rebuild.
-3. Open the changed pages and run `npm --prefix tests run test:build` for site changes. This check builds a temporary copy and leaves the checkout untouched. Include both the sources and the generated files in the same change.
+3. Open the changed pages and run `npm --prefix tests run test:build` for site changes. This check builds a temporary copy of `_src/` and compares it with the checkout. Include both the sources and the generated files in the same change. Keep the [LF line endings](.gitattributes) for generated files, including on Windows.
 
 Child order controls navigation. Titles normally produce lowercase directory names. Set `slug` to preserve a URL across a rename or to give a non-Latin title a stable path. The builder leaves old output in place, so check for stale files after a move. Keep [`.nojekyll`](.nojekyll) so Pages serves the Markdown downloads directly.
 
@@ -64,10 +66,10 @@ Child order controls navigation. Titles normally produce lowercase directory nam
 
 Start with a manifest such as [COMP2211](_src/comp2211/index.mjs) and a [numbered chapter](_src/comp2211/04.md). For a new course, create `_src/<lowercase-code>/index.mjs` and register its export under the relevant subject in [content.mjs](_src/content.mjs). The [course renderer](_src/course.mjs) builds both the reader and the download from the numbered Markdown files.
 
-- Flatten the groups in order. Each `[id, label]` pair describes one file, starting at `01.md`. The label appears in the sidebar. Global search uses the chapter’s Markdown title. Keep the chapter ID stable to preserve bookmarks.
+- Flatten the groups in order. Each `[id, label]` pair describes one file, starting at `01.md`. The label appears in the sidebar. Global search uses the chapter’s Markdown title and course code. The download includes numbered titles and omits sidebar groups. Keep chapter IDs stable to preserve bookmarks. Renaming a topic can change its fragment link.
 - Start each chapter with one `##` title and an introductory paragraph. Use `###` for searchable topics. Include worked examples for difficult steps. Courses can cover the same concept from different perspectives.
 - Use GitHub-style tables and language-tagged fences. Preserve Python indentation and literal Makefile recipe tabs. With `math: true`, Pandoc renders `$...$` and `$$...$$` as MathML. Use `\vert` inside table cells.
-- Map an exact topic heading to a unique key in `course.demos`. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a [browser scenario](tests/demos.spec.mjs) under the same key. The text should still explain the result on its own.
+- Use a plain-text topic heading that occurs once in the course. Map it to a key in `course.demos` that is unique across the shared test scenarios. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a [browser scenario](tests/demos.spec.mjs) under the same key. The text should still explain the result on its own.
 
 ### Projects, technology lists and collections
 
@@ -97,6 +99,6 @@ npm --prefix tests ci
 npm --prefix tests run test:browser -- --project=edge --fully-parallel --workers=2
 ```
 
-[Site tests](.github/workflows/site-tests.yml) runs build checks, Edge and Chromium on GitHub. Deployment is separate. See the [testing guide](tests/README.md) for the full suite and [HANDOVER.md](HANDOVER.md) for implementation details and continuity between development sessions.
+The [Site tests workflow](.github/workflows/site-tests.yml) runs the build checks and both browser projects in parallel. The browser jobs serve the committed files. The Chromium project uses Playwright’s headless shell. GitHub Pages deploys separately. See the [testing guide](tests/README.md) for the full suite and [HANDOVER.md](HANDOVER.md) for implementation details and continuity between development sessions.
 
 Host Grotesk, IBM Plex Mono and STIX Two Math are served locally. Their license files are in [assets/fonts](assets/fonts/).
