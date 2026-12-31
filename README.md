@@ -16,7 +16,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find words in the text or code. Results can point to a whole chapter or a topic within it. The link icon beside a chapter gives you a bookmarkable address.
 
-The 18 courses contain **495 chapters and 91 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+The 19 courses contain **550 chapters and 101 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -30,6 +30,7 @@ The course codes below open the Markdown files in this repository. The interacti
 | [COMP2711](academy/comp/comp2711/COMP2711.md) | Discrete Mathematical Tools for Computer Science | 19 | Find a shortest route with a queue |
 | [COMP3111](academy/comp/comp3111/COMP3111.md) | Software Engineering | 30 | Change a task duration and find the new critical path |
 | [COMP3511](academy/comp/comp3511/COMP3511.md) | Operating Systems | 46 | See why adding a page frame can cause more faults |
+| [COMP5212](academy/comp/comp5212/COMP5212.md) | Machine Learning | 55 | Mask future tokens and watch how attention weights change |
 | [COMP5621](academy/comp/comp5621/COMP5621.md) | Computer Networks | 47 | Change video quality and predict when playback stalls |
 | [MATH1013](academy/math/math1013/MATH1013.md) | Calculus IB | 22 | Move a secant towards a tangent |
 | [MATH1014](academy/math/math1014/MATH1014.md) | Calculus II | 32 | Build a square wave from harmonics |

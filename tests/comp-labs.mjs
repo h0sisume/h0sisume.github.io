@@ -4,6 +4,99 @@ const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 const choice = (lab, name) => lab.getByRole('combobox', { name, exact: true });
 
 export const scenarios = {
+  async mlSigns(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Perfect 2 · Complexity 0.500');
+    await choice(lab, 'Inputs').selectOption('AAAA');
+    await expect(out).toContainText('Perfect 2 · Complexity 0.375');
+    await choice(lab, 'Inputs').selectOption('ABCD');
+    await expect(out).toContainText('Perfect 16 · Complexity 1.000');
+  },
+
+  async mlShrink(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Ridge 1.50, -0.50 · Lasso 2.00, 0.00');
+    await slider(lab, 'Penalty × 10').press('End');
+    await expect(out).toContainText('Ridge 0.60, -0.20 · Lasso 0.00, 0.00');
+    await slider(lab, 'Penalty × 10').press('Home');
+    await expect(out).toContainText('Ridge 3.00, -1.00 · Lasso 3.00, -1.00');
+  },
+
+  async mlTemp(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('P(true) = 0.2857 · Loss 1.2528');
+    await choice(lab, 'True class').selectOption('1');
+    await expect(out).toContainText('Winner 1 · P(true) = 0.5714');
+    await slider(lab, 'Temperature × 10').press('Home');
+    await expect(out).toContainText('Winner 1 · P(true) = 0.9990 · Loss 0.0010');
+  },
+
+  async mlGain(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Leaf values -2.00, 2.00 · Gain 11.00 · Split');
+    await slider(lab, 'Rows on left').press('Home');
+    await expect(out).toContainText('Gain 5.00');
+    await slider(lab, 'Leaf L2 (λ)').press('Home');
+    await expect(out).toContainText('Gain 9.67');
+    await slider(lab, 'Leaf cost (γ)').press('End');
+    await expect(out).toContainText('Gain -14.33 · Keep parent');
+  },
+
+  async mlLloyd(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('SSE 21.17');
+    await choice(lab, 'Start').selectOption('4 and 10');
+    await expect(out).toContainText('SSE 17.00');
+    await choice(lab, 'Stage').selectOption('Initial');
+    await expect(out).toContainText('SSE 26.00');
+  },
+
+  async mlPlane(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Retained 50.0% · Squared error 5.00');
+    await slider(lab, 'Angle (degrees)').press('Home');
+    await expect(out).toContainText('Retained 80.0% · Squared error 2.00');
+    await slider(lab, 'Angle (degrees)').press('End');
+    await expect(out).toContainText('Retained 20.0% · Squared error 8.00');
+  },
+
+  async mlField(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Field 8 × 8 · Jump 2');
+    await slider(lab, 'Pool stride').press('Home');
+    await expect(out).toContainText('Field 6 × 6 · Jump 1');
+    await choice(lab, 'Last kernel').selectOption('5');
+    await slider(lab, 'Pool stride').press('End');
+    await expect(out).toContainText('Field 12 × 12 · Jump 2');
+  },
+
+  async mlMask(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Context 3.00');
+    await slider(lab, 'Query position').press('Home');
+    await expect(out).toContainText('Context 1.00');
+    await choice(lab, 'Access').selectOption('Full');
+    await expect(out).toContainText('Context 7.00');
+  },
+
+  async mlClip(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Raw 3.00 · Objective 2.40');
+    await choice(lab, 'Advantage').selectOption('-2');
+    await expect(out).toContainText('Raw -3.00 · Objective -3.00');
+    await slider(lab, 'Ratio (%)').press('Home');
+    await expect(out).toContainText('Objective -1.60');
+  },
+
+  async mlNoise(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('Sum 1.342 · SNR 4.00');
+    await slider(lab, 'Retained (%)').press('Home');
+    await expect(out).toContainText('Sum -0.795 · SNR 0.01');
+    await slider(lab, 'Retained (%)').press('End');
+    await expect(out).toContainText('Sum 1.890 · SNR 99.00');
+  },
+
   async netTrain(lab) {
     const out = lab.locator('output');
     await expect(out).toContainText('First arrival 9 ms · Last arrival 12 ms');

@@ -150,6 +150,16 @@ translation, replacement faults, disk movement, inode indexing and access rights
 npm --prefix tests run test:browser -- --project=edge --grep=COMP3511
 ```
 
+COMP5212 checks open Machine Learning from COMP, find Sauer’s lemma globally
+and use the reader to reach the attention mask demo and Kaiming initialization.
+Ten scenarios in `comp-labs.mjs` cover Rademacher complexity, shrinkage,
+softmax temperature, split gain, Lloyd updates, PCA, receptive fields, causal
+attention, PPO clipping and diffusion noise.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=COMP5212
+```
+
 COMP5621 checks open Computer Networks from COMP, find longest prefix matching
 globally and follow course search results to adaptive playback and Python
 socket code. The JavaScript-disabled check compares both Python examples

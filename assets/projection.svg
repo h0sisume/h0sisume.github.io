@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Measurements projected onto a fitted direction</title>
+  <g transform="translate(195 118) rotate(-25)">
+    <ellipse rx="166" ry="61" fill="#8d45fb" fill-opacity=".10" stroke="#6c42ad" stroke-width="2"/>
+    <ellipse rx="112" ry="42" fill="#8d45fb" fill-opacity=".14" stroke="#9763df" stroke-width="2"/>
+    <path d="M-183 0H177m-13-10 16 10-16 10" stroke="#f3e9ff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-138 0v-24m42 24v35m36-35v-42m38 42v23M18 0v-29M59 0v42M97 0v-21m39 21v19" stroke="#c79fff" stroke-width="3" stroke-dasharray="5 3"/>
+    <path d="M-144-6h12V6h-12zm42 0h12V6h-12zm36 0h12V6h-12zm38 0h12V6h-12zm40 0h12V6H12zm41 0h12V6H53zm38 0h12V6H91zm39 0h12V6h-12z" fill="#f2e5ff"/>
+    <g fill="#af75ff" stroke="#1c0e34" stroke-width="3">
+      <circle cx="-138" cy="-24" r="10"/><circle cx="-96" cy="35" r="10"/>
+      <circle cx="-60" cy="-42" r="10"/><circle cx="-22" cy="23" r="10"/>
+      <circle cx="18" cy="-29" r="10"/><circle cx="59" cy="42" r="10"/>
+      <circle cx="97" cy="-21" r="10"/><circle cx="136" cy="19" r="10"/>
+    </g>
+  </g>
+</svg>

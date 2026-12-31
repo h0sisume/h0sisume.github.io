@@ -64,6 +64,12 @@ const pageIndex = [
     "path": "academy/comp/comp3511/index.html"
   },
   {
+    "title": "COMP5212",
+    "subtitle": "Machine Learning",
+    "section": "Academy / COMP",
+    "path": "academy/comp/comp5212/index.html"
+  },
+  {
     "title": "COMP5621",
     "subtitle": "Computer Networks",
     "section": "Academy / COMP",
@@ -1360,6 +1366,336 @@ const pageIndex = [
     "title": "An access matrix for the print service",
     "section": "COMP3511",
     "path": "academy/comp/comp3511/index.html#matrix",
+    "chapter": true
+  },
+  {
+    "title": "What can a training sample tell us?",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#risk",
+    "chapter": true
+  },
+  {
+    "title": "Probably approximately correct learning",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#pac",
+    "chapter": true
+  },
+  {
+    "title": "From concentration to uniform convergence",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#uniform",
+    "chapter": true
+  },
+  {
+    "title": "Rademacher complexity as a random labeling game",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#signs",
+    "chapter": true
+  },
+  {
+    "title": "Why a ghost sample controls the generalization gap",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#ghost",
+    "chapter": true
+  },
+  {
+    "title": "Counting patterns and Massart’s lemma",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#growth",
+    "chapter": true
+  },
+  {
+    "title": "Shattering and VC dimension",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#vc",
+    "chapter": true
+  },
+  {
+    "title": "From Sauer’s lemma to a sample requirement",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#sauer",
+    "chapter": true
+  },
+  {
+    "title": "Least squares as an orthogonal projection",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#squares",
+    "chapter": true
+  },
+  {
+    "title": "Unique predictions and unstable coefficients",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#rank",
+    "chapter": true
+  },
+  {
+    "title": "Ridge shrinks and Lasso selects",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#penalties",
+    "chapter": true
+  },
+  {
+    "title": "Bending a linear predictor with features and kernels",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#kernels",
+    "chapter": true
+  },
+  {
+    "title": "Quantifying uncertainty in least squares",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#uncertainty",
+    "chapter": true
+  },
+  {
+    "title": "From log-odds to a decision",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#odds",
+    "chapter": true
+  },
+  {
+    "title": "Convex loss without a finite solution",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#convex",
+    "chapter": true
+  },
+  {
+    "title": "Softmax for mutually exclusive outcomes",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#softmax",
+    "chapter": true
+  },
+  {
+    "title": "AdaBoost turns weak rules into a weighted vote",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#votes",
+    "chapter": true
+  },
+  {
+    "title": "Fitting corrections instead of starting over",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#residuals",
+    "chapter": true
+  },
+  {
+    "title": "A decision tree learns a partition",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#splits",
+    "chapter": true
+  },
+  {
+    "title": "What averaging can and cannot remove",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#forest",
+    "chapter": true
+  },
+  {
+    "title": "XGBoost chooses a correction using curvature",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#xgboost",
+    "chapter": true
+  },
+  {
+    "title": "K-means alternates two exact minimizations",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#lloyd",
+    "chapter": true
+  },
+  {
+    "title": "Choosing clusters for a purpose",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#clusters",
+    "chapter": true
+  },
+  {
+    "title": "What a random projection preserves",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#jl",
+    "chapter": true
+  },
+  {
+    "title": "Principal components and optimal reconstruction",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#pca",
+    "chapter": true
+  },
+  {
+    "title": "When principal directions are trustworthy",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#ppca",
+    "chapter": true
+  },
+  {
+    "title": "What a hidden layer adds",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#networks",
+    "chapter": true
+  },
+  {
+    "title": "Backpropagation is a reverse use of the chain rule",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#backprop",
+    "chapter": true
+  },
+  {
+    "title": "Keeping signals alive at initialization",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#initial",
+    "chapter": true
+  },
+  {
+    "title": "Choosing an optimizer",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#optimizers",
+    "chapter": true
+  },
+  {
+    "title": "Why the smallest training loss can be the wrong checkpoint",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#regularize",
+    "chapter": true
+  },
+  {
+    "title": "Convolution learns a detector once",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#conv",
+    "chapter": true
+  },
+  {
+    "title": "Location, pooling and receptive fields",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#spatial",
+    "chapter": true
+  },
+  {
+    "title": "Making depth trainable",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#resnet",
+    "chapter": true
+  },
+  {
+    "title": "An RNN shares a function across time",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#rnn",
+    "chapter": true
+  },
+  {
+    "title": "Predicting an output sequence",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#decoding",
+    "chapter": true
+  },
+  {
+    "title": "Multi-head self-attention",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#attention",
+    "chapter": true
+  },
+  {
+    "title": "From attention to a transformer block",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#blocks",
+    "chapter": true
+  },
+  {
+    "title": "What pretraining teaches and what it costs",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#pretrain",
+    "chapter": true
+  },
+  {
+    "title": "Sparse computation with a mixture of experts",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#experts",
+    "chapter": true
+  },
+  {
+    "title": "Fine-tuning a model to answer a request",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#distill",
+    "chapter": true
+  },
+  {
+    "title": "Policy gradients and human preferences",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#reward",
+    "chapter": true
+  },
+  {
+    "title": "Why direct preference optimization works",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#dpo",
+    "chapter": true
+  },
+  {
+    "title": "Comparing PPO and GRPO updates",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#ppo",
+    "chapter": true
+  },
+  {
+    "title": "An image as a sequence of patches",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#vit",
+    "chapter": true
+  },
+  {
+    "title": "Learning a common space for images and language",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#clip",
+    "chapter": true
+  },
+  {
+    "title": "From reconstruction to the evidence lower bound",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#elbo",
+    "chapter": true
+  },
+  {
+    "title": "Gradients through samples and tests of a generator",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#vae",
+    "chapter": true
+  },
+  {
+    "title": "Diffusion as two probability chains",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#noise",
+    "chapter": true
+  },
+  {
+    "title": "What a DDPM denoiser predicts",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#ddpm",
+    "chapter": true
+  },
+  {
+    "title": "Stable Diffusion and the diffusion transformer",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#latent",
+    "chapter": true
+  },
+  {
+    "title": "Joint attention and flow matching",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#flow",
+    "chapter": true
+  },
+  {
+    "title": "What counts as a verified mathematical answer?",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#proofs",
+    "chapter": true
+  },
+  {
+    "title": "When a row is the wrong unit of evaluation",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#evidence",
+    "chapter": true
+  },
+  {
+    "title": "Did the learning system improve?",
+    "section": "COMP5212",
+    "path": "academy/comp/comp5212/index.html#agents",
     "chapter": true
   },
   {

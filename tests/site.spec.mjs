@@ -399,6 +399,26 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('COMP5212 opens from COMP and finds sample bounds, attention and initialization', async ({ page }) => {
+  await page.goto('/academy/comp/');
+  await page.locator('.directory').getByRole('link', { name: /COMP5212 Machine Learning/ }).click();
+  await expect(page).toHaveURL(/\/academy\/comp\/comp5212\/index\.html$/);
+  await expect(page.locator('h1')).toHaveText('COMP5212');
+  const query = await openSearchWithShortcut(page);
+  await query.fill('machine learning');
+  await expect(page.locator('#search li:not([data-fragment]):visible').filter({ hasText: 'COMP5212' })).toHaveCount(1);
+  await query.fill('COMP5212 Sauer');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('sauer');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('middle token see');
+  await page.locator('.matches a[href^="#attention-what"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Block future keys before softmax');
+  await notes.fill('Kaiming');
+  await page.locator('.matches a[href="#initial"]').click();
+  await expect(page.locator('article:target')).toContainText('Kaiming');
+});
+
 test('COMP5621 opens from COMP and finds forwarding, playback and socket examples', async ({ page }) => {
   await page.goto('/academy/comp/');
   await page.locator('.directory').getByRole('link', { name: /COMP5621 Computer Networks/ }).click();
