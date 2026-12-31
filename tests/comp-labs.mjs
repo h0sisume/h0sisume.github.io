@@ -4,6 +4,85 @@ const slider = (lab, name) => lab.getByRole('slider', { name, exact: true });
 const choice = (lab, name) => lab.getByRole('combobox', { name, exact: true });
 
 export const scenarios = {
+  async eeDivider(lab) {
+    const out = lab.locator('output'), load = choice(lab, 'Load (kΩ)');
+    await expect(out).toContainText('Output 2.00 V · Source 1.333 mA');
+    await load.selectOption('Open');
+    await expect(out).toContainText('Output 3.00 V · Source 1.000 mA · Load power 0.000 mW');
+    await load.selectOption('1');
+    await expect(out).toContainText('Output 1.20 V');
+  },
+  async eeNode(lab) {
+    const out = lab.locator('output'), b = slider(lab, 'Source B (V)');
+    await expect(out).toContainText('X = 5.00 V · B supplies 1.00 mA');
+    await b.fill('4.5');
+    await expect(out).toContainText('B carries 0.00 mA');
+    await b.fill('3');
+    await expect(out).toContainText('X = 4.00 V · B absorbs 1.00 mA');
+  },
+  async eeClamp(lab) {
+    const out = lab.locator('output'), input = slider(lab, 'Input (V)');
+    await expect(out).toContainText('Output 5.10 V · Zener 2.20 mA · Knee at 6.80 V');
+    await input.fill('6');
+    await expect(out).toContainText('Output 4.50 V · Zener 0.00 mA');
+    await choice(lab, 'Load (kΩ)').selectOption('1');
+    await input.fill('9');
+    await expect(out).toContainText('Output 4.50 V · Zener 0.00 mA · Knee at 10.20 V');
+  },
+  async eeBjt(lab) {
+    const out = lab.locator('output'), input = slider(lab, 'Input (V)');
+    await expect(out).toContainText('Base 20 μA · Collector 2.0 mA · Output 3.00 V');
+    await input.fill('0.7');
+    await expect(out).toContainText('Cutoff');
+    await input.fill('1.18');
+    await expect(out).toContainText('Saturation');
+    await input.press('End');
+    await expect(out).toContainText('Base 130 μA · Collector 4.8 mA · Output 0.20 V');
+  },
+  async eeBridge(lab) {
+    const out = lab.locator('output'), mode = choice(lab, 'Command');
+    await expect(out).toContainText('A − B = 12 V');
+    await mode.selectOption('Reverse');
+    await expect(out).toContainText('A − B = -12 V');
+    await mode.selectOption('Brake');
+    await expect(out).toContainText('A 0 V · B 0 V');
+    await mode.selectOption('Coast');
+    await expect(out).toContainText('A and B floating');
+  },
+  async eePulse(lab) {
+    const out = lab.locator('output'), duty = slider(lab, 'Duty (%)');
+    await expect(out).toContainText('Mean 3.00 V · RMS 6.00 V · Pulsed 0.300 W · Steady 0.075 W');
+    await duty.press('Home');
+    await expect(out).toContainText('Pulsed 0.000 W · Steady 0.000 W');
+    await duty.press('End');
+    await expect(out).toContainText('Pulsed 1.200 W · Steady 1.200 W');
+  },
+  async eeLight(lab) {
+    const out = lab.locator('output');
+    await expect(out).toContainText('4.00 V · High');
+    await choice(lab, 'LDR position').selectOption('Top');
+    await expect(out).toContainText('1.00 V · Low');
+    await slider(lab, 'LDR (kΩ)').fill('10');
+    await expect(out).toContainText('2.50 V · High');
+  },
+  async eeCarry(lab) {
+    const out = lab.locator('output'), clock = slider(lab, 'Clocks');
+    await clock.fill('3');
+    await expect(out).toContainText('Carry in 0 · Sum bit 0 · Carry out 1');
+    await clock.press('End');
+    await expect(out).toContainText('Carry in 1 · Sum bit 0 · Carry out 1 · 10011 = 19');
+  },
+  async eeRoute(lab) {
+    const out = lab.locator('output'), bumper = choice(lab, 'Bumper');
+    await expect(out).toContainText('Choose left · Junctions 1');
+    await bumper.selectOption('Pressed');
+    await expect(out).toContainText('Stop · Junctions 0');
+    await bumper.selectOption('Released');
+    await slider(lab, 'Sample').fill('5');
+    await expect(out).toContainText('Hold left · Junctions 1');
+    await slider(lab, 'Sample').fill('8');
+    await expect(out).toContainText('Choose right · Junctions 2');
+  },
   async mlSigns(lab) {
     const out = lab.locator('output');
     await expect(out).toContainText('Perfect 2 · Complexity 0.500');

@@ -140,6 +140,12 @@ const pageIndex = [
     "path": "academy/others/index.html"
   },
   {
+    "title": "ELEC1100",
+    "subtitle": "Introduction to Electro-Robot Design",
+    "section": "Academy / Others",
+    "path": "academy/others/elec1100/index.html"
+  },
+  {
     "title": "PHYS1112-PHYS1114",
     "subtitle": "University Physics",
     "section": "Academy / Others",
@@ -3598,6 +3604,150 @@ const pageIndex = [
     "title": "Global Gauss–Bonnet and the Euler characteristic",
     "section": "MATH4223",
     "path": "academy/math/math4223/index.html#euler",
+    "chapter": true
+  },
+  {
+    "title": "How a robot turns charge into motion",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#robot",
+    "chapter": true
+  },
+  {
+    "title": "Wires, resistors, meters and capacitors",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#resistance",
+    "chapter": true
+  },
+  {
+    "title": "Where electrical power goes",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#power",
+    "chapter": true
+  },
+  {
+    "title": "Series and parallel networks under load",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#divider",
+    "chapter": true
+  },
+  {
+    "title": "Kirchhoff’s current and voltage laws",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#kirchhoff",
+    "chapter": true
+  },
+  {
+    "title": "A bridge that resists series-parallel reduction",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#networks",
+    "chapter": true
+  },
+  {
+    "title": "DC sources and the voltage lost inside a battery",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#battery",
+    "chapter": true
+  },
+  {
+    "title": "Keeping logic power steady with a linear regulator",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#regulation",
+    "chapter": true
+  },
+  {
+    "title": "Diode bias and LED current",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#diodes",
+    "chapter": true
+  },
+  {
+    "title": "Zener regulation and the current left for the load",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#zener",
+    "chapter": true
+  },
+  {
+    "title": "Bipolar junction transistors as controlled current paths",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#bjt",
+    "chapter": true
+  },
+  {
+    "title": "From saturation to a logic inverter",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#inverter",
+    "chapter": true
+  },
+  {
+    "title": "H-bridge direction control and the L293",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#bridge",
+    "chapter": true
+  },
+  {
+    "title": "How brushes keep a rotor turning",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#motor",
+    "chapter": true
+  },
+  {
+    "title": "Pulse timing, average voltage and RMS heating",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#pulse",
+    "chapter": true
+  },
+  {
+    "title": "PWM and steering with two motors",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#drive",
+    "chapter": true
+  },
+  {
+    "title": "Light sensors and switching thresholds",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#light",
+    "chapter": true
+  },
+  {
+    "title": "Sampling a stripe with infrared detectors",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#sample",
+    "chapter": true
+  },
+  {
+    "title": "Logic gates and Boolean algebra",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#logic",
+    "chapter": true
+  },
+  {
+    "title": "Building a line follower from a truth table",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#control",
+    "chapter": true
+  },
+  {
+    "title": "Half adders, full adders and one bit of memory",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#adders",
+    "chapter": true
+  },
+  {
+    "title": "The Arduino Nano as a robot controller",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#nano",
+    "chapter": true
+  },
+  {
+    "title": "Branches, loops and decisions that stay responsive",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#flow",
+    "chapter": true
+  },
+  {
+    "title": "Functions and a controller that remembers the route",
+    "section": "ELEC1100",
+    "path": "academy/others/elec1100/index.html#functions",
     "chapter": true
   },
   {

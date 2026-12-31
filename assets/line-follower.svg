@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>Two optical detectors straddle a track ahead of a wheeled robot</title>
+  <path d="M9 81C57 253 153 146 217 119S335 15 380 94" stroke="#6133a2" stroke-width="25"/>
+  <path d="M9 81C57 253 153 146 217 119S335 15 380 94" stroke="#c596ff" stroke-width="3" stroke-dasharray="9 9"/>
+  <g transform="translate(185 131) rotate(-26)" stroke-linejoin="round">
+    <path d="M-74-51H38L64-26V26L38 51H-74Z" fill="#251342" stroke="#ac7bf6" stroke-width="4"/>
+    <g fill="#6f3bc3" stroke="#ccadff" stroke-width="3">
+      <rect x="-58" y="-76" width="72" height="24" rx="6"/>
+      <rect x="-58" y="52" width="72" height="24" rx="6"/>
+    </g>
+    <path d="M-45-75v22m15-22v22m15-22v22m15-22v22M-45 53v22m15-22v22m15-22v22M0 53v22" stroke="#381c70" stroke-width="5"/>
+    <path d="M-19-50v18m0 64v18M0-14h22l13-12h55M0 14h22l13 12h55M-45 0h-16M-45-14h-16M-45 14h-16" stroke="#b588fc" stroke-width="4"/>
+    <rect x="-45" y="-29" width="48" height="58" rx="4" fill="#100a20" stroke="#f5ecff" stroke-width="3"/>
+    <path d="m-27-15 18 15-18 15" stroke="#d3afff" stroke-width="6"/>
+    <path d="M90-26v52" stroke="#eee5ff" stroke-width="6"/>
+    <g fill="#ba90fc" stroke="#23133f" stroke-width="4">
+      <circle cx="90" cy="-26" r="12"/><circle cx="90" cy="26" r="12"/>
+    </g>
+    <path d="M110-34l18 14m-17 54 17-14" stroke="#e0c6ff" stroke-width="4"/>
+  </g>
+</svg>

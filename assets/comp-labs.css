@@ -1,4 +1,4 @@
-/* COMP2211, COMP2611, COMP3111, COMP3511, COMP5212 and COMP5621 share labelled forms and diagrams. */
+/* Shared controls and diagrams for computing, electronics and physics labs. */
 .lab .controls label {
   display: flex;
   align-items: center;

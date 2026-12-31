@@ -1,0 +1,61 @@
+export const elec1100 = {
+  title: 'ELEC1100',
+  subtitle: 'Introduction to Electro-Robot Design',
+  icon: 'bulb',
+  course: {
+    directory: new URL('./', import.meta.url),
+    illustration: 'line-follower.svg',
+    math: true,
+    script: 'elec1100.js',
+    style: 'comp-labs.css',
+    groups: [
+      ['Circuit quantities and networks', [
+        ['robot', 'From charge to robot motion'],
+        ['resistance', 'Resistance and capacitance'],
+        ['power', 'Energy and electrical power'],
+        ['divider', 'Series, parallel and loading'],
+      ]],
+      ['Circuit analysis and supplies', [
+        ['kirchhoff', 'Kirchhoff’s laws and mesh currents'],
+        ['networks', 'Bridge networks and test sources'],
+        ['battery', 'Real sources and voltage sag'],
+        ['regulation', 'Linear regulation and heat'],
+      ]],
+      ['Semiconductors and switches', [
+        ['diodes', 'Diodes, LEDs and bias'],
+        ['zener', 'Zener regulation'],
+        ['bjt', 'Bipolar junction transistors'],
+        ['inverter', 'Saturation and the inverter'],
+      ]],
+      ['Driving the wheels', [
+        ['bridge', 'H-bridge direction control'],
+        ['motor', 'Brushed motors and commutation'],
+        ['pulse', 'Pulse timing, mean and RMS'],
+        ['drive', 'PWM and differential steering'],
+      ]],
+      ['Sensing and digital logic', [
+        ['light', 'Light sensors and thresholds'],
+        ['sample', 'Sampling and line detection'],
+        ['logic', 'Gates and Boolean algebra'],
+        ['control', 'A line follower from a truth table'],
+        ['adders', 'Adders, clocks and memory'],
+      ]],
+      ['Arduino programming', [
+        ['nano', 'Microcontrollers and pin mapping'],
+        ['flow', 'Conditions and loops'],
+        ['functions', 'Functions and a route controller'],
+      ]],
+    ],
+    demos: {
+      'A load changes the divider': 'eeDivider',
+      'When a supply starts absorbing current': 'eeNode',
+      'Where regulation begins': 'eeClamp',
+      'The knee of the transfer curve': 'eeBjt',
+      'Trace the two diagonals': 'eeBridge',
+      'Same average, different heating': 'eePulse',
+      'Which side of the threshold': 'eeLight',
+      'One bit per clock': 'eeCarry',
+      'The same junction twice': 'eeRoute',
+    },
+  },
+};

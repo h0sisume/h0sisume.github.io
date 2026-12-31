@@ -399,6 +399,23 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('ELEC1100 opens from Others and links circuit laws, PWM and the route sketch', async ({ page }) => {
+  await page.goto('/academy/others/');
+  await page.locator('.directory').getByRole('link', { name: /ELEC1100 Introduction to Electro-Robot Design/ }).click();
+  await expect(page.locator('h1')).toHaveText('ELEC1100');
+  const query = await openSearchWithShortcut(page);
+  await query.fill('ELEC1100 Kirchhoff');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('kirchhoff');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('same average, different heating');
+  await page.locator('.matches a[href^="#pulse-same"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Compare pulsed and steady heating');
+  await notes.fill('heldTurn');
+  await page.locator('.matches a[href="#functions"]').click();
+  await expect(page.locator('article:target')).toContainText('Serial.println(action)');
+});
+
 test('PHYS1112-PHYS1114 opens from Others and connects both halves of University Physics', async ({ page }) => {
   await page.goto('/academy/others/');
   await page.locator('.directory').getByRole('link', { name: /PHYS1112-PHYS1114 University Physics/ }).click();

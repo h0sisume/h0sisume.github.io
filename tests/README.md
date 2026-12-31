@@ -194,6 +194,16 @@ angle excess and area of a spherical triangle.
 npm --prefix tests run test:browser -- --project=edge --grep=MATH4223
 ```
 
+The ELEC1100 test opens the reader from Academy → Others and follows global
+and course search results to Kirchhoff’s laws, pulse heating and the Arduino
+route sketch. Nine scenarios in `comp-labs.mjs` check loading, reversed current,
+Zener regulation, transistor saturation, motor commands, PWM power, sensor
+polarity, carry storage and repeated junction readings.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=ELEC1100
+```
+
 The University Physics test opens the reader from Academy → Others, finds it
 by either PHYS1112 or PHYS1114, and follows search results to diffraction,
 gas expansion and total internal reflection. The twelve scenarios in
