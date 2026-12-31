@@ -20,6 +20,7 @@ import { math3312 } from './math3312/index.mjs';
 import { math4223 } from './math4223/index.mjs';
 import { elec1100 } from './elec1100/index.mjs';
 import { physics } from './phys1112-phys1114/index.mjs';
+import { cantonese } from './cantonese/index.mjs';
 
 export const profile = {
   name: 'HOSISUME',
@@ -42,7 +43,7 @@ export const home = {
       children: [
         subject('COMP', 'terminal', [comp1021, comp2011, comp2012, comp2211, comp2611, comp2711, comp3111, comp3511, comp5212, comp5621]),
         subject('MATH', 'sigma', [math1013, math1014, math2023, math2043, math2121, math2421, math3043, math3312, math4223]),
-        subject('Others', 'folder', [elec1100, physics]),
+        subject('Others', 'folder', [elec1100, physics, subject('LANG', 'languages', [cantonese])]),
       ],
     },
     {

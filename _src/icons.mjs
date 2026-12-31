@@ -1,5 +1,6 @@
 // Stroke icons share a 24-unit grid. The GitHub mark uses a solid silhouette.
 const icons = {
+  languages: '<path d="M3 4h13v10H9l-5 4v-4H3zM16 9h5v10h-2v3l-4-3h-4v-5M7 9h5"/>',
   markup: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   javascript: '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M10 10v6a2.5 2.5 0 0 1-5 0m13-5c-2-2.4-6-.5-4.6 1.9.8 1.4 5.2.9 4.9 3.6-.2 2.3-3.7 2.7-5.3.8"/>',
   react: '<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><g stroke-width="1.4"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-60 12 12)"/></g>',

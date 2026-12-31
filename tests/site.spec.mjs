@@ -399,6 +399,46 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('Cantonese opens from LANG and finds vocabulary in both writing systems', async ({ page }) => {
+  await page.goto('/academy/others/');
+  await page.locator('.directory').getByText('LANG').click();
+  await page.locator('.directory').getByRole('link', { name: /Cantonese/ }).click();
+  await expect(page.locator('h1')).toHaveText('Cantonese');
+  await expect(page.locator('.crumbs a')).toHaveText(['Home', 'Academy', 'Others', 'LANG']);
+  const query = await openSearchWithShortcut(page);
+  await query.fill('Cantonese six tones');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('tones');
+  await page.locator('.course-links').getByText('Vocabulary').click();
+  const field = page.getByRole('searchbox', { name: 'Find a word or phrase' });
+  const rows = page.locator('#vocabulary tbody tr:visible');
+  const original = await rows.count();
+  expect(original).toBeGreaterThan(0);
+  for (const term of ['奶茶', 'naai5 caa4', 'náaih chàh', 'naaih chah']) {
+    await field.fill(term);
+    await expect(rows.locator('td:first-child')).toHaveText(['奶茶']);
+  }
+  await field.fill('milk tea');
+  await expect(rows.locator('td:first-child')).toHaveText(['奶茶', '鴛鴦']);
+  await page.locator('.word-filter button').click();
+  await expect(field).toBeFocused();
+  await field.fill('no-such-entry');
+  await expect(page.locator('.word-filter output')).toContainText('No matches');
+  await field.press('Escape');
+  await expect(rows).toHaveCount(original);
+  await field.fill('tea');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('頭痛');
+  await page.locator('.matches a[href="#vocabulary-symptoms-and-care"]').click();
+  await expect(page.locator('.topic:target h3')).toBeInViewport();
+  await expect(field).toHaveValue('');
+  await page.setViewportSize({ width: 320, height: 780 });
+  await expect(page.locator('.word-filter button')).toHaveCSS('white-space', 'nowrap');
+  await page.locator('#vocabulary > p a[href="#vocabulary-tea-and-dim-sum"]').click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Tea and dim sum');
+  expect(await page.locator('.table-wrap').evaluateAll(tables =>
+    tables.filter(table => table.scrollWidth > table.clientWidth + 1).length)).toBe(0);
+});
+
 test('ELEC1100 opens from Others and links circuit laws, PWM and the route sketch', async ({ page }) => {
   await page.goto('/academy/others/');
   await page.locator('.directory').getByRole('link', { name: /ELEC1100 Introduction to Electro-Robot Design/ }).click();

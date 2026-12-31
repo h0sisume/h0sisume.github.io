@@ -152,6 +152,17 @@ const pageIndex = [
     "path": "academy/others/phys1112-phys1114/index.html"
   },
   {
+    "title": "LANG",
+    "section": "Academy / Others",
+    "path": "academy/others/lang/index.html"
+  },
+  {
+    "title": "Cantonese",
+    "subtitle": "廣東話 · Hong Kong Cantonese for beginners",
+    "section": "Academy / Others / LANG",
+    "path": "academy/others/lang/cantonese/index.html"
+  },
+  {
     "title": "Idea",
     "section": "",
     "path": "idea/index.html"
@@ -4036,6 +4047,132 @@ const pageIndex = [
     "title": "Diffraction gratings and the limits of resolution",
     "section": "PHYS1112-PHYS1114",
     "path": "academy/others/phys1112-phys1114/index.html#resolution",
+    "chapter": true
+  },
+  {
+    "title": "Your first conversation in Hong Kong",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#start",
+    "chapter": true
+  },
+  {
+    "title": "Six tones and two ways to write them",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#tones",
+    "chapter": true
+  },
+  {
+    "title": "Initials, airflow and local variation",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#initials",
+    "chapter": true
+  },
+  {
+    "title": "Vowels, glides and syllable endings",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#finals",
+    "chapter": true
+  },
+  {
+    "title": "Introduce yourself and ask where someone is from",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#names",
+    "chapter": true
+  },
+  {
+    "title": "Numbers, classifiers and phone calls",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#numbers",
+    "chapter": true
+  },
+  {
+    "title": "Ask questions and describe language ability",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#questions",
+    "chapter": true
+  },
+  {
+    "title": "Dates, arrival and duration",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#calendar",
+    "chapter": true
+  },
+  {
+    "title": "Tell the time and describe a day",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#routine",
+    "chapter": true
+  },
+  {
+    "title": "Order at a cha chaan teng",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#ordering",
+    "chapter": true
+  },
+  {
+    "title": "Share dim sum and settle the bill",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#tea",
+    "chapter": true
+  },
+  {
+    "title": "Take a minibus, a taxi or the MTR",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#transport",
+    "chapter": true
+  },
+  {
+    "title": "Find a room, give directions and borrow a book",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#directions",
+    "chapter": true
+  },
+  {
+    "title": "Talk about interests and suggest an outing",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#interests",
+    "chapter": true
+  },
+  {
+    "title": "Make plans and negotiate a meeting time",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#plans",
+    "chapter": true
+  },
+  {
+    "title": "Choose clothes by colour, size and fit",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#clothes",
+    "chapter": true
+  },
+  {
+    "title": "Discuss prices, discounts and payment",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#shopping",
+    "chapter": true
+  },
+  {
+    "title": "Describe symptoms and check on a friend",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#health",
+    "chapter": true
+  },
+  {
+    "title": "Read a message and choose the right register",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#writing",
+    "chapter": true
+  },
+  {
+    "title": "Practice conversations and answers",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#practice",
+    "chapter": true
+  },
+  {
+    "title": "Vocabulary by situation",
+    "section": "Cantonese",
+    "path": "academy/others/lang/cantonese/index.html#vocabulary",
     "chapter": true
   }
 ];

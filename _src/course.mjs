@@ -95,6 +95,12 @@ function chapterView({ id, number, html }) {
 
 export function courseView(page, breadcrumbs) {
   const { chapters, title, subtitle, root, course } = page;
+  const feature = course.illustration
+    ? `<img class="course-art" src="${root}assets/${esc(course.illustration)}" alt="" width="390" height="236">`
+    : `<nav class="course-links" aria-label="Study tools">${course.shortcuts.map(id => {
+      const chapter = chapters.find(item => item.id === id);
+      return `<a href="#${chapter.id}">${esc(chapter.label)}${icon('down')}</a>`;
+    }).join('')}</nav>`;
   return `<main id="main" class="section course">
     <header class="course-intro">
       ${breadcrumbs}
@@ -104,7 +110,7 @@ export function courseView(page, breadcrumbs) {
         <span>${icon('book')} ${chapters.length} chapters</span>
         <a href="${page.download}" download>${icon('download')} Download Markdown</a>
       </div>
-      <img class="course-art" src="${root}assets/${esc(course.illustration)}" alt="" width="390" height="236">
+      ${feature}
     </header>
     <div class="reader">
       ${contents(chapters)}

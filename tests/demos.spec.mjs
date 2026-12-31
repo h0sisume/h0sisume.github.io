@@ -292,6 +292,7 @@ const scenarios = {
 
 // Each lab has its own controls. Reuse the large document across its scenarios.
 for (const { title, path, demos } of courses) {
+  if (!Object.keys(demos).length) continue;
   test(title + ' interactive examples', async ({ page }) => {
     await page.goto('/' + path);
     await expect(page.locator('.lab')).toHaveCount(Object.keys(demos).length);

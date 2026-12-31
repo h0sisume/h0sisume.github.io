@@ -46,8 +46,9 @@ test('stylesheets reference local fonts and images that exist', () => {
 
 test('course manifests have portable IDs, local artwork and no source metadata', () => {
   const academy = home.children.find(section => section.title === 'Academy');
-  const entries = academy.children.flatMap(subject => subject.children).filter(page => page.course);
-  assert.ok(entries.length > 0);
+  const readers = node => node.course ? [node] : (node.children ?? []).flatMap(readers);
+  const entries = readers(academy);
+  assert.equal(entries.length, courses.length);
   for (const { course, title } of entries) {
     assert.ok(!Object.hasOwn(course, 'attribution'), title);
     for (const [, items] of course.groups) {
@@ -57,11 +58,27 @@ test('course manifests have portable IDs, local artwork and no source metadata',
         assert.ok(entry[1].trim());
       }
     }
-    assert.ok(files.includes('assets/' + course.illustration), title);
+    if (course.illustration) assert.ok(files.includes('assets/' + course.illustration), title);
+    else assert.ok(course.shortcuts?.length, title);
     if (course.style) assert.ok(files.includes('assets/' + course.style), title);
-    if (Object.keys(course.demos ?? {}).length) assert.ok(files.includes('assets/' + course.script), title);
+    if (course.script || Object.keys(course.demos ?? {}).length) assert.ok(files.includes('assets/' + course.script), title);
     const ids = course.groups.flatMap(([, items]) => items.map(([id]) => id));
     assert.equal(new Set(ids).size, ids.length, title);
+    for (const id of course.shortcuts ?? []) assert.ok(ids.includes(id), title + ' shortcut ' + id);
+  }
+});
+
+test('Cantonese readings align with characters and use numbered Jyutping', () => {
+  const { chapters } = courses.find(course => course.title === 'Cantonese');
+  for (const { markdown, id } of chapters) {
+    for (const row of markdown.split('\n').filter(line => line.startsWith('| ') && !/^\| (---|Cantonese \|)/.test(line))) {
+      const [phrase, yale, jyutping, gloss] = row.slice(2, -2).split(' | ');
+      const count = phrase.match(/\p{Script=Han}/gu)?.length;
+      assert.ok(count && gloss, id + ' ' + phrase);
+      assert.equal(yale.split(' ').length, count, phrase);
+      assert.equal(jyutping.split(' ').length, count, phrase);
+      assert.match(jyutping, /^[a-z]+[1-6]( [a-z]+[1-6])*$/, phrase);
+    }
   }
 });
 
