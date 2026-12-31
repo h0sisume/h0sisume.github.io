@@ -1,0 +1,10 @@
+@import url("comp-labs.css");
+
+/* Keep both course codes clear of the prism when the heading wraps. */
+.course-intro h1 {
+  max-width: 59%;
+  font-size: clamp(2rem, 4.7vw, 4rem);
+}
+@media (max-width: 600px) {
+  .course-intro h1 { font-size: clamp(1.8rem, 9vw, 2.65rem); }
+}

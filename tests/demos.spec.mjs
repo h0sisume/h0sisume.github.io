@@ -3,6 +3,7 @@ import { test } from './browser.mjs';
 import { courses } from './site.mjs';
 import { scenarios as compLabs } from './comp-labs.mjs';
 import { scenarios as mathLabs } from './math-labs.mjs';
+import { scenarios as physicsLabs } from './physics-labs.mjs';
 
 async function advance(lab, steps, name = 'Next') {
   const button = lab.getByRole('button', { name, exact: true });
@@ -13,6 +14,7 @@ async function advance(lab, steps, name = 'Next') {
 const scenarios = {
   ...compLabs,
   ...mathLabs,
+  ...physicsLabs,
   async implication(lab) {
     const rule = lab.getByRole('combobox');
     await expect(lab.locator('.diff')).toHaveCount(2);

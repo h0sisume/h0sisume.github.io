@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 236" fill="none">
+  <title>A prism separates the colors in a narrow beam of light</title>
+  <path d="M177 15 68 204H286Z" fill="#8d45fb" fill-opacity=".13" stroke="#b782ff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m177 15 23 19 108 187-22-17M68 204l23 17h217M200 34 91 221" stroke="#8953d1" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m177 15 23 19 108 187-22-17Z" fill="#ab72f5" fill-opacity=".23"/>
+  <path d="m8 155 124-62" stroke="#f3e7ff" stroke-width="5" stroke-linecap="round"/>
+  <path d="m50 124 15 2-7 14" stroke="#f3e7ff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M132 93 222 92 379 149V214L226 100Z" fill="#ab72f5" fill-opacity=".14"/>
+  <g stroke-width="3.5" stroke-linecap="round">
+    <path d="m132 93 90-1 157 57" stroke="#ffb89a"/>
+    <path d="m132 93 91 1 156 69" stroke="#ffe2ab"/>
+    <path d="m132 93 92 3 155 83" stroke="#8fe4da"/>
+    <path d="m132 93 93 5 154 98" stroke="#a2b6ff"/>
+    <path d="m132 93 94 7 153 114" stroke="#c68cff"/>
+  </g>
+  <circle cx="132" cy="93" r="5" fill="#fff"/>
+</svg>

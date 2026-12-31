@@ -194,11 +194,22 @@ angle excess and area of a spherical triangle.
 npm --prefix tests run test:browser -- --project=edge --grep=MATH4223
 ```
 
+The University Physics test opens the reader from Academy → Others, finds it
+by either PHYS1112 or PHYS1114, and follows search results to diffraction,
+gas expansion and total internal reflection. The twelve scenarios in
+`physics-labs.mjs` cover projectiles, collisions, rolling, standing waves,
+thermodynamic paths, Carnot efficiency, Gauss’s law, RC charging, magnetic
+deflection, AC resonance, refraction and single-slit diffraction.
+
+```sh
+npm --prefix tests run test:browser -- --project=edge --grep=PHYS1112
+```
+
 ## Extending the tests
 
 Page and chapter expectations come from `_src/content.mjs`, the course manifests
 and the numbered Markdown. Keep the search examples and Makefile check in
 `site.spec.mjs` aligned with intentional content changes. For a new demo, add an
 interaction and expected result under its manifest key in `demos.spec.mjs` or
-one of its scenario modules, `comp-labs.mjs` and `math-labs.mjs`.
+one of its scenario modules, `comp-labs.mjs`, `math-labs.mjs` or `physics-labs.mjs`.
 Playwright writes failure details to the ignored `tests/test-results/` directory.

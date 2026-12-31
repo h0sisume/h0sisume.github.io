@@ -6,7 +6,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 | Section | What you can explore |
 | --- | --- |
-| [Academy](https://h0sisume.github.io/academy/) | Computer science and mathematics notes with worked examples, interactive demos and Markdown downloads. |
+| [Academy](https://h0sisume.github.io/academy/) | Computer science, mathematics and physics notes with worked examples, interactive demos and Markdown downloads. |
 | [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
 | [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
 | [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
@@ -16,7 +16,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 Each course is one continuous page. Press **/** or use the magnifying glass to find a page, chapter or Utilities entry. Try `MATH1014 Fourier`. Inside a course, open **Chapters** and use **Search notes** to find words in the text or code. Results can point to a whole chapter or a topic within it. The link icon beside a chapter gives you a bookmarkable address.
 
-The 19 courses contain **550 chapters and 101 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+The 20 courses contain **598 chapters and 113 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course codes below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -41,6 +41,7 @@ The course codes below open the Markdown files in this repository. The interacti
 | [MATH3043](academy/math/math3043/MATH3043.md) | Real Analysis | 27 | Slice the same curved region in two directions |
 | [MATH3312](academy/math/math3312/MATH3312.md) | Numerical Analysis | 38 | Watch forward Euler turn decay into growth |
 | [MATH4223](academy/math/math4223/MATH4223.md) | Differential Geometry | 36 | Change the angle of a spherical triangle and measure its area |
+| [PHYS1112-PHYS1114](academy/others/phys1112-phys1114/PHYS1112-PHYS1114.md) | University Physics | 48 | Change the slit width and watch the diffraction pattern spread |
 
 ## Run locally
 

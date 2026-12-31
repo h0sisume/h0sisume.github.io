@@ -399,6 +399,27 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('PHYS1112-PHYS1114 opens from Others and connects both halves of University Physics', async ({ page }) => {
+  await page.goto('/academy/others/');
+  await page.locator('.directory').getByRole('link', { name: /PHYS1112-PHYS1114 University Physics/ }).click();
+  await expect(page.locator('h1')).toHaveText('PHYS1112-PHYS1114');
+  const query = await openSearchWithShortcut(page);
+  for (const code of ['PHYS1112', 'PHYS1114']) {
+    await query.fill(code);
+    await expect(page.locator('#search li:not([data-fragment]):visible')).toContainText('University Physics');
+  }
+  await query.fill('PHYS1114 diffraction gratings');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('resolution');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('two paths to twice');
+  await page.locator('.matches a[href^="#paths-two"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Compare two expansion paths');
+  await notes.fill('from glass into air');
+  await page.locator('.matches a[href^="#light-from"]').click();
+  await expect(page.locator('.topic:target .lab')).toHaveAccessibleName('Follow a ray through the critical angle');
+});
+
 test('COMP5212 opens from COMP and finds sample bounds, attention and initialization', async ({ page }) => {
   await page.goto('/academy/comp/');
   await page.locator('.directory').getByRole('link', { name: /COMP5212 Machine Learning/ }).click();

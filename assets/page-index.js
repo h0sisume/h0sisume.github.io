@@ -140,6 +140,12 @@ const pageIndex = [
     "path": "academy/others/index.html"
   },
   {
+    "title": "PHYS1112-PHYS1114",
+    "subtitle": "University Physics",
+    "section": "Academy / Others",
+    "path": "academy/others/phys1112-phys1114/index.html"
+  },
+  {
     "title": "Idea",
     "section": "",
     "path": "idea/index.html"
@@ -3592,6 +3598,294 @@ const pageIndex = [
     "title": "Global Gauss–Bonnet and the Euler characteristic",
     "section": "MATH4223",
     "path": "academy/math/math4223/index.html#euler",
+    "chapter": true
+  },
+  {
+    "title": "Measuring motion in two dimensions",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#motion",
+    "chapter": true
+  },
+  {
+    "title": "Which observer can apply Newton’s laws?",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#newton",
+    "chapter": true
+  },
+  {
+    "title": "Friction, drag and the force needed to turn",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#friction",
+    "chapter": true
+  },
+  {
+    "title": "Work measures the effect of force along a path",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#work",
+    "chapter": true
+  },
+  {
+    "title": "Potential energy and the shape of a force",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#potential",
+    "chapter": true
+  },
+  {
+    "title": "Impulse, momentum and the duration of a collision",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#impulse",
+    "chapter": true
+  },
+  {
+    "title": "Elastic scattering and the center of mass",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#center",
+    "chapter": true
+  },
+  {
+    "title": "Angular motion and rotational kinetic energy",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#rotation",
+    "chapter": true
+  },
+  {
+    "title": "Torque, inertia and angular acceleration",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#torque",
+    "chapter": true
+  },
+  {
+    "title": "Rolling without slipping and moving axes",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#rolling",
+    "chapter": true
+  },
+  {
+    "title": "Angular momentum and gyroscopic precession",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#angular",
+    "chapter": true
+  },
+  {
+    "title": "Inverse-square gravity, circular orbits and escape",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#gravity",
+    "chapter": true
+  },
+  {
+    "title": "Kepler’s laws, spherical shells and apparent gravity",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#orbits",
+    "chapter": true
+  },
+  {
+    "title": "Simple harmonic motion as a rotating projection",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#shm",
+    "chapter": true
+  },
+  {
+    "title": "Pendulums, damping and driven resonance",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#resonance",
+    "chapter": true
+  },
+  {
+    "title": "How a traveling wave carries energy",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#waves",
+    "chapter": true
+  },
+  {
+    "title": "Standing waves, beats and Doppler shifts",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#modes",
+    "chapter": true
+  },
+  {
+    "title": "Temperature, phase changes and heat transfer",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#heat",
+    "chapter": true
+  },
+  {
+    "title": "How molecular impacts produce gas pressure",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#gas",
+    "chapter": true
+  },
+  {
+    "title": "Degrees of freedom and the distribution of speeds",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#speeds",
+    "chapter": true
+  },
+  {
+    "title": "The first law and the area under a pressure curve",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#first",
+    "chapter": true
+  },
+  {
+    "title": "Choosing the right thermodynamic process",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#paths",
+    "chapter": true
+  },
+  {
+    "title": "Heat engines, refrigerators and the second law",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#engines",
+    "chapter": true
+  },
+  {
+    "title": "Carnot cycles, absolute temperature and entropy",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#entropy",
+    "chapter": true
+  },
+  {
+    "title": "How charges create an electric field",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#coulomb",
+    "chapter": true
+  },
+  {
+    "title": "Fields of rods, rings, sheets and dipoles",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#dipole",
+    "chapter": true
+  },
+  {
+    "title": "Electric flux and Gauss’s law",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#flux",
+    "chapter": true
+  },
+  {
+    "title": "Using symmetry to recover the electric field",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#gauss",
+    "chapter": true
+  },
+  {
+    "title": "Electric work, potential energy and voltage",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#voltage",
+    "chapter": true
+  },
+  {
+    "title": "Reconstructing a field from a voltage map",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#gradient",
+    "chapter": true
+  },
+  {
+    "title": "Capacitance and energy in a field",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#capacitance",
+    "chapter": true
+  },
+  {
+    "title": "Dielectrics and the distinction between free and bound charge",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#dielectrics",
+    "chapter": true
+  },
+  {
+    "title": "From carrier drift to battery power",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#current",
+    "chapter": true
+  },
+  {
+    "title": "Kirchhoff’s rules and the charging transient",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#kirchhoff",
+    "chapter": true
+  },
+  {
+    "title": "Magnetic force, circular orbits and helices",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#magnetism",
+    "chapter": true
+  },
+  {
+    "title": "Sorting particles and turning current loops",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#loops",
+    "chapter": true
+  },
+  {
+    "title": "Building magnetic fields from currents",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#biot",
+    "chapter": true
+  },
+  {
+    "title": "Ampère’s law and magnetic materials",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#ampere",
+    "chapter": true
+  },
+  {
+    "title": "Changing flux, generators and Lenz’s law",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#faraday",
+    "chapter": true
+  },
+  {
+    "title": "Induced electric fields and Maxwell’s equations",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#maxwell",
+    "chapter": true
+  },
+  {
+    "title": "Inductance, current transients and electrical oscillations",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#inductance",
+    "chapter": true
+  },
+  {
+    "title": "AC phasors, impedance and resonance",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#ac",
+    "chapter": true
+  },
+  {
+    "title": "Traveling and standing electromagnetic waves",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#radiation",
+    "chapter": true
+  },
+  {
+    "title": "Light at boundaries, in droplets and in the sky",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#light",
+    "chapter": true
+  },
+  {
+    "title": "Coherence and Young’s double slit",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#interference",
+    "chapter": true
+  },
+  {
+    "title": "Thin films and interferometers",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#films",
+    "chapter": true
+  },
+  {
+    "title": "Single-slit diffraction and missing orders",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#diffraction",
+    "chapter": true
+  },
+  {
+    "title": "Diffraction gratings and the limits of resolution",
+    "section": "PHYS1112-PHYS1114",
+    "path": "academy/others/phys1112-phys1114/index.html#resolution",
     "chapter": true
   }
 ];
