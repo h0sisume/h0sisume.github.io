@@ -194,6 +194,8 @@ angle excess and area of a spherical triangle.
 npm --prefix tests run test:browser -- --project=edge --grep=MATH4223
 ```
 
+Use `--grep="LANG1402|Cantonese"` to check both LANG readers, including lookup by either English course code, proposal navigation and IEEE reference search.
+
 The Cantonese checks follow Others → LANG, open the tones chapter through global search and use the vocabulary filter with Traditional Chinese, Yale with and without accents, Jyutping and English. They check clearing, empty results, navigation to a previously filtered group and the narrow layout. The shared tests cover static reading and downloads. Build checks compare the syllable counts in both transcriptions with the characters in each row. They cannot judge the pronunciation itself.
 
 ```sh

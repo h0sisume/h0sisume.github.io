@@ -399,6 +399,24 @@ test('COMP3111 opens from COMP and finds software engineering examples and metri
   await expect(page.locator('article:target')).toHaveId('metrics');
 });
 
+test('LANG1402 and LANG1407 share one English reader and study links', async ({ page }) => {
+  await page.goto('/academy/others/lang/');
+  await page.locator('.directory').getByRole('link', { name: /Academic English/ }).click();
+  await expect(page.locator('h1')).toHaveText('LANG1402-LANG1407');
+  const query = await openSearchWithShortcut(page);
+  for (const code of ['LANG1402', 'LANG1407']) {
+    await query.fill(code);
+    await expect(page.locator('#search a:visible').first()).toHaveJSProperty('href', page.url());
+  }
+  await query.press('Escape');
+  await expect(page.locator('#search')).toBeHidden();
+  await page.locator('.course-links a[href="#proposal"]').click();
+  await expect(page.locator('article:target h2')).toHaveText('Write an engineering proposal');
+  await page.getByRole('searchbox', { name: 'Search course notes' }).fill('IEEE');
+  await page.locator('.matches a[href="#sources-use-numbered-references"]').click();
+  await expect(page.locator('.topic:target h3')).toBeInViewport();
+});
+
 test('Cantonese opens from LANG and finds vocabulary in both writing systems', async ({ page }) => {
   await page.goto('/academy/others/');
   await page.locator('.directory').getByText('LANG').click();

@@ -1,0 +1,22 @@
+/* Language readers use a compact study index instead of artwork. */
+.course-intro > p { max-width: none; }
+.course-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 22px; }
+.course-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--lavender);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.course-links a:hover { color: var(--ink); }
+@media (min-width: 921px) {
+  .course-links { position: absolute; right: 0; bottom: 34px; width: 230px; display: grid; gap: 0; }
+  .course-intro { padding-right: 250px; }
+}
+.chapter { line-height: 1.7; }
+@media print {
+  .course-links { display: none; }
+  .course-intro { padding-right: 0; }
+}

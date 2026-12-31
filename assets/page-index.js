@@ -163,6 +163,12 @@ const pageIndex = [
     "path": "academy/others/lang/cantonese/index.html"
   },
   {
+    "title": "LANG1402-LANG1407",
+    "subtitle": "Academic English for university and engineering",
+    "section": "Academy / Others / LANG",
+    "path": "academy/others/lang/lang1402-lang1407/index.html"
+  },
+  {
     "title": "Idea",
     "section": "",
     "path": "idea/index.html"
@@ -4173,6 +4179,42 @@ const pageIndex = [
     "title": "Vocabulary by situation",
     "section": "Cantonese",
     "path": "academy/others/lang/cantonese/index.html#vocabulary",
+    "chapter": true
+  },
+  {
+    "title": "Academic discussion and teamwork",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#discussion",
+    "chapter": true
+  },
+  {
+    "title": "Build a clear academic argument",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#argument",
+    "chapter": true
+  },
+  {
+    "title": "Paraphrasing, synthesis and citation",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#sources",
+    "chapter": true
+  },
+  {
+    "title": "Analyse an engineering ethics case",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#ethics",
+    "chapter": true
+  },
+  {
+    "title": "Write an engineering proposal",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#proposal",
+    "chapter": true
+  },
+  {
+    "title": "Present a proposal and handle questions",
+    "section": "LANG1402-LANG1407",
+    "path": "academy/others/lang/lang1402-lang1407/index.html#presentation",
     "chapter": true
   }
 ];

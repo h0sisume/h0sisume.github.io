@@ -13,12 +13,14 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 ## Current checkpoint
 
-**2026-12-31 · Windows checkout** `D:\-A-Academy\-A-Project\PersonalWeb`. This revision adds [Cantonese](academy/others/lang/cantonese/index.html) under Academy → Others → [LANG](academy/others/lang/index.html). It is based on `1b229d5`, the documentation commit following ELEC1100 (`2811b28`). The owner requested a commit and push to `main` and will check GitHub Actions and Pages for this Cantonese revision.
+**2027-01-01 · Academic English update based on `29a49b1`.** [LANG1402-LANG1407](academy/others/lang/lang1402-lang1407/index.html) combines academic and engineering English in six short chapters. The owner requested a selective summary for these two courses only and will check GitHub Actions and Pages for this push. Both LANG readers share [lang.css](assets/lang.css). The site was regenerated. All 30 lightweight checks and 16 focused Edge and Chromium tests passed. The full regression suite and clean rebuild were skipped for this short addition. Start from the latest [private archive](#private-course-references).
+
+**2026-12-31 · Cantonese checkpoint** `D:\-A-Academy\-A-Project\PersonalWeb`. This revision adds [Cantonese](academy/others/lang/cantonese/index.html) under Academy → Others → [LANG](academy/others/lang/index.html). It is based on `1b229d5`, the documentation commit following ELEC1100 (`2811b28`). The owner requested a commit and push to `main` and will check GitHub Actions and Pages for this Cantonese revision.
 
 - **Course.** Five groups, 21 chapters and 83 topics. The [download](academy/others/lang/cantonese/Cantonese.md) includes the practice and answer key and 560 vocabulary entries across 17 situations. The [manifest](_src/cantonese/index.mjs) uses chapter shortcuts in the header. The [stylesheet](assets/cantonese.css) stacks the four columns on phones. The [filter](assets/cantonese.js) matches characters, Yale, Jyutping and English. The entries and topic links remain available without JavaScript. No audio was supplied. Listening tasks use a partner or a learner recording.
 - **Verification.** All 30 build checks passed, including a byte-for-byte clean build. Ten focused Edge and Chromium checks passed. The full run started 246 browser tests before an interruption. Playwright’s saved result recorded a pass with no failed tests. Offline Edge checks included 1440, 921, 920, 801, 800, 701, 700, 390 and 320 px, emulated touch, reduced motion and reading without scripts. A 320 px inspection caught a wrapped Clear label and low contrast. Both were fixed and rechecked. The sandbox prevented browser startup, so browser checks ran outside it. Automated checks verify structure and syllable counts. No independent native-speaker review, branded Chrome or physical phone testing.
 - **Previous publication.** Local and remote main matched at `1b229d5` on intake. [Site tests](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52946641446) and the separate [Pages deployment](https://github.com/h0sisume/h0sisume.github.io/actions/runs/52946640341) passed for that revision. These results predate Cantonese.
-- **Source archive.** Start with the Cantonese snapshot in [private course references](#private-course-references). The location note for the 40 older PDFs still applies.
+- **Source archive.** The Cantonese addition is recorded in [private course references](#private-course-references). The location note for the 40 older PDFs still applies.
 
 ### Open items and next step
 
@@ -101,17 +103,17 @@ The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organi
 | Area | HTML pages | Current content and routes |
 | --- | ---: | --- |
 | [Home](index.html) | 1 | Giraffe portrait, orbit, HOSISUME heading and “Welcome to my little universe!” with the shared navigation, search and GitHub profile. |
-| [Academy](academy/index.html) | 27 | The landing page, three subject directories, the nested LANG directory and 22 course readers. [COMP](academy/comp/index.html) has ten, [MATH](academy/math/index.html) has nine and [Others](academy/others/index.html) has ELEC1100, the combined University Physics reader and LANG → Cantonese. |
+| [Academy](academy/index.html) | 28 | The landing page, three subject directories, the nested LANG directory and 23 course readers. [COMP](academy/comp/index.html) has ten, [MATH](academy/math/index.html) has nine and [Others](academy/others/index.html) has ELEC1100, the combined University Physics reader and LANG with Cantonese and Academic English. |
 | [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
 | [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
 | [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
 | [Otaku](otaku/index.html) | 6 | Directory and five empty lists under `anime/`, `manga/`, `game/`, `music/` and `others/`. Search, minimum rating, sorting and reset are implemented. |
 
-The site has **43 HTML pages, 22 Markdown downloads, 643 chapters, 2,205 topic headings and 122 interactive demos**. The global index has **702 destinations** (43 pages + 16 Utilities rows + 643 chapters). The 2,205 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
+The site has **44 HTML pages, 23 Markdown downloads, 649 chapters, 2,223 topic headings and 122 interactive demos**. The global index has **709 destinations** (44 pages + 16 Utilities rows + 649 chapters). The 2,223 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
 
 ### Academy
 
-Each course code links to its authoring manifest. The MATH3312 and MATH4223 readers use the shared math stylesheet and demo helpers. The columns count numbered files, `###` topics and demo mappings. All 22 readers have downloads. The 21 technical readers include demos. Cantonese has conversation practice and a searchable vocabulary.
+Each course code links to its authoring manifest. The MATH3312 and MATH4223 readers use the shared math stylesheet and demo helpers. The columns count numbered files, `###` topics and demo mappings. All 23 readers have downloads. The 21 technical readers include demos. Cantonese has conversation practice and a searchable vocabulary.
 
 | Course | Chapters | Topics | Demos | Scope and interactive examples |
 | --- | ---: | ---: | ---: | --- |
@@ -137,6 +139,7 @@ Each course code links to its authoring manifest. The MATH3312 and MATH4223 read
 | [ELEC1100](_src/elec1100/index.mjs) | 24 | 74 | 9 | Circuit analysis, power supplies, semiconductor switches, motors, sensors, digital logic and Arduino control. |
 | [PHYS1112-PHYS1114](_src/phys1112-phys1114/index.mjs) | 48 | 163 | 12 | University physics from mechanics, waves and thermodynamics through electric and magnetic fields, circuits, electromagnetic waves and optics. |
 | [Cantonese](_src/cantonese/index.mjs) | 21 | 83 | 0 | Hong Kong speech, pronunciation, practical grammar, dialogues, messages, practice and vocabulary. |
+| [LANG1402-LANG1407](_src/lang1402-lang1407/index.mjs) | 6 | 18 | 0 | Academic discussion, argument, sources, engineering ethics, proposals and presentations. |
 
 The expansion in `d39bd3f` added 27 worked topics and 20 demos across COMP2211, COMP2611, COMP2711, MATH2121 and MATH2421. MATH2043 follows MATH2023 in the directory. Its [first chapter](_src/math2043/01.md) gives the eight groups and chapter ranges for offline readers. Keep that table aligned with the manifest when reorganising material. Choose future examples according to the material.
 
@@ -233,17 +236,17 @@ Keep controls labelled and operable with keyboard and touch. Show the numerical 
 
 The owner will process credits centrally later. Keep citations, slide numbers, instructors, term metadata, source paths and license notes in the private archive. Leave course identifiers and academic content in place. Keep PDFs, working extracts and the archive outside the published tree. Preserve the separate bundled font licenses.
 
-Use the **latest merged archive** `course-sources-2026-12-31-cantonese.json` for the 22 readers. On this PC, run the first command to locate it. The other two list the December 30–31 snapshots and the original export. The date directory belongs to the workspace, so it can differ from the filename date.
+Use the **latest merged archive** `course-sources-2027-01-01-lang1402-lang1407.json` for the 23 readers. On this PC, run the first command to locate it. The other two list the December 30–31 snapshots and the original export. The date directory belongs to the workspace, so it can differ from the filename date.
 
 ```powershell
-Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\31\*\course-sources-2026-12-31-cantonese.json" -File
+Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\31\*\course-sources-2027-01-01-lang1402-lang1407.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\3[01]\*\course-sources-*.json" -File
 Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790694d.json" -File
 ```
 
 **Location check, 2026-12-31.** The original materials are under `D:\-A-Academy\-A-Course`. For COMP3511, COMP5621 and COMP5212 only, the archived `lecture\lec\` paths no longer exist. Look in the parent `lecture\` directory for the same filenames. All 40 files there matched their recorded SHA-256 values. Use the archived list to distinguish them from additional files there. At the ELEC1100 review the other 112 paths in `additions[]` existed at their recorded locations. For Cantonese, Units 0–7 moved from `Others\CC1\lectures\Lec` to `Others\CC1\lectures` during implementation. All eight SHA-256 values matched after the move. The Cantonese addition records current paths in `file` and the earlier ones in `originalFile`. No PDFs or private JSON files are needed to build, test or read the website.
 
-**Coverage.** All 643 archived chapter IDs, source paths and labels matched this checkout. The initial `course-sources-790694d.json` has 11 courses and 229 chapters. Later snapshots are cumulative. Each row below describes the scope of that addition only. Read `additions[]` for details, including exclusions, versions and supplementary sources. The first two additions use `file` and the others use `files[]`.
+**Coverage.** All 649 archived chapter IDs, source paths and labels matched this checkout. The initial `course-sources-790694d.json` has 11 courses and 229 chapters. Later snapshots are cumulative. Each row below describes the scope of that addition only. Read `additions[]` for details, including exclusions, versions and supplementary sources. The first two additions use `file` and the others use `files[]`.
 
 | Private snapshot suffix after `course-sources-` | Added chapters | Scope and verification history |
 | --- | ---: | --- |
@@ -258,6 +261,7 @@ Get-ChildItem -Path "$HOME\.codex\visualizations\2026\12\28\*\course-sources-790
 | `2026-12-31-phys1112-phys1114.json` | 48 | Chapters 01–24 cover PHYS1112 and 25–48 cover PHYS1114. All 51 PDF hashes were verified. Three files duplicate other files byte for byte. |
 | `2026-12-31-elec1100.json` | 24 | All 14 supplied decks, numbered 02–15, were verified. No lecture 01 was supplied. |
 | `2026-12-31-cantonese.json` | 21 | Eight CC1 PDFs, Units 0–7, 74 physical pages. Recorded file hashes, chapter ranges and supplementary romanization references. |
+| `2027-01-01-lang1402-lang1407.json` | 6 | Selected material from 19 student note files and one engineering English PDF. |
 
 The checksums above reflect checks during each addition or a later review. The ELEC1100 review rechecked the 40 relocated files and did not repeat the remaining PDF audits.
 
@@ -328,7 +332,7 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs), [physics-labs.mjs](tests/physics-labs.mjs) | One browser test per course that has demos, with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the three helper modules. |
 
-The suite defines **30 build checks and 123 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 246 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
+The suite defines **31 build checks and 127 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 254 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
 ### Fast checks while editing
 

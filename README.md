@@ -6,7 +6,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 | Section | What you can explore |
 | --- | --- |
-| [Academy](https://h0sisume.github.io/academy/) | Computer science, mathematics, electronics, physics and Cantonese. Explore the demos, practise conversations or download the notes. |
+| [Academy](https://h0sisume.github.io/academy/) | Computer science, mathematics, electronics, physics, Cantonese and academic English. Explore the demos, practise conversations or download the notes. |
 | [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
 | [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
 | [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
@@ -20,7 +20,7 @@ Press **/** or use the magnifying glass to find a page, chapter or Utilities ent
 
 Under **Academy → Others → LANG**, [Cantonese](academy/others/lang/cantonese/index.html) pairs Traditional Chinese with Yale, Jyutping and English. Start with the first conversation or jump to [practice and answers](academy/others/lang/cantonese/index.html#practice). The [vocabulary](academy/others/lang/cantonese/index.html#vocabulary) groups 560 entries by situation. Try `奶茶`, `naai5` or `milk tea` in **Find a word or phrase**. The listening exercises use a partner or your own recordings.
 
-The 22 readers contain **643 chapters, 2,205 searchable topics and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+The 23 readers contain **649 chapters, 2,223 searchable topics and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course links below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -48,6 +48,7 @@ The course links below open the Markdown files in this repository. The interacti
 | [ELEC1100](academy/others/elec1100/ELEC1100.md) | Introduction to Electro-Robot Design | 24 | Follow a robot through two junctions with identical sensor readings |
 | [PHYS1112-PHYS1114](academy/others/phys1112-phys1114/PHYS1112-PHYS1114.md) | University Physics | 48 | Change the slit width and watch the diffraction pattern spread |
 | [Cantonese](academy/others/lang/cantonese/Cantonese.md) | Hong Kong Cantonese for beginners | 21 | Order lunch and check the change |
+| [LANG1402-LANG1407](academy/others/lang/lang1402-lang1407/LANG1402-LANG1407.md) | Academic English for university and engineering | 6 | Turn a discussion into a proposal and defend it |
 
 ## Run locally
 
