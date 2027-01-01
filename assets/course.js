@@ -115,7 +115,8 @@
     bar.className = 'sample-bar';
     bar.textContent = code.classList.contains('cpp') ? 'C++'
       : code.classList.contains('python') ? 'Python'
-      : code.classList.contains('makefile') ? 'Makefile' : 'Terminal';
+      : code.classList.contains('makefile') ? 'Makefile'
+      : code.classList.contains('java') ? 'Java' : 'Terminal';
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="11" rx="1"/><path d="M4 13H2V2h10v2"/></svg><span aria-live="polite">Copy</span>';
