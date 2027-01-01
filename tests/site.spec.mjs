@@ -417,6 +417,45 @@ test('LANG1402 and LANG1407 share one English reader and study links', async ({ 
   await expect(page.locator('.topic:target h3')).toBeInViewport();
 });
 
+test('Japanese opens from LANG, finds conjugations and distinguishes voiced kana', async ({ page }) => {
+  await page.goto('/academy/others/lang/');
+  await page.locator('.directory').getByRole('link', { name: /Japanese/ }).click();
+  await expect(page.locator('h1')).toHaveText('Japanese');
+  await expect(page.locator('.crumbs a')).toHaveText(['Home', 'Academy', 'Others', 'LANG']);
+  const query = await openSearchWithShortcut(page);
+  await query.fill('Japanese godan conjugation');
+  await query.press('Enter');
+  await expect(page.locator('article:target')).toHaveId('godan');
+  const notes = page.getByRole('searchbox', { name: 'Search course notes' });
+  await notes.fill('書かせられる');
+  await page.locator('.matches a[href="#combined-long-and-short-forms"]').click();
+  await expect(page.locator('.topic:target h3')).toBeInViewport();
+  await page.locator('.course-links').getByText('Vocabulary').click();
+  const field = page.getByRole('searchbox', { name: 'Find a word or phrase' });
+  const words = page.locator('#vocabulary tbody tr:not([hidden]) td:first-child');
+  for (const term of ['銀行', 'ぎんこう', 'ギンコウ', 'ｷﾞﾝｺｳ', 'ginkou']) {
+    await field.fill(term);
+    await expect(words).toHaveText(['銀行']);
+  }
+  await field.fill('bank');
+  await expect(words).toHaveText(['銀行', 'お札', '振込']);
+  await field.fill('きんこう');
+  await expect(page.locator('.word-filter output')).toContainText('No matches');
+  await field.press('Escape');
+  await expect(field).toHaveValue('');
+  await page.setViewportSize({ width: 320, height: 780 });
+  await field.fill('koohii');
+  await expect(words).toHaveText(['コーヒー']);
+  await expect(words).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('#vocabulary > p a').first()).toBeHidden();
+  await page.locator('.word-filter button').click();
+  await page.locator('#vocabulary > p a[href="#vocabulary-ichidan-verbs"]').click();
+  await expect(page.locator('.topic:target h3')).toHaveText('Ichidan verbs');
+  await expect(field).toHaveValue('');
+  expect(await page.locator('#vocabulary .table-wrap').evaluateAll(tables =>
+    tables.filter(table => table.scrollWidth > table.clientWidth + 1).length)).toBe(0);
+});
+
 test('Cantonese opens from LANG and finds vocabulary in both writing systems', async ({ page }) => {
   await page.goto('/academy/others/');
   await page.locator('.directory').getByText('LANG').click();

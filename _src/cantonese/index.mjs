@@ -4,8 +4,9 @@ export const cantonese = {
   icon: 'languages',
   course: {
     directory: new URL('./', import.meta.url),
-    style: 'cantonese.css',
-    script: 'cantonese.js',
+    vocabulary: 'yue-Hant-HK',
+    style: 'vocabulary.css',
+    script: 'vocabulary.js',
     shortcuts: ['practice', 'vocabulary'],
     groups: [
       ['Sound and script', [

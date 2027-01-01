@@ -6,7 +6,7 @@ A personal collection of what I learn at university, the things I build, and the
 
 | Section | What you can explore |
 | --- | --- |
-| [Academy](https://h0sisume.github.io/academy/) | Computer science, mathematics, electronics, physics, Cantonese and academic English. Explore the demos, practise conversations or download the notes. |
+| [Academy](https://h0sisume.github.io/academy/) | Computer science, mathematics, electronics, physics, Cantonese, Japanese and academic English. Explore the demos, practise conversations or download the notes. |
 | [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
 | [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
 | [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
@@ -20,7 +20,9 @@ Press **/** or use the magnifying glass to find a page, chapter or Utilities ent
 
 Under **Academy → Others → LANG**, [Cantonese](academy/others/lang/cantonese/index.html) pairs Traditional Chinese with Yale, Jyutping and English. Start with the first conversation or jump to [practice and answers](academy/others/lang/cantonese/index.html#practice). The [vocabulary](academy/others/lang/cantonese/index.html#vocabulary) groups 560 entries by situation. Try `奶茶`, `naai5` or `milk tea` in **Find a word or phrase**. The listening exercises use a partner or your own recordings.
 
-The 23 readers contain **649 chapters, 2,223 searchable topics and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
+[Japanese](academy/others/lang/japanese/index.html) starts with a greeting and the two kana scripts. Follow the [verb grid](academy/others/lang/japanese/index.html#godan) through to the [causative-passive](academy/others/lang/japanese/index.html#combined), choose honorifics for a client call or try an [advanced reading](academy/others/lang/japanese/index.html#reading). Search the [2,085 vocabulary entries](academy/others/lang/japanese/index.html#vocabulary) with `銀行`, `ぎんこう`, `ginkou` or `bank`.
+
+The 24 readers contain **695 chapters, 2,422 searchable topics and 122 interactive demos**. Try finding a bug that survives full branch coverage in COMP3111, moving the endpoint of an interval in MATH2043 or exploring why a smaller step can lose digits in MATH3312. The written examples stand on their own. Use **Download Markdown** to keep a whole course, including the original TeX and code, for offline reading.
 
 The course links below open the Markdown files in this repository. The interactive versions are in [Academy](https://h0sisume.github.io/academy/).
 
@@ -48,6 +50,7 @@ The course links below open the Markdown files in this repository. The interacti
 | [ELEC1100](academy/others/elec1100/ELEC1100.md) | Introduction to Electro-Robot Design | 24 | Follow a robot through two junctions with identical sensor readings |
 | [PHYS1112-PHYS1114](academy/others/phys1112-phys1114/PHYS1112-PHYS1114.md) | University Physics | 48 | Change the slit width and watch the diffraction pattern spread |
 | [Cantonese](academy/others/lang/cantonese/Cantonese.md) | Hong Kong Cantonese for beginners | 21 | Order lunch and check the change |
+| [Japanese](academy/others/lang/japanese/Japanese.md) | From kana to advanced Japanese | 46 | Track who made whom do something |
 | [LANG1402-LANG1407](academy/others/lang/lang1402-lang1407/LANG1402-LANG1407.md) | Academic English for university and engineering | 6 | Turn a discussion into a proposal and defend it |
 
 ## Run locally
@@ -75,7 +78,7 @@ Start with a manifest such as [COMP2211](_src/comp2211/index.mjs) and a [numbere
 - Use GitHub-style tables and language-tagged fences. Preserve Python indentation and literal Makefile recipe tabs. With `math: true`, Pandoc renders `$...$` and `$$...$$` as MathML. Use `\vert` inside table cells.
 - Use a plain-text topic heading that occurs once in the course. Map it to a key in `course.demos` that is unique across the shared test scenarios. Set `illustration`, `script` and optional `style` to filenames in `assets/`. Use the helpers in [course.js](assets/course.js) for the interactive part and add a [browser scenario](tests/demos.spec.mjs) under the same key. The text should still explain the result on its own.
 
-For a language reader, see the [Cantonese manifest](_src/cantonese/index.mjs). Give the reader a clear progression and a vocabulary reference. It can use `shortcuts` pointing to chapter IDs in place of artwork and omit demos. Keep the tables readable on narrow screens and in the Markdown download.
+For a language reader, see the [Cantonese manifest](_src/cantonese/index.mjs). Give the reader a clear progression and a vocabulary reference. It can use `shortcuts` pointing to chapter IDs in place of artwork and omit demos. Keep the tables readable on narrow screens and in the Markdown download. [Japanese](_src/japanese/index.mjs) and Cantonese share a [vocabulary filter](assets/vocabulary.js) and [responsive tables](assets/vocabulary.css).
 
 ### Projects, technology lists and collections
 

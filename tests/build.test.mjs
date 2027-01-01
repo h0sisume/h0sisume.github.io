@@ -82,6 +82,33 @@ test('Cantonese readings align with characters and use numbered Jyutping', () =>
   }
 });
 
+test('Japanese vocabulary keeps all four fields and a link for every group', () => {
+  const { chapters } = courses.find(course => course.title === 'Japanese');
+  const { markdown } = chapters.find(chapter => chapter.id === 'vocabulary');
+  const [intro, ...groups] = markdown.split('\n### ');
+  const entries = new Set();
+  let total = 0;
+  for (const group of groups) {
+    const heading = group.split('\n')[0];
+    assert.ok(intro.includes('[' + heading + '](#' + heading.toLowerCase().replaceAll(' ', '-') + ')'), heading);
+    const [header, , ...rows] = group.split('\n').filter(line => line.startsWith('| '));
+    assert.equal(header, '| Japanese | Kana | Romaji | English |');
+    assert.ok(rows.length, heading);
+    for (const row of rows) {
+      const fields = row.slice(2, -2).split(' | ');
+      assert.equal(fields.length, 4, row);
+      const [word, kana, romaji, gloss] = fields;
+      assert.ok(word && gloss, row);
+      assert.match(kana, /^[ぁ-んァ-ンー]+$/u, row);
+      assert.match(romaji, /^[a-z][a-z' -]*$/, row);
+      entries.add(word + '/' + kana);
+      total++;
+    }
+  }
+  assert.ok(entries.size >= 2000);
+  assert.ok(intro.includes(total.toLocaleString('en-US') + ' entries'));
+});
+
 test('Idea embeds and runnable snippets keep markup inside the intended frame', () => {
   assert.throws(() => embed('Demo', 'http://example.org/'), /HTTPS/);
   const remote = embed('A & B', 'https://example.org/?a=1&b=2');

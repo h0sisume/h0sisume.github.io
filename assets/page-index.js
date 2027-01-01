@@ -163,6 +163,12 @@ const pageIndex = [
     "path": "academy/others/lang/cantonese/index.html"
   },
   {
+    "title": "Japanese",
+    "subtitle": "日本語 · From kana to advanced Japanese",
+    "section": "Academy / Others / LANG",
+    "path": "academy/others/lang/japanese/index.html"
+  },
+  {
     "title": "LANG1402-LANG1407",
     "subtitle": "Academic English for university and engineering",
     "section": "Academy / Others / LANG",
@@ -4179,6 +4185,282 @@ const pageIndex = [
     "title": "Vocabulary by situation",
     "section": "Cantonese",
     "path": "academy/others/lang/cantonese/index.html#vocabulary",
+    "chapter": true
+  },
+  {
+    "title": "A route from your first greeting to advanced Japanese",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#start",
+    "chapter": true
+  },
+  {
+    "title": "Hiragana and katakana from the same sound chart",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#kana",
+    "chapter": true
+  },
+  {
+    "title": "Hear timing, pitch and word boundaries",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#sound",
+    "chapter": true
+  },
+  {
+    "title": "Read kanji as words",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#kanji",
+    "chapter": true
+  },
+  {
+    "title": "Nouns, the copula and what a sentence leaves out",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#predicate",
+    "chapter": true
+  },
+  {
+    "title": "Adjectives, adverbs and changes of state",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#adjectives",
+    "chapter": true
+  },
+  {
+    "title": "Point, ask and answer",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#questions",
+    "chapter": true
+  },
+  {
+    "title": "Topic は and subject が",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#topic",
+    "chapter": true
+  },
+  {
+    "title": "Case particles and routes through a sentence",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#particles",
+    "chapter": true
+  },
+  {
+    "title": "Count things, read dates and arrange a time",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#counting",
+    "chapter": true
+  },
+  {
+    "title": "Identify the verb class and the six bases",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#groups",
+    "chapter": true
+  },
+  {
+    "title": "Godan conjugation and the full verb grid",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#godan",
+    "chapter": true
+  },
+  {
+    "title": "Te form, past ta form and sound changes",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#te",
+    "chapter": true
+  },
+  {
+    "title": "Intentions, invitations and commands",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#mood",
+    "chapter": true
+  },
+  {
+    "title": "Aspect, preparation and finishing an action",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#aspect",
+    "chapter": true
+  },
+  {
+    "title": "Transitive pairs and compound verbs",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#pairs",
+    "chapter": true
+  },
+  {
+    "title": "Potential forms, wishes and preferences",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#ability",
+    "chapter": true
+  },
+  {
+    "title": "Permission, requests and obligations",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#requests",
+    "chapter": true
+  },
+  {
+    "title": "Relative clauses and noun modification",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#relative",
+    "chapter": true
+  },
+  {
+    "title": "Quotes, indirect questions and nominalization",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#quoting",
+    "chapter": true
+  },
+  {
+    "title": "Reasons, contrast and conjunctions",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#reasons",
+    "chapter": true
+  },
+  {
+    "title": "Time, overlap and sequence",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#time",
+    "chapter": true
+  },
+  {
+    "title": "Four conditionals and counterfactuals",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#conditions",
+    "chapter": true
+  },
+  {
+    "title": "Purpose, change and decisions",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#purpose",
+    "chapter": true
+  },
+  {
+    "title": "Comparison, degree and limits",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#comparison",
+    "chapter": true
+  },
+  {
+    "title": "Focus particles, quantity and scope",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#focus",
+    "chapter": true
+  },
+  {
+    "title": "Giving, receiving and the direction of a favour",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#giving",
+    "chapter": true
+  },
+  {
+    "title": "Passive, affected experience and spontaneous response",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#passive",
+    "chapter": true
+  },
+  {
+    "title": "Causative verbs for making and letting",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#causative",
+    "chapter": true
+  },
+  {
+    "title": "Causative-passive and stacked endings",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#combined",
+    "chapter": true
+  },
+  {
+    "title": "Evidence, hearsay and certainty",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#evidence",
+    "chapter": true
+  },
+  {
+    "title": "Explanations and sentence-final particles",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#endings",
+    "chapter": true
+  },
+  {
+    "title": "Honorifics, humble language and polite speech",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#respect",
+    "chapter": true
+  },
+  {
+    "title": "Speak politely at work, by email and on the phone",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#work",
+    "chapter": true
+  },
+  {
+    "title": "Casual contractions, rough speech and swearing",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#casual",
+    "chapter": true
+  },
+  {
+    "title": "Read the scope of negative judgements",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#judgment",
+    "chapter": true
+  },
+  {
+    "title": "Necessity, inability and consequences",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#pressure",
+    "chapter": true
+  },
+  {
+    "title": "Formal particles, standards and exceptions",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#formal",
+    "chapter": true
+  },
+  {
+    "title": "Advanced time, concession and accompanying actions",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#advanced-time",
+    "chapter": true
+  },
+  {
+    "title": "Recognise emphasis, criticism and evaluation",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#stance",
+    "chapter": true
+  },
+  {
+    "title": "Formal prose and surviving classical forms",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#written",
+    "chapter": true
+  },
+  {
+    "title": "Build vocabulary through families and collocations",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#words",
+    "chapter": true
+  },
+  {
+    "title": "Advanced reading through argument and comparison",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#reading",
+    "chapter": true
+  },
+  {
+    "title": "Listening for changes, reasons and implied decisions",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#listening",
+    "chapter": true
+  },
+  {
+    "title": "Practice and answers from beginner to advanced",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#practice",
+    "chapter": true
+  },
+  {
+    "title": "Vocabulary by situation",
+    "section": "Japanese",
+    "path": "academy/others/lang/japanese/index.html#vocabulary",
     "chapter": true
   },
   {

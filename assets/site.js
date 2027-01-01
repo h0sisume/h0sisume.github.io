@@ -1,6 +1,6 @@
 // Both searches accept keyboard spellings such as "lhopital" and "Stolz-Cesaro".
 function searchKey(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  return value.toLowerCase().normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC')
     .replace(/(\p{L})['’](?=\p{L})/gu, '$1').replace(/[–—]/g, '-');
 }
 

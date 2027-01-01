@@ -1,0 +1,67 @@
+@import url("lang.css");
+[data-vocabulary="yue-Hant-HK"] { --first-reading: "Yale"; --second-reading: "Jyutping"; }
+[data-vocabulary="ja"] { --first-reading: "Kana"; --second-reading: "Romaji"; }
+[data-vocabulary="ja"] .chapter { font-family: "Host Grotesk", "Yu Gothic", Meiryo, sans-serif; }
+[data-vocabulary="ja"] .chapter:not(#vocabulary) :is(th, td) { min-width: 5.5em; padding: 10px; }
+[data-vocabulary="ja"] #kana :is(th, td) { min-width: 5em; }
+[data-vocabulary="ja"] .chapter > p + p { margin-top: 10px; }
+
+#vocabulary > p + p, #vocabulary > .word-filter + p {
+  max-width: 64ch;
+  margin-top: 20px;
+  font-size: .96em;
+  line-height: 2.1;
+}
+#vocabulary > p a { color: var(--lavender); padding: 5px 2px; }
+#vocabulary > p a:hover { text-decoration: underline; }
+/* Keep results next to the field when the directory spans several paragraphs. */
+@media screen {
+  [data-vocabulary="ja"] .word-filter:has(input:not(:placeholder-shown)) ~ p { display: none; }
+}
+.chapter:where([data-vocabulary="yue-Hant-HK"] *, #vocabulary) {
+  & table { table-layout: fixed; }
+  & :is(th, td) { padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+  & th:first-child { width: 21%; }
+  & th:last-child { width: 28%; }
+  & td:first-child { font-size: 1.12em; letter-spacing: .035em; color: var(--ink); }
+  & td:nth-child(2) { color: #dfbaff; }
+  & td:nth-child(3) { font: .88em/1.75 var(--mono); color: #cdc6da; }
+}
+.word-filter { margin-top: 24px; }
+.word-filter label { display: block; color: var(--lavender); font-weight: 550; }
+.word-filter div { display: flex; gap: 14px; margin: 8px 0; }
+.word-filter input {
+  width: 100%;
+  padding: 10px;
+  background: #0a0812;
+  border: 1px solid #4c415f;
+  font-size: 1rem;
+}
+.word-filter button { flex: none; white-space: nowrap; padding: 8px 12px; }
+.word-filter output { font: .86rem/1.5 var(--mono); color: var(--muted); }
+
+/* Keep each phrase with its readings on a narrow screen. */
+@media screen and (max-width: 700px) {
+  .chapter:where([data-vocabulary="yue-Hant-HK"] *, #vocabulary) {
+    & table, & tbody, & tr, & td { display: block; }
+    & thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    & tbody { border: none; }
+    & tr { padding: 12px 14px; }
+    & tr > td { border: none; padding: 0; }
+    & tr > td + td { margin-top: 5px; border: none; }
+    & td:nth-child(2)::before, & td:nth-child(3)::before {
+      display: inline-block;
+      font: .72rem var(--mono);
+      color: var(--quiet);
+      width: 4.5rem;
+      content: var(--first-reading);
+    }
+    & td:nth-child(3)::before { content: var(--second-reading); }
+  }
+}
+@media print {
+  .word-filter { display: none; }
+  .chapter:where([data-vocabulary="yue-Hant-HK"] *, #vocabulary) td:nth-child(n) { color: inherit; }
+  #vocabulary .topic[hidden] { display: block !important; }
+  #vocabulary tr[hidden] { display: table-row !important; }
+}

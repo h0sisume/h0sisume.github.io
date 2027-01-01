@@ -101,7 +101,7 @@ export function courseView(page, breadcrumbs) {
       const chapter = chapters.find(item => item.id === id);
       return `<a href="#${chapter.id}">${esc(chapter.label)}${icon('down')}</a>`;
     }).join('')}</nav>`;
-  return `<main id="main" class="section course">
+  return `<main id="main" class="section course"${course.vocabulary ? ` data-vocabulary="${esc(course.vocabulary)}"` : ''}>
     <header class="course-intro">
       ${breadcrumbs}
       <h1>${esc(title)}</h1>
