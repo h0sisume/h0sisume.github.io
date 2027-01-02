@@ -29,7 +29,11 @@ test('every page has unique IDs and valid local links, assets and fragments', as
       ids: Array.from(document.querySelectorAll('[id]'), el => el.id),
       refs: Array.from(document.querySelectorAll('[href], [src]'), el =>
         el.getAttribute('href') ?? el.getAttribute('src')),
-      brokenImages: [...document.images].filter(image => !image.naturalWidth || !image.naturalHeight)
+      // Public covers load lazily and are blocked by the local fixture. Exercise
+      // them with deterministic image responses in bangumi.spec.mjs.
+      brokenImages: [...document.images].filter(image =>
+        !image.matches('.gallery .poster img[src^="https://lain.bgm.tv/"]') &&
+        (!image.naturalWidth || !image.naturalHeight))
         .map(image => image.getAttribute('src')),
       headings: document.querySelectorAll('main h1').length,
       current: document.querySelectorAll('#navigation [aria-current]').length,

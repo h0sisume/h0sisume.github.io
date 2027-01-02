@@ -1,5 +1,10 @@
 // Stroke icons share a 24-unit grid. The GitHub mark uses a solid silhouette.
 const icons = {
+  portrait: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>',
+  tiles: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+  columns: '<path d="M3 4h7v16H3zM14 4h7v16h-7z"/>',
+  list: '<path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/>',
+  refresh: '<path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/>',
   languages: '<path d="M3 4h13v10H9l-5 4v-4H3zM16 9h5v10h-2v3l-4-3h-4v-5M7 9h5"/>',
   markup: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/>',
   javascript: '<rect x="2" y="2" width="20" height="20" rx="3"/><path d="M10 10v6a2.5 2.5 0 0 1-5 0m13-5c-2-2.4-6-.5-4.6 1.9.8 1.4 5.2.9 4.9 3.6-.2 2.3-3.7 2.7-5.3.8"/>',

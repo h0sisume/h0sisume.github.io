@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="../../assets/sections.css">
   <script defer src="../../assets/page-index.js"></script>
   <script defer src="../../assets/site.js"></script>
-  <script defer src="../../assets/collection.js"></script>
 </head>
 <body class="inside">
   <div class="sky" aria-hidden="true"></div>
@@ -39,37 +38,9 @@
   <main id="main" class="section">
     <nav aria-label="Breadcrumb" class="crumbs"><a href="../../index.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>Home</a> <span>/</span> <a href="../../otaku/index.html">Otaku</a></nav>
     <h1>Others</h1>
-    <div id="collection">
-      <form hidden>
-        <label>Search
-          <span class="control"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" name="query" placeholder="Title" autocomplete="off"></span>
-        </label>
-        <label>Rating
-          <span class="control">
-            <select name="rating">
-              <option value="">All ratings</option>
-              <option value="9">9 and up</option>
-              <option value="8">8 and up</option>
-              <option value="7">7 and up</option>
-            </select><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </label>
-        <label>Sort by
-          <span class="control">
-            <select name="order">
-              <option value="original">List order</option>
-              <option value="title">Title A–Z</option>
-              <option value="rating">Top rated</option>
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
-            </select><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </span>
-        </label>
-      </form>
-      <ul class="works"></ul>
-      <p class="empty" role="status">No works yet.</p>
-      <button type="button" class="reset" hidden>Reset list</button>
-    </div>
+    <ul class="directory"><li><a class="row" href="../../otaku/others/characters/index.html">
+        <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><span>Characters</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a></li></ul>
   </main>
   <dialog id="search" aria-label="Search pages" data-root="../../">
     <form method="dialog">

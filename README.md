@@ -10,7 +10,15 @@ A personal collection of what I learn at university, the things I build, and the
 | [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
 | [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
 | [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
-| [Otaku](https://h0sisume.github.io/otaku/) | Anime, manga, games, music and other collections. The lists are empty for now. |
+| [Otaku](https://h0sisume.github.io/otaku/) | Browse my Bangumi collections of anime, TV, books, games and characters. Music is reserved for later. |
+
+## Browsing Otaku
+
+[Anime](otaku/anime/index.html) includes both 我的动画 and 我的电视剧. [Manga & Novel](otaku/manga/index.html) includes all my books. [Game](otaku/game/index.html) shows games and [Others → Characters](otaku/others/characters/index.html) shows portraits and names. Select 平铺, 列表 or 分栏 to change the layout. Select a title or picture to open its Bangumi page.
+
+Search works by original or Chinese title, tag or public Bangumi score. Select multiple tags to require all of them. Use **+** on a card for more tags. Character search uses names only. Covers with selected adult-content tags have a 显示封面 button. Community labels can be incomplete.
+
+The galleries need JavaScript. Each opens with a small text snapshot and checks the public Bangumi API for updates. A successful result is cached in that browser for 15 minutes. Use the refresh arrow to check immediately. If the API fails, the last complete list stays visible. Pictures load directly from Bangumi and need a connection.
 
 ## Reading the notes
 
@@ -101,7 +109,13 @@ Add the object to Idea’s `children` in `_src/content.mjs`. The example display
 
 - **Utilities** uses `topic('React', 'react')` for a searchable row. To give it a page, replace the row in place with `{ title: 'React', icon: 'react', html: '<p>…</p>' }` and update the corresponding navigation tests.
 - **Extension** takes `{ title, href }` entries in a group’s `links` array. Publish only contact details intended for public use.
-- **Otaku** accepts entries such as `collection('Anime', 'film', [{ title: 'Example', year: 2024, rating: 8.5 }])`. Only `title` is required. Ratings are out of 10, `href` is optional and the array sets the original order.
+- **Otaku** uses a `gallery` key for Bangumi pages. Music retains the manual `collection(title, icon, works)` template. Its optional entries have a required `title` and optional `year`, `rating` out of 10 and `href`.
+
+### Refreshing the Bangumi snapshots
+
+The regular build uses the checked-in [JSON snapshots](_src/bangumi/) and never contacts Bangumi. To update the fallback lists, run `node _src/sync-bangumi.mjs` followed by `node _src/build.mjs`. Review the public data and four generated pages together before publishing. Browser refreshes only update the visitor’s cache. A saved snapshot can still list works that have since been removed until the snapshot is regenerated.
+
+[The importer and browser](assets/bangumi.js) use [Bangumi’s public API](https://bangumi.github.io/api/) without credentials. Keep the snapshots below 10 MB combined. Include only the public display fields and remote picture URLs. Keep private collections, credentials, individual scores and comments out of the repository.
 
 ## Browser tests
 

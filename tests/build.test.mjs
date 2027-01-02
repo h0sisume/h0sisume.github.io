@@ -33,6 +33,38 @@ test('a clean build reproduces every published page, download and search index',
   t.diagnostic(`${pages.length} pages, ${courses.length} course downloads and assets/page-index.js`);
 });
 
+test('Bangumi snapshots contain only public display fields and match the four galleries', t => {
+  let bytes = 0;
+  const feeds = { anime: [2, 6], manga: [1], game: [4], characters: [] };
+  for (const [key, types] of Object.entries(feeds)) {
+    const folder = key === 'characters' ? 'others/characters' : key;
+    const html = readFileSync(join(root, 'otaku', folder, 'index.html'), 'utf8');
+    const source = readFileSync(join(root, '_src/bangumi', key + '.json'), 'utf8');
+    const snapshot = JSON.parse(source);
+    const embedded = html.match(/<script type="application\/json" id="snapshot">([\s\S]*?)<\/script>/)[1];
+    bytes += Buffer.byteLength(source);
+    assert.deepEqual(JSON.parse(embedded), snapshot);
+    assert.deepEqual(Object.keys(snapshot).sort(), ['items', 'key', 'time', 'user']);
+    assert.equal(snapshot.user, '1261017');
+    assert.equal(snapshot.key, key);
+    assert.ok(Number.isSafeInteger(snapshot.time));
+    assert.equal(new Set(snapshot.items.map(i => i.id)).size, snapshot.items.length);
+    for (const item of snapshot.items) {
+      assert.ok(Number.isSafeInteger(item.id) && item.id > 0);
+      assert.ok(item.name || item.cn);
+      assert.match(item.image, /^(?:https:\/\/lain\.bgm\.tv\/(?:r\/\d+\/)?pic\/|$)/);
+      if (types.length) {
+        assert.deepEqual(Object.keys(item).sort(), ['cn', 'id', 'image', 'name', 'score', 'tags', 'type']);
+        assert.ok(types.includes(item.type));
+        assert.ok(item.tags.every(tag => typeof tag === 'string'));
+        assert.ok(item.score === null || (item.score > 0 && item.score <= 10));
+      } else assert.deepEqual(Object.keys(item).sort(), ['id', 'image', 'name']);
+    }
+  }
+  assert.ok(bytes < 10_000_000);
+  t.diagnostic(bytes + ' bytes of Bangumi JSON');
+});
+
 test('stylesheets reference local fonts and images that exist', () => {
   for (const path of files.filter(path => path.endsWith('.css'))) {
     const css = readFileSync(join(root, path), 'utf8');

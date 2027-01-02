@@ -1,4 +1,5 @@
 import { courseView } from './course.mjs';
+import { galleryView } from './gallery.mjs';
 import { icon } from './icons.mjs';
 import { escapeHTML as esc } from './blocks.mjs';
 
@@ -88,6 +89,7 @@ export function section(page) {
     `<a href="${page.root + item.path}">${index === 0 ? icon('arrow') : ''}${esc(item.title)}</a>`);
   const breadcrumbs = `<nav aria-label="Breadcrumb" class="crumbs">${path.join(' <span>/</span> ')}</nav>`;
   if (page.course) return courseView(page, breadcrumbs);
+  if (page.gallery) return galleryView(page, breadcrumbs);
   const content = page.groups ? extension(page.groups)
     : page.works ? collection(page)
     : reading(page);

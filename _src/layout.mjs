@@ -83,13 +83,15 @@ export function render(page) {
   <link rel="preload" href="${root}assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}assets/site.css">
   <link rel="stylesheet" href="${root}assets/${isHome ? 'home' : 'sections'}.css">
-  ${page.course ? `<link rel="stylesheet" href="${root}assets/course.css">${page.course.math ? `
+  ${page.gallery ? `<link rel="stylesheet" href="${root}assets/gallery.css">
+  <script defer src="${root}assets/bangumi.js"></script>
+  ` : ''}${page.course ? `<link rel="stylesheet" href="${root}assets/course.css">${page.course.math ? `
   <link rel="stylesheet" href="${root}assets/math.css">` : ''}${page.course.style ? `
   <link rel="stylesheet" href="${root}assets/${esc(page.course.style)}">` : ''}
   <script defer src="${root}assets/course.js"></script>${page.course.script ? `
   <script defer src="${root}assets/${esc(page.course.script)}"></script>` : ''}
   ` : ''}<script defer src="${root}assets/page-index.js"></script>
-  <script defer src="${root}assets/site.js"></script>${page.works ? `\n  <script defer src="${root}assets/collection.js"></script>` : ''}
+  <script defer src="${root}assets/site.js"></script>${page.gallery ? `\n  <script defer src="${root}assets/gallery.js"></script>` : ''}${page.works ? `\n  <script defer src="${root}assets/collection.js"></script>` : ''}
 </head>
 <body class="${isHome ? 'home' : 'inside'}">
   <div class="sky" aria-hidden="true"></div>

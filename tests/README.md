@@ -82,6 +82,23 @@ and then the Edge command above.
 Playwright starts and stops a local HTTP server on a free loopback port. It blocks
 off-site requests. No Pages deployment, PDF files or running server are needed.
 
+### Otaku and Bangumi
+
+Use `npm --prefix tests run test:browser -- --project=edge --grep="Bangumi|Otaku|populated collection"`
+for the collection checks. The browser fixtures simulate Bangumi responses and
+remote images locally. They cover both Anime feeds, books, games, character
+portraits, paginated updates, rejected partial data, cache reuse, views, name
+and tag matching, public scores, reset, small screens and failure fallbacks.
+The generic page scan checks local images. The gallery tests check remote
+image selection using simulated responses. Live availability is a separate check.
+
+The build suite compares the embedded lists with the four JSON snapshots,
+checks public fields, unique IDs and the combined size limit, and reproduces
+the pages offline. Updating the snapshots is an explicit contributor action
+described in [the main guide](../README.md#refreshing-the-bangumi-snapshots).
+
+### Site and Academy
+
 The browser tests check local links, fragments, unique IDs, navigation, both searches,
 chapter reading without JavaScript, downloads, Makefile clipboard tabs and each
 interactive demo. For courses with math enabled, the tests compare the TeX in each

@@ -310,7 +310,7 @@ const pageIndex = [
     "path": "otaku/anime/index.html"
   },
   {
-    "title": "Manga",
+    "title": "Manga & Novel",
     "section": "Otaku",
     "path": "otaku/manga/index.html"
   },
@@ -328,6 +328,11 @@ const pageIndex = [
     "title": "Others",
     "section": "Otaku",
     "path": "otaku/others/index.html"
+  },
+  {
+    "title": "Characters",
+    "section": "Otaku / Others",
+    "path": "otaku/others/characters/index.html"
   },
   {
     "title": "From the Python shell to a saved program",

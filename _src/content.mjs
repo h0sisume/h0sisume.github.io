@@ -94,11 +94,13 @@ export const home = {
     {
       title: 'Otaku',
       children: [
-        collection('Anime', 'film'),
-        collection('Manga', 'book'),
-        collection('Game', 'game'),
+        { title: 'Anime', icon: 'film', gallery: 'anime' },
+        { title: 'Manga & Novel', slug: 'manga', icon: 'book', gallery: 'manga' },
+        { title: 'Game', icon: 'game', gallery: 'game' },
         collection('Music', 'music'),
-        collection('Others', 'folder'),
+        { title: 'Others', icon: 'folder', children: [
+          { title: 'Characters', icon: 'portrait', gallery: 'characters' },
+        ] },
       ],
     },
   ],

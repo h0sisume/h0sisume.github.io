@@ -73,7 +73,8 @@ test.describe('phone navigation', () => {
 // Exercise populated states with the real templates without publishing sample entries.
 async function preview(page, section, props) {
   const parent = home.children.find(item => item.title === section);
-  const body = render({ ...parent.children[0], ...props, root: '../../', ancestors: [home, parent] });
+  const template = parent.children.find(child => props.works ? child.works : 'html' in child);
+  const body = render({ ...template, ...props, root: '../../', ancestors: [home, parent] });
   await page.route('**/preview/index.html', route => route.fulfill({ contentType: 'text/html', body }));
   await page.goto('/preview/index.html');
 }

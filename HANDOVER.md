@@ -13,9 +13,9 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 ## Current checkpoint
 
-**2027-01-01 · `main` at `7003b81`** in `D:\-A-Academy\-A-Project\PersonalWeb`. This is the latest implementation commit. The checkout was clean at the start of the handover review. `git ls-remote origin refs/heads/main` returned the same SHA-256 commit as local HEAD and `origin/main`. This documentation review changes only `HANDOVER.md` and `README.md` locally. At review time both are unstaged, with no untracked work. Preserve those edits if still present. No commit or push was requested for this review.
+**2027-01-02 · Otaku galleries on `main`** in `D:\-A-Academy\-A-Project\PersonalWeb`. The Bangumi integration builds on `4493ff6`, which included the prior README edits and Java toolbar label. Check Git for the current revision and any pending changes.
 
-**Handover review.** All 32 lightweight build checks passed. Independent checks covered the three guides’ local links and fragments, all 24 reader inventories and downloads, the generated file set, search counts, and all 695 [private chapter mappings](#private-course-references). Playwright listed 262 tests. The full clean rebuild and browser runs were skipped locally for this documentation-only review. See [implementation history](#implementation-history) for the local test sequence and its limits.
+**Otaku.** The first Bangumi import retrieved 663 animation, 39 TV, 84 book, 187 game and 375 character entries. The initial four JSON snapshots total 328,946 bytes. The live account can change. See [Bangumi galleries](#bangumi-galleries) for the update path.
 
 **Resume here.** Check the working tree first. The [site inventory](#site-inventory) and [implementation map](#implementation-map) locate each feature. For course work, read the [authoring guidance](#adding-or-changing-a-course) and use the latest private archive, `course-sources-2027-01-01-japanese.json`, when source mapping is needed. A fresh clone alone lacks the private archive and any unpublished documentation edits.
 
@@ -24,8 +24,14 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 No feature or repair is queued. Wait for the owner’s next request. These are background items only.
 
 - The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git.
-- The Idea placeholders, Utilities rows without guides, empty Contact group and empty Otaku lists are intentional.
+- The Idea placeholders, Utilities rows without guides, empty Contact group and empty Music collection are intentional. Music is reserved for a future API decision.
 - Physical phones and branded Google Chrome remain untested. The browser suites use desktop Edge and Playwright Chromium with emulated sizes and touch.
+
+### Implementation history
+
+The language readers were added in `29a49b1`, `7202223` and `7003b81`. The initial read-only review at `4493ff6` verified the remote branch, the 24 downloads and all 695 private chapter mappings. All 32 lightweight checks passed then. The new Otaku work adds a separate snapshot check and four browser scenarios per project. Live Edge opened the local Anime page, loaded the covers and received 15 successful API pages. The focused Edge and Chromium run passed 12 checks after allowing the loopback server through the local sandbox.
+
+For the Otaku implementation, all 34 local build checks including clean regeneration and all 270 browser tests passed. The 71 generated files were compared after a final template whitespace cleanup. The only difference was removal of a blank line in Characters. The owner requested a commit and push and chose to check Actions and Pages personally for this push only.
 
 ## Decisions to carry forward
 
@@ -33,6 +39,7 @@ No feature or repair is queued. Wait for the owner’s next request. These are b
 | --- | --- |
 | A prompt introduces or revises a rule for future implementation | Record the rule in `HANDOVER.md` during the same session, even for a small task. State when it applies and preserve any exceptions. Update the existing entry if the rule changes. Keep one-time instructions scoped to their task. |
 | Any site change | Keep the site static and publishable from the repository root on GitHub Pages. Support opening a local copy directly. Preserve the five sections in Japanese vowel order, the existing personal identity, offline reading and ordinary links. |
+| Bangumi collections in Otaku | Keep the pages static. Online browsing is sufficient for these collections. Small public text snapshots under 10 MB combined are allowed. Reference common-quality remote pictures. Use Chinese and Japanese metadata and retain English only when supplied by the API. Do not translate entries, split them by collection status or foreground scores. Use public scores for works. Characters have names and portraits only. These exceptions apply to the Bangumi pages. Preserve offline course reading. |
 | Browser or layout work | Target Edge and Chrome on desktop and phones. Improve compatibility incrementally. Check touch and keyboard use, narrow screens and reduced motion. State which browsers and devices were actually exercised. |
 | Adding or expanding a course | Write a self-contained reference in original words. Cover every core concept, principle, theorem, formula and its conditions within the requested scope. Combine repeated explanations and omit routine examples where that improves clarity. Keep intentional overlap with other courses. Include several worked examples and interactive demos for difficult points in technical courses. Record provenance privately and keep it out of course pages, downloads and manifests. |
 | Language courses under Academy → Others → LANG | Keep the established reader UI. For learning a language, organise the progression around use, grammar and vocabulary, with a vocabulary reference in or alongside the reader. Pictures, technical worked examples and demos are optional. Match the title, depth, sources and transcription to the actual request. The short combined Academic English summary was a specific exception. Neither its reduced scope nor the Japanese online-only source choice carries over to other courses. |
@@ -57,9 +64,9 @@ The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organi
 | [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
 | [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
 | [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
-| [Otaku](otaku/index.html) | 6 | Directory and five empty lists under `anime/`, `manga/`, `game/`, `music/` and `others/`. Search, minimum rating, sorting and reset are implemented. |
+| [Otaku](otaku/index.html) | 7 | Directory, Anime, Manga & Novel, Game, Music placeholder, Others directory and [Characters](otaku/others/characters/index.html). |
 
-The site has **45 HTML pages, 24 Markdown downloads, 695 chapters, 2,422 topic headings and 122 interactive demos**. The global index has **756 destinations** (45 pages + 16 Utilities rows + 695 chapters). The 2,422 topics are searchable within their respective courses. They do not each add a global entry or HTML page.
+The site has **46 HTML pages, 24 Markdown downloads, 695 chapters, 2,422 topic headings and 122 interactive demos**. The global index has **757 destinations** (46 pages + 16 Utilities rows + 695 chapters). Course topics and individual Bangumi entries are searchable within their respective readers and galleries.
 
 ### Academy
 
@@ -108,13 +115,20 @@ Keep these rows in their current order until the owner requests a change.
 - `topic(title, icon)` sets `indexOnly: true`. The two Next.js entries intentionally share `#next-js` under different paths. The singular **Other** retains the plural `others/` slug. To turn a row into a page, replace it in place with a regular page object, consider old fragment links, rebuild, and update the row, route and search expectations in [site.spec.mjs](tests/site.spec.mjs).
 - For Idea, supply trusted `html`. The order of ordinary sibling pages controls previous and next links. `embed()` accepts HTTPS URLs that the provider permits framing. `example()` shows escaped source and starts a sandboxed frame on request. Preserve the body initialisation for snippets beginning with `<script>`.
 - For Extension, edit the appropriate `groups[].links` with `title`, `href` and optionally `icon`. Publish only contact information the owner intends to make public.
-- For Otaku, the third argument to `collection(title, icon, works)` is an ordered list. Each work needs `title` and can include `year`, `rating` out of 10 and `href`. Preserve input order on reset, numeric title sorting and missing dates or ratings after known values when sorting by that field.
+- For manual Otaku lists such as Music, the third argument to `collection(title, icon, works)` is an ordered list. Each work needs `title` and can include `year`, `rating` out of 10 and `href`. Preserve input order on reset, numeric title sorting and missing dates or ratings after known values when sorting by that field.
+
+### Bangumi galleries
+
+- [Content](_src/content.mjs) uses `gallery` keys. Keep the original `manga/` slug for Manga & Novel. Anime combines subject types 2 and 6, with a switch between both, animation and TV. Manga & Novel includes all books (1). Game uses 4. Others contains Characters from the separate character collection endpoint. Music still uses the manual list.
+- [Bangumi API](https://bangumi.github.io/api/) requests use public account `1261017` with credentials omitted. Keep tokens and app secrets out of all files and browser requests. [Shared reader](assets/bangumi.js) retrieves batches of 50, verifies totals, IDs and public status, and selects the display fields. Use `images.common` for subjects and the equivalent 400 px `images.medium` for characters when common is absent. Keep comments, personal ratings and progress out of snapshots. Treat all returned values as untrusted.
+- [Gallery template](_src/gallery.mjs) embeds escaped JSON from [the four snapshots](_src/bangumi/). Run `node _src/sync-bangumi.mjs` explicitly when refreshing the repository copy. Inspect the snapshots and run `node _src/build.mjs` afterward. Public snapshots may retain removed items until replaced. Regular builds and tests never request Bangumi. Never commit a picture cache.
+- [Gallery controls](assets/gallery.js) and [styles](assets/gallery.css) support tiles, list, columns, 36 items per page and a remembered layout. Match both names, combined personal and community tags and the site score. Selected tags intersect. Community labels such as R18 trigger click-to-load covers and can be incomplete. Each gallery checks for a complete update on opening, after 15 minutes while visible and on manual refresh. A fresh browser cache avoids repeated requests. Failures retain the previous list and timestamp. Without JavaScript, use the profile link.
 
 ## Implementation map
 
 ### Stack and file ownership
 
-The site ships static HTML5, CSS, hand-written JavaScript, SVG, WOFF2 fonts and native MathML. There is no application server, client framework, database, bundler or runtime package install. External links and any future remote embeds need a connection. The local site and course materials are self-contained.
+The site ships static HTML5, CSS, hand-written JavaScript, SVG, WOFF2 fonts and native MathML. There is no application server, client framework, database, bundler or runtime package install. External links, Bangumi updates, remote covers and any future remote embeds need a connection. The course materials are self-contained.
 
 | Location | Responsibility |
 | --- | --- |
@@ -291,9 +305,10 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [browser.mjs](tests/browser.mjs) | Serves the checkout on a temporary loopback port, blocks off-site requests on the fixture page and surfaces script and local HTTP failures. No running server or original PDFs are required. |
 | [site.spec.mjs](tests/site.spec.mjs) | All pages, local links and fragments, IDs, images, headings, named controls, active navigation, searches, Utilities rows, exact downloads, clipboard behaviour, sidebar layout and static reading. Compares Python text in COMP1021 and COMP5621, C++ block counts, Make tabs and ordered MathML annotations with source. The suite does not compile or run the course code samples. |
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
+| [bangumi.spec.mjs](tests/bangumi.spec.mjs) | Simulates API and CDN responses. Covers pagination, refresh failures and recovery, cache, public scores, name and tag filters, remote covers, layouts and portrait-only controls. The build suite checks snapshot sizes, fields and generated data. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs), [physics-labs.mjs](tests/physics-labs.mjs) | One browser test per course that has demos, with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the three helper modules. |
 
-The suite defines **33 build checks and 131 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 262 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
+The suite defines **34 build checks and 135 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 270 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
 ### Fast checks while editing
 
