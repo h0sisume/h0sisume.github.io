@@ -2,6 +2,7 @@
   const gallery = document.querySelector('.gallery');
   const key = gallery.dataset.gallery;
   const character = key === 'characters';
+  const music = key === 'music';
   const shelf = gallery.querySelector('.shelf');
   const form = shelf.querySelector('form');
   const { query, tag, score, order } = form.elements;
@@ -16,7 +17,6 @@
   const refresh = shelf.querySelector('.refresh');
   const size = 36;
   const interval = 15 * 60 * 1000;
-  const cacheKey = 'bangumi:v1:' + bangumi.user + ':' + key;
   const collator = new Intl.Collator('zh', { numeric: true, sensitivity: 'base' });
   const selected = new Set();
   const revealed = new Set();
@@ -56,8 +56,9 @@
 
   function cover(item, link) {
     const frame = element('div', 'poster');
-    const picture = bangumi.picture(item.image);
+    const picture = music ? item.image : bangumi.picture(item.image);
     if (!picture) return frame;
+    if (music && !/^https:\/\/medium-media\.vgm\.io\/albums\//.test(picture)) return frame;
     function show() {
       const img = new Image();
       img.alt = '';
@@ -120,17 +121,36 @@
     return group;
   }
 
-  function card(item) {
-    const li = element('li', 'work');
-    const link = element('a', 'work-title', item.cn || item.name);
-    link.href = 'https://bangumi.tv/' + (character ? 'character/' : 'subject/') + item.id;
+  function externalLink(className, text, href) {
+    const link = element('a', className, text);
+    link.href = href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    return link;
+  }
+
+  function albumLinks(item, url) {
+    // Composer credits vary. Link to the complete credits as VGMdb presents them.
+    const links = element('div', 'chips album-links');
+    for (const [label, section] of [['发行', 'album_infobit_large'], ['制作人员', 'collapse_credits'], ['曲目', 'tracklist']]) {
+      const link = externalLink('chip', label, url + '#' + section);
+      link.setAttribute('aria-label', label + ' · ' + item.name);
+      links.append(link);
+    }
+    return links;
+  }
+
+  function card(item) {
+    const li = element('li', 'work');
+    const base = music ? 'https://vgmdb.net/album/' : 'https://bangumi.tv/' + (character ? 'character/' : 'subject/');
+    const link = externalLink('work-title', item.cn || item.name, base + item.id);
     const names = element('div', 'names');
     names.append(link);
+    if (music) names.append(element('span', 'original-name', item.catalog + ' · ' + item.folder));
     if (item.cn && item.cn !== item.name) names.append(element('span', 'original-name', item.name));
     li.append(cover(item, link), names);
-    if (!character) li.append(chips(item));
+    if (music) li.append(albumLinks(item, link.href));
+    else if (!character) li.append(chips(item));
     return li;
   }
 
@@ -141,11 +161,12 @@
   function populate() {
     records = snapshot.items.map(item => ({
       item,
-      text: keyFor([item.cn, item.name, item.score?.toFixed(1), ...(item.tags || [])].join(' ')),
+      category: music ? item.folder : String(item.type),
+      text: keyFor([item.cn, item.name, item.catalog, item.folder, item.score?.toFixed(1), ...(item.tags || [])].join(' ')),
     }));
     for (const category of categories) {
       const id = category.dataset.type;
-      category.querySelector('span').textContent = id ? records.filter(r => r.item.type === +id).length : records.length;
+      category.querySelector('span').textContent = id ? records.filter(r => r.category === id).length : records.length;
     }
     if (!categories.length) shelf.querySelector('.shelf-title span').textContent = records.length;
     if (tag) {
@@ -168,12 +189,15 @@
   function render() {
     const terms = keyFor(query.value.trim()).split(/\s+/);
     const tags = [...selected];
-    const matches = records.filter(({ item, text }) =>
-      (!type || item.type === +type) && matchesScore(item.score) &&
+    const matches = records.filter(({ item, category, text }) =>
+      (!type || category === type) && matchesScore(item.score) &&
       tags.every(t => item.tags.includes(t)) && terms.every(term => text.includes(term))
     ).map(row => row.item);
     if (order.value === 'name') {
       matches.sort((a, b) => collator.compare(a.cn || a.name, b.cn || b.name));
+    } else if (order.value === 'catalog') {
+      matches.sort((a, b) => Number(a.catalog === 'N/A') - Number(b.catalog === 'N/A') ||
+        collator.compare(a.catalog, b.catalog));
     } else if (order.value !== 'original') {
       const direction = order.value === 'high' ? -1 : 1;
       matches.sort((a, b) => a.score && b.score ? direction * (a.score - b.score) : Number(!a.score) - Number(!b.score));
@@ -190,7 +214,7 @@
     list.replaceChildren(...matches.slice(start, start + size).map(card));
     shelf.querySelector('.empty').hidden = matches.length !== 0;
     shelf.querySelector('.result-count').textContent = matches.length
-      ? `${start + 1}–${Math.min(start + size, matches.length)} / ${matches.length}${character ? ' 位' : ' 部'}`
+      ? `${start + 1}–${Math.min(start + size, matches.length)} / ${matches.length}${music ? ' 张' : character ? ' 位' : ' 部'}`
       : '0 项';
     pages.hidden = total === 1;
     pages.firstElementChild.disabled = page === 1;
@@ -265,9 +289,15 @@
     }
   }
 
-  const cached = load(cacheKey);
   const mode = load('bangumi:view');
   if (modes.some(el => el.dataset.mode === mode)) view(mode);
+  if (music) {
+    populate();
+    shelf.hidden = false;
+    return;
+  }
+  const cacheKey = 'bangumi:v1:' + bangumi.user + ':' + key;
+  const cached = load(cacheKey);
   const saved = snapshot;
   try {
     if (cached?.user === bangumi.user && cached.key === key && cached.time > snapshot.time &&

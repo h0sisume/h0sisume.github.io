@@ -1,0 +1,238 @@
+{
+  "key": "music",
+  "user": "47276",
+  "captured": "2027-01-02",
+  "items": [
+    {
+      "id": 9487,
+      "name": "HARDCORE SYNDROME 2",
+      "catalog": "TANOCD-0009",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/78/9487/9487-1563191173.jpg"
+    },
+    {
+      "id": 124817,
+      "name": "HYPER DUO",
+      "catalog": "TCPLUS-0038",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/71/124817/124817-ca67e10a6cc3.png"
+    },
+    {
+      "id": 124175,
+      "name": "IRREGULAR NATION 5",
+      "catalog": "TCPLUS-0034",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/57/124175/124175-e8311d11a8d7.jpg"
+    },
+    {
+      "id": 126867,
+      "name": "MIXPEED ACTION / Kobaryo",
+      "catalog": "PFSA003",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/76/126867/126867-94512040f3b5.jpg"
+    },
+    {
+      "id": 124741,
+      "name": "Mystery Blend",
+      "catalog": "TCPLUS-0036",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/14/124741/124741-e7ee60243e2c.jpg"
+    },
+    {
+      "id": 120185,
+      "name": "WACCA COMPLETE ALBUM",
+      "catalog": "MARVA-0007~9",
+      "folder": "others",
+      "image": "https://medium-media.vgm.io/albums/58/120185/120185-9ada83cd6aab.jpg"
+    },
+    {
+      "id": 125057,
+      "name": "#TPZREMAKE 01 / t+pazolite",
+      "catalog": "CHS-0041",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/75/125057/125057-07c111b96516.png"
+    },
+    {
+      "id": 11449,
+      "name": "A Bug, Touhou, and Honey Milk (Poisoned)",
+      "catalog": "LMPY-0001",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/94/11449/11449-1230425755.png"
+    },
+    {
+      "id": 32562,
+      "name": "Answer from X Girlz",
+      "catalog": "CHS-0011",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/26/32562/32562-1336194630.jpg"
+    },
+    {
+      "id": 135647,
+      "name": "Beatboxer VS Trackmaker feat. KAJI & Kohey / t+pazolite",
+      "catalog": "TCDR-0240",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/74/135647/135647-490d030b02c6.png"
+    },
+    {
+      "id": 62762,
+      "name": "Blossom CENSORED!! E.P.",
+      "catalog": "AECD-045",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/26/62762/62762-1478422102.jpg"
+    },
+    {
+      "id": 124939,
+      "name": "complete deposition",
+      "catalog": "CHS-0032",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/93/124939/124939-75f92be48361.jpg"
+    },
+    {
+      "id": 152115,
+      "name": "DELUSION / t+pazolite",
+      "catalog": "TPDL-0026",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/51/152115/152115-deaa81878d77.png"
+    },
+    {
+      "id": 124087,
+      "name": "DUMMY DISC / t+pazolite",
+      "catalog": "CHS-0043",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/78/124087/124087-87279bb282b6.png"
+    },
+    {
+      "id": 129038,
+      "name": "FAKE CIRCUS / t+pazolite",
+      "catalog": "CHS-0044",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/83/129038/129038-d802533b93cd.png"
+    },
+    {
+      "id": 9909,
+      "name": "for the Lunatix",
+      "catalog": "CHS-0001",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/90/9909/9909-1218214087.jpg"
+    },
+    {
+      "id": 124943,
+      "name": "GARYU KENGEN ET CETERA",
+      "catalog": "CHS-0035",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/34/124943/124943-1f3a7ad17485.png"
+    },
+    {
+      "id": 120590,
+      "name": "Good Evening, HOLLOWood",
+      "catalog": "CHS-0031",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/09/120590/120590-3b8eb607c493.png"
+    },
+    {
+      "id": 107754,
+      "name": "Heartache Debug / t+pazolite",
+      "catalog": "CHS-0040",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/45/107754/107754-e23d81bf4a55.png"
+    },
+    {
+      "id": 9911,
+      "name": "neetmania",
+      "catalog": "CHS-0003",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/11/9911/9911-e26673401ecb.jpg"
+    },
+    {
+      "id": 125056,
+      "name": "NGHTSHFT / t+pazolite",
+      "catalog": "CHS-0039",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/65/125056/125056-4b39a2cb4d37.png"
+    },
+    {
+      "id": 158020,
+      "name": "Omoi ~Omoide~",
+      "catalog": "DKCA-0001",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/02/158020/158020-fde42486bfcf.jpg"
+    },
+    {
+      "id": 56145,
+      "name": "Ponko2 Girlish",
+      "catalog": "CHS-0021~2",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/54/56145/56145-5c06d975c259.png"
+    },
+    {
+      "id": 120800,
+      "name": "Refactoring Travel / t+pazolite",
+      "catalog": "CHS-0037",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/00/120800/120800-c77256816668.jpg"
+    },
+    {
+      "id": 117437,
+      "name": "Screamin' Showcase / t+pazolite & nanahira",
+      "catalog": "CHCF-0001",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/73/117437/117437-f43e9e440086.png"
+    },
+    {
+      "id": 99313,
+      "name": "See you again, HOLLOWood",
+      "catalog": "CHS-0033",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/31/99313/99313-1590229360.png"
+    },
+    {
+      "id": 30498,
+      "name": "songs for X Girlz / t+pazolite",
+      "catalog": "TCSLCD-0003",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/89/30498/30498-1419159580.jpg"
+    },
+    {
+      "id": 121064,
+      "name": "t&T. \"tpz And TOUHOU\" from 2005",
+      "catalog": "CHS-0029",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/46/121064/121064-fb79b793bccb.jpg"
+    },
+    {
+      "id": 115400,
+      "name": "T+ VS SHARK / t+pazolite",
+      "catalog": "N/A",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/00/115400/115400-254bb0644139.png"
+    },
+    {
+      "id": 121059,
+      "name": "The Best of tpz 2 the Best!!!",
+      "catalog": "CHS-0027~8",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/95/121059/121059-2b9c8525c77c.jpg"
+    },
+    {
+      "id": 17172,
+      "name": "Unconnected.",
+      "catalog": "CHS-0007",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/27/17172/17172-1261585678.jpg"
+    },
+    {
+      "id": 9910,
+      "name": "Unlimited Spark!",
+      "catalog": "CHS-0002",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/01/9910/9910-1218215806.jpg"
+    },
+    {
+      "id": 73692,
+      "name": "We are \"Lite Show Magic\"",
+      "catalog": "LSMD-0001",
+      "folder": "t+pazolite",
+      "image": "https://medium-media.vgm.io/albums/29/73692/73692-1513922033.jpg"
+    }
+  ]
+}

@@ -35,7 +35,6 @@ export const profile = {
 const subject = (title, icon, children = []) => ({ title, icon, children, empty: 'No courses yet.' });
 const skill = (title, icon, children = [], slug) => ({ title, icon, children, slug, empty: 'No topics yet.' });
 const topic = (title, icon) => ({ title, icon, indexOnly: true });
-const collection = (title, icon, works = []) => ({ title, icon, works });
 
 export const home = {
   title: 'Home',
@@ -97,7 +96,7 @@ export const home = {
         { title: 'Anime', icon: 'film', gallery: 'anime' },
         { title: 'Manga & Novel', slug: 'manga', icon: 'book', gallery: 'manga' },
         { title: 'Game', icon: 'game', gallery: 'game' },
-        collection('Music', 'music'),
+        { title: 'Music', icon: 'music', gallery: 'music' },
         { title: 'Others', icon: 'folder', children: [
           { title: 'Characters', icon: 'portrait', gallery: 'characters' },
         ] },

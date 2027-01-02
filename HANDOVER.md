@@ -13,7 +13,7 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 
 ## Current checkpoint
 
-**2027-01-02 · Otaku galleries on `main`** in `D:\-A-Academy\-A-Project\PersonalWeb`. The Bangumi integration builds on `4493ff6`, which included the prior README edits and Java toolbar label. Check Git for the current revision and any pending changes.
+**2027-01-02 · Otaku Music on `main`** in `D:\-A-Academy\-A-Project\PersonalWeb`. The Music page builds on the published Bangumi commit `ea8bc54`. The [VGMdb snapshot](#vgmdb-music) contains 33 albums. Check Git for the current revision and any pending changes.
 
 **Otaku.** The first Bangumi import retrieved 663 animation, 39 TV, 84 book, 187 game and 375 character entries. The initial four JSON snapshots total 328,946 bytes. The live account can change. See [Bangumi galleries](#bangumi-galleries) for the update path.
 
@@ -24,7 +24,7 @@ Use this file to resume work on [h0sisume.github.io](https://github.com/h0sisume
 No feature or repair is queued. Wait for the owner’s next request. These are background items only.
 
 - The owner plans to process acknowledgements centrally. Preserve the [private course references](#private-course-references) outside Git.
-- The Idea placeholders, Utilities rows without guides, empty Contact group and empty Music collection are intentional. Music is reserved for a future API decision.
+- The Idea placeholders, Utilities rows without guides and empty Contact group are intentional.
 - Physical phones and branded Google Chrome remain untested. The browser suites use desktop Edge and Playwright Chromium with emulated sizes and touch.
 
 ### Implementation history
@@ -33,10 +33,15 @@ The language readers were added in `29a49b1`, `7202223` and `7003b81`. The initi
 
 For the Otaku implementation, all 34 local build checks including clean regeneration and all 270 browser tests passed. The 71 generated files were compared after a final template whitespace cleanup. The only difference was removal of a blank line in Characters. The owner requested a commit and push and chose to check Actions and Pages personally for this push only.
 
+For Music, all 35 build checks and 22 selected Edge and Chromium checks passed, covering both gallery providers, manual fixtures, global search, keyboard navigation and the all-page scan. The other generated pages were unchanged, so the full Academy browser suite was skipped. Live Edge loaded all 33 remote covers from the local Music page. Layout checks included 320, 390, 1024 and 1440 pixel widths.
+
+The owner chose to keep Music on the local JSON snapshot for now and to check GitHub Actions and Pages personally for this Music push only.
+
 ## Decisions to carry forward
 
 | When | How to proceed |
 | --- | --- |
+| VGMdb Music in Otaku | Use a local JSON snapshot and the shared gallery interface. Keep only collection metadata and links. Load cover images remotely and link to VGMdb for release dates, credits and track lists. Keep these details, image files, audio and session data out of the project. This snapshot workflow applies to Music only. |
 | A prompt introduces or revises a rule for future implementation | Record the rule in `HANDOVER.md` during the same session, even for a small task. State when it applies and preserve any exceptions. Update the existing entry if the rule changes. Keep one-time instructions scoped to their task. |
 | Any site change | Keep the site static and publishable from the repository root on GitHub Pages. Support opening a local copy directly. Preserve the five sections in Japanese vowel order, the existing personal identity, offline reading and ordinary links. |
 | Bangumi collections in Otaku | Keep the pages static. Online browsing is sufficient for these collections. Small public text snapshots under 10 MB combined are allowed. Reference common-quality remote pictures. Use Chinese and Japanese metadata and retain English only when supplied by the API. Do not translate entries, split them by collection status or foreground scores. Use public scores for works. Characters have names and portraits only. These exceptions apply to the Bangumi pages. Preserve offline course reading. |
@@ -64,9 +69,9 @@ The owner uses **A · I · U · E · O** (あ・い・う・え・お) to organi
 | [Idea](idea/index.html) | 3 | Directory plus [Idea 1](idea/idea-1/index.html) and [Idea 2](idea/idea-2/index.html). Both are empty reading pages with adjacent-page navigation. The embed and runnable example helpers are available. No projects have been published here. |
 | [Utilities](utilities/index.html) | 5 | Landing page and four category indexes. There are 16 searchable rows, each with a fragment on its category page. There are no individual technology guides yet. |
 | [Extension](extension/index.html) | 1 | The Contact group is empty. External links contains the owner's GitHub profile. |
-| [Otaku](otaku/index.html) | 7 | Directory, Anime, Manga & Novel, Game, Music placeholder, Others directory and [Characters](otaku/others/characters/index.html). |
+| [Otaku](otaku/index.html) | 7 | Directory, Anime, Manga & Novel, Game, [Music](otaku/music/index.html), Others directory and [Characters](otaku/others/characters/index.html). |
 
-The site has **46 HTML pages, 24 Markdown downloads, 695 chapters, 2,422 topic headings and 122 interactive demos**. The global index has **757 destinations** (46 pages + 16 Utilities rows + 695 chapters). Course topics and individual Bangumi entries are searchable within their respective readers and galleries.
+The site has **46 HTML pages, 24 Markdown downloads, 695 chapters, 2,422 topic headings and 122 interactive demos**. The global index has **757 destinations** (46 pages + 16 Utilities rows + 695 chapters). Course topics and individual Otaku entries are searchable within their respective readers and galleries.
 
 ### Academy
 
@@ -115,11 +120,17 @@ Keep these rows in their current order until the owner requests a change.
 - `topic(title, icon)` sets `indexOnly: true`. The two Next.js entries intentionally share `#next-js` under different paths. The singular **Other** retains the plural `others/` slug. To turn a row into a page, replace it in place with a regular page object, consider old fragment links, rebuild, and update the row, route and search expectations in [site.spec.mjs](tests/site.spec.mjs).
 - For Idea, supply trusted `html`. The order of ordinary sibling pages controls previous and next links. `embed()` accepts HTTPS URLs that the provider permits framing. `example()` shows escaped source and starts a sandboxed frame on request. Preserve the body initialisation for snippets beginning with `<script>`.
 - For Extension, edit the appropriate `groups[].links` with `title`, `href` and optionally `icon`. Publish only contact information the owner intends to make public.
-- For manual Otaku lists such as Music, the third argument to `collection(title, icon, works)` is an ordered list. Each work needs `title` and can include `year`, `rating` out of 10 and `href`. Preserve input order on reset, numeric title sorting and missing dates or ratings after known values when sorting by that field.
+- The older manual `works` array template remains exercised by fixtures. Each work needs `title` and can include `year`, `rating` out of 10 and `href`. Preserve input order on reset, numeric title sorting and missing dates or ratings after known values when sorting by that field.
+
+### VGMdb Music
+
+- The [Music snapshot](_src/vgmdb/music.json) follows [the collection](https://vgmdb.net/db/collection.php?do=view&userid=47276) in folder order. Initially `others` had 6 albums and `t+pazolite` had 27. Check public counts and album links in the browser when updating. Direct HTTP returned a 403 challenge and the unofficial JSON service failed TLS checks. Use the normal browser without exporting cookies. See [Updating Music](README.md#updating-music) for the rebuild.
+- The [gallery template](_src/gallery.mjs) builds folder tabs from the snapshot. Music uses [gallery.js](assets/gallery.js) and [gallery.css](assets/gallery.css) with the same view preference and paging as Bangumi. The list does not poll an API. Search by name, catalogue number and folder. Catalogue sorting puts N/A last.
+- The browser inspection found all 33 album pages had public cover links and sections for release information, credits and tracks. Store only the HTTPS link from the visible cover on `medium-media.vgm.io`. A CSS disc appears if it fails. Album links use the numeric ID. Check the `album_infobit_large`, `collapse_credits` and `tracklist` fragments if VGMdb changes its markup. Some releases credit artists without identifying composers.
 
 ### Bangumi galleries
 
-- [Content](_src/content.mjs) uses `gallery` keys. Keep the original `manga/` slug for Manga & Novel. Anime combines subject types 2 and 6, with a switch between both, animation and TV. Manga & Novel includes all books (1). Game uses 4. Others contains Characters from the separate character collection endpoint. Music still uses the manual list.
+- [Content](_src/content.mjs) uses `gallery` keys. Keep the original `manga/` slug for Manga & Novel. Anime combines subject types 2 and 6, with a switch between both, animation and TV. Manga & Novel includes all books (1). Game uses 4. Others contains Characters from the separate character collection endpoint.
 - [Bangumi API](https://bangumi.github.io/api/) requests use public account `1261017` with credentials omitted. Keep tokens and app secrets out of all files and browser requests. [Shared reader](assets/bangumi.js) retrieves batches of 50, verifies totals, IDs and public status, and selects the display fields. Use `images.common` for subjects and the equivalent 400 px `images.medium` for characters when common is absent. Keep comments, personal ratings and progress out of snapshots. Treat all returned values as untrusted.
 - [Gallery template](_src/gallery.mjs) embeds escaped JSON from [the four snapshots](_src/bangumi/). Run `node _src/sync-bangumi.mjs` explicitly when refreshing the repository copy. Inspect the snapshots and run `node _src/build.mjs` afterward. Public snapshots may retain removed items until replaced. Regular builds and tests never request Bangumi. Never commit a picture cache.
 - [Gallery controls](assets/gallery.js) and [styles](assets/gallery.css) support tiles, list, columns, 36 items per page and a remembered layout. Match both names, combined personal and community tags and the site score. Selected tags intersect. Community labels such as R18 trigger click-to-load covers and can be incomplete. Each gallery checks for a complete update on opening, after 15 minutes while visible and on manual refresh. A fresh browser cache avoids repeated requests. Failures retain the previous list and timestamp. Without JavaScript, use the profile link.
@@ -306,9 +317,10 @@ npm --prefix tests run test:browser -- --project=edge --project=chromium --fully
 | [site.spec.mjs](tests/site.spec.mjs) | All pages, local links and fragments, IDs, images, headings, named controls, active navigation, searches, Utilities rows, exact downloads, clipboard behaviour, sidebar layout and static reading. Compares Python text in COMP1021 and COMP5621, C++ block counts, Make tabs and ordered MathML annotations with source. The suite does not compile or run the course code samples. |
 | [sections.spec.mjs](tests/sections.spec.mjs) | Keyboard, focus, skip link, reduced motion, touch navigation and rotation, Idea pagination and runnable frame, Extension, empty and populated Otaku fixtures, reset and no-JS reading. Also opens a local file with clipboard access unavailable. |
 | [bangumi.spec.mjs](tests/bangumi.spec.mjs) | Simulates API and CDN responses. Covers pagination, refresh failures and recovery, cache, public scores, name and tag filters, remote covers, layouts and portrait-only controls. The build suite checks snapshot sizes, fields and generated data. |
+| [music.spec.mjs](tests/music.spec.mjs) | Checks the VGMdb snapshot UI, catalogue sort, search, folders, remote image fallback, responsive layouts and direct links without using live VGMdb. |
 | [demos.spec.mjs](tests/demos.spec.mjs), [comp-labs.mjs](tests/comp-labs.mjs), [math-labs.mjs](tests/math-labs.mjs), [physics-labs.mjs](tests/physics-labs.mjs) | One browser test per course that has demos, with a named step for each demo. Verifies the mount, heading, accessible name, live output and interactions. Checks reset behaviour where applicable. The main scenario map merges the three helper modules. |
 
-The suite defines **34 build checks and 135 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 270 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
+The suite defines **35 build checks and 137 browser tests per project**, including all 122 demos as steps. The two configured browsers together run 274 tests. These checks cover presentation and interactions. They do not certify the correctness or completeness of the academic material, external websites or all browser and device combinations.
 
 ### Fast checks while editing
 

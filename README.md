@@ -10,15 +10,17 @@ A personal collection of what I learn at university, the things I build, and the
 | [Idea](https://h0sisume.github.io/idea/) | A home for small projects. The first two pages are placeholders. |
 | [Utilities](https://h0sisume.github.io/utilities/) | A searchable list of 16 technology entries across four categories. Individual guides are still to come. |
 | [Extension](https://h0sisume.github.io/extension/) | My GitHub profile and space for future links and contact details. |
-| [Otaku](https://h0sisume.github.io/otaku/) | Browse my Bangumi collections of anime, TV, books, games and characters. Music is reserved for later. |
+| [Otaku](https://h0sisume.github.io/otaku/) | Browse my Bangumi collections of anime, TV, books, games and characters, and my VGMdb album collection. |
 
 ## Browsing Otaku
 
-[Anime](otaku/anime/index.html) includes both 我的动画 and 我的电视剧. [Manga & Novel](otaku/manga/index.html) includes all my books. [Game](otaku/game/index.html) shows games and [Others → Characters](otaku/others/characters/index.html) shows portraits and names. Select 平铺, 列表 or 分栏 to change the layout. Select a title or picture to open its Bangumi page.
+[Anime](otaku/anime/index.html) includes both 我的动画 and 我的电视剧. [Manga & Novel](otaku/manga/index.html) includes all my books. [Game](otaku/game/index.html) shows games and [Others → Characters](otaku/others/characters/index.html) shows portraits and names. Select 平铺, 列表 or 分栏 to change the layout. Select a title or picture to open the original entry.
+
+[Music](otaku/music/index.html) shows a dated snapshot of [my VGMdb collection](https://vgmdb.net/db/collection.php?do=view&userid=47276). Filter by folder or search titles, catalogue numbers and folder names. The links 发行, 制作人员 and 曲目 open the release information, credits and track list on VGMdb. Some releases credit artists without naming individual composers. Covers load from VGMdb.
 
 Search works by original or Chinese title, tag or public Bangumi score. Select multiple tags to require all of them. Use **+** on a card for more tags. Character search uses names only. Covers with selected adult-content tags have a 显示封面 button. Community labels can be incomplete.
 
-The galleries need JavaScript. Each opens with a small text snapshot and checks the public Bangumi API for updates. A successful result is cached in that browser for 15 minutes. Use the refresh arrow to check immediately. If the API fails, the last complete list stays visible. Pictures load directly from Bangumi and need a connection.
+The galleries need JavaScript and remote pictures need a connection. The four Bangumi galleries open with a small text snapshot and check the public Bangumi API for updates. A successful result is cached in that browser for 15 minutes. Use the refresh arrow to check immediately. If the API fails, the last complete list stays visible. Music changes when its local snapshot is updated.
 
 ## Reading the notes
 
@@ -109,7 +111,11 @@ Add the object to Idea’s `children` in `_src/content.mjs`. The example display
 
 - **Utilities** uses `topic('React', 'react')` for a searchable row. To give it a page, replace the row in place with `{ title: 'React', icon: 'react', html: '<p>…</p>' }` and update the corresponding navigation tests.
 - **Extension** takes `{ title, href }` entries in a group’s `links` array. Publish only contact details intended for public use.
-- **Otaku** uses a `gallery` key for Bangumi pages. Music retains the manual `collection(title, icon, works)` template. Its optional entries have a required `title` and optional `year`, `rating` out of 10 and `href`.
+- **Otaku** uses a `gallery` key for each collection. The [gallery renderer](_src/gallery.mjs) embeds its snapshot in the page, so the build works without network access.
+
+### Updating Music
+
+Refresh [music.json](_src/vgmdb/music.json) from the public collection in folder order. Keep each album’s VGMdb ID, title, catalogue number, folder and remote cover URL. Update `captured` to the snapshot date, run `node _src/build.mjs` and review [the Music page](otaku/music/index.html). Images, release dates, credits and track lists stay on VGMdb.
 
 ### Refreshing the Bangumi snapshots
 

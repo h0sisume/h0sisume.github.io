@@ -65,6 +65,28 @@ test('Bangumi snapshots contain only public display fields and match the four ga
   t.diagnostic(bytes + ' bytes of Bangumi JSON');
 });
 
+test('Music embeds a collection snapshot with remote links only for album details', () => {
+  const data = JSON.parse(readFileSync(join(root, '_src/vgmdb/music.json'), 'utf8'));
+  const html = readFileSync(join(root, 'otaku/music/index.html'), 'utf8');
+  const embedded = html.match(/<script type="application\/json" id="snapshot">([\s\S]*?)<\/script>/)[1];
+  assert.deepEqual(JSON.parse(embedded), data);
+  assert.deepEqual(Object.keys(data).sort(), ['captured', 'items', 'key', 'user']);
+  assert.equal(data.user, '47276');
+  assert.equal(data.key, 'music');
+  assert.match(data.captured, /^\d{4}-\d{2}-\d{2}$/);
+  assert.doesNotMatch(html, /assets\/(?:bangumi|collection)\.js/);
+  assert.equal(new Set(data.items.map(album => album.id)).size, data.items.length);
+  for (const album of data.items) {
+    assert.deepEqual(Object.keys(album).sort(), ['catalog', 'folder', 'id', 'image', 'name']);
+    assert.ok(Number.isSafeInteger(album.id) && album.id > 0);
+    assert.ok(album.name.trim() && album.catalog.trim() && album.folder.trim());
+    const url = new URL(album.image);
+    assert.equal(url.origin, 'https://medium-media.vgm.io');
+    assert.ok(url.pathname.startsWith('/albums/') && url.pathname.includes('/' + album.id + '/'));
+    assert.equal(url.search, '');
+  }
+});
+
 test('stylesheets reference local fonts and images that exist', () => {
   for (const path of files.filter(path => path.endsWith('.css'))) {
     const css = readFileSync(join(root, path), 'utf8');

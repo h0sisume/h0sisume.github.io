@@ -30,9 +30,9 @@ test('every page has unique IDs and valid local links, assets and fragments', as
       refs: Array.from(document.querySelectorAll('[href], [src]'), el =>
         el.getAttribute('href') ?? el.getAttribute('src')),
       // Public covers load lazily and are blocked by the local fixture. Exercise
-      // them with deterministic image responses in bangumi.spec.mjs.
+      // them with deterministic image responses in the gallery tests.
       brokenImages: [...document.images].filter(image =>
-        !image.matches('.gallery .poster img[src^="https://lain.bgm.tv/"]') &&
+        !image.matches('.gallery .poster img:is([src^="https://lain.bgm.tv/"], [src^="https://medium-media.vgm.io/"])') &&
         (!image.naturalWidth || !image.naturalHeight))
         .map(image => image.getAttribute('src')),
       headings: document.querySelectorAll('main h1').length,

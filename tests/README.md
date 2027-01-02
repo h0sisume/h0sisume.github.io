@@ -82,9 +82,9 @@ and then the Edge command above.
 Playwright starts and stops a local HTTP server on a free loopback port. It blocks
 off-site requests. No Pages deployment, PDF files or running server are needed.
 
-### Otaku and Bangumi
+### Otaku collections
 
-Use `npm --prefix tests run test:browser -- --project=edge --grep="Bangumi|Otaku|populated collection"`
+Use `npm --prefix tests run test:browser -- --project=edge --grep="VGMdb|Bangumi|Otaku|populated collection"`
 for the collection checks. The browser fixtures simulate Bangumi responses and
 remote images locally. They cover both Anime feeds, books, games, character
 portraits, paginated updates, rejected partial data, cache reuse, views, name
@@ -92,7 +92,13 @@ and tag matching, public scores, reset, small screens and failure fallbacks.
 The generic page scan checks local images. The gallery tests check remote
 image selection using simulated responses. Live availability is a separate check.
 
-The build suite compares the embedded lists with the four JSON snapshots,
+The [Music checks](music.spec.mjs) cover VGMdb folder filters, full-width queries,
+catalogue order, album and section links, view persistence, narrow widths and
+missing artwork. They verify that the page uses its local list without API calls.
+The Music build check compares the embedded data with [the JSON snapshot](../_src/vgmdb/music.json)
+and checks the allowed fields and cover URL format. See [Updating Music](../README.md#updating-music).
+
+The build suite compares the embedded Bangumi lists with the four JSON snapshots,
 checks public fields, unique IDs and the combined size limit, and reproduces
 the pages offline. Updating the snapshots is an explicit contributor action
 described in [the main guide](../README.md#refreshing-the-bangumi-snapshots).

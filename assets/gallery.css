@@ -1,4 +1,4 @@
-/* Bangumi shelves share the site navigation, breadcrumbs and form controls. */
+/* Otaku shelves share the site navigation, breadcrumbs and form controls. */
 .gallery {
   width: min(1176px, 100% - 2 * var(--edge));
   margin-top: clamp(24px, 4.5svh, 60px);
@@ -55,7 +55,7 @@
   gap: 12px;
   margin-top: 18px;
 }
-[data-gallery="characters"] form { grid-template-columns: minmax(0, 1fr) 180px; }
+:is([data-gallery="characters"], [data-gallery="music"]) form { grid-template-columns: minmax(0, 1fr) 180px; }
 .shelf .control { margin: 0; min-width: 0; }
 .shelf .control :is(input, select) { border-color: #58496f; font-size: .96rem; }
 .shelf .control select { min-width: 0; text-overflow: ellipsis; cursor: pointer; }
@@ -111,6 +111,20 @@
 }
 [data-gallery="game"] .poster { aspect-ratio: 4 / 3; }
 [data-gallery="game"] .poster img { object-fit: contain; }
+[data-gallery="music"] .poster { aspect-ratio: 1; }
+[data-gallery="music"] .poster img { object-fit: contain; object-position: center; }
+[data-gallery="music"] .poster::before {
+  width: 62%;
+  background: radial-gradient(circle, #221a33 5%, #b998f6 6% 17%, transparent 18%),
+    repeating-radial-gradient(circle, #312445 0 2px, #211930 3px 5px);
+}
+[data-gallery="music"] .categories { flex-wrap: wrap; }
+[data-gallery="music"] .original-name { font-family: var(--mono); font-size: .76rem; }
+[data-gallery="music"] [data-view="tiles"] .work { display: flex; flex-direction: column; }
+[data-gallery="music"] [data-view="tiles"] .work-title { text-wrap: balance; }
+[data-gallery="music"] [data-view="tiles"] .names { flex: 1; }
+.album-links a { display: inline-flex; align-items: center; justify-content: center; }
+.album-links a:focus-visible { outline-offset: 1px; }
 [data-gallery="characters"] .poster { aspect-ratio: 4 / 5; }
 [data-gallery="characters"] .poster img { object-position: center 15%; }
 .reveal {
@@ -187,8 +201,8 @@
   [data-view="tiles"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .shelf form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .shelf form .control:first-child { grid-column: 1 / -1; }
-  [data-gallery="characters"] form { grid-template-columns: minmax(0, 1fr) 135px; }
-  [data-gallery="characters"] form .control:first-child { grid-column: 1; }
+  :is([data-gallery="characters"], [data-gallery="music"]) form { grid-template-columns: minmax(0, 1fr) 135px; }
+  :is([data-gallery="characters"], [data-gallery="music"]) form .control:first-child { grid-column: 1; }
   .view-switch span { display: none; }
   .view-switch button { padding: 0; }
 }
@@ -211,12 +225,13 @@
   [data-view="tiles"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .gallery-bar { gap: 0; }
   .gallery-heading { gap: 0 12px; }
-  [data-gallery="anime"] .view-switch { order: -1; margin: 0 0 4px; }
-  [data-gallery="anime"] .view-switch span { display: inline; }
-  [data-gallery="anime"] .view-switch button { padding: 0 10px; }
+  :is([data-gallery="anime"], [data-gallery="music"]) .view-switch { order: -1; margin: 0 0 4px; }
+  :is([data-gallery="anime"], [data-gallery="music"]) .view-switch span { display: inline; }
+  :is([data-gallery="anime"], [data-gallery="music"]) .view-switch button { padding: 0 10px; }
   .categories { width: 100%; justify-content: space-between; }
   .shelf form { gap: 8px; margin-top: 14px; }
-  [data-gallery="characters"] form { grid-template-columns: minmax(0, 1fr) 104px; }
+  :is([data-gallery="characters"], [data-gallery="music"]) form { grid-template-columns: minmax(0, 1fr) 104px; }
+  [data-gallery="music"] .album-links .chip { padding-inline: 4px; }
   .shelf .control :is(input, select) { font-size: .87rem; height: 44px; }
   .shelf .control select { padding-inline: 7px 20px; }
   .shelf .control .icon:last-child { right: 4px; width: 14px; }
@@ -228,7 +243,10 @@
   .chip, .more-tags { min-height: 32px; }
 }
 @media (max-width: 379px) {
+  [data-gallery="music"] form { grid-template-columns: minmax(0, 1fr); }
   .gallery-info .sync { max-width: 118px; text-align: right; }
   .shelf .control select { font-size: .79rem; }
-  [data-gallery="anime"] .view-switch button { padding: 0 6px; }
+  :is([data-gallery="anime"], [data-gallery="music"]) .view-switch button { padding: 0 6px; }
+  [data-gallery="music"] .categories { gap: 6px; }
+  [data-gallery="music"] .categories button { font-size: .82rem; }
 }
